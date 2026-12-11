@@ -1,0 +1,23 @@
+entry_id: M1-C3
+background: >-
+  Exact rational interval, LDLT and sum-of-squares certificates link three continuous-time
+  engineering models to trajectory guarantees. The reactor uses the shared first-order
+  Arrhenius law. The droop benchmark certifies decay of the squared state norm.
+  The robot benchmark projects nominal planar velocities onto a barrier half-space.
+physical_assumptions:
+  - A perfectly mixed constant-volume reactor has a single irreversible exothermic reaction, constant feed and material properties, and linear heat transfer to a fixed jacket temperature.
+  - The reactor example uses minutes, mol/L and kelvin. Its operating box is [0.1, 1] mol/L by [300, 360] K and the applied jacket setpoint is 290 K.
+  - The microgrid is the normalized small-signal relative mode of two inverters about a synchronous operating point. The line stiffness, power filter time constant, droop gain and virtual inertia are one, and frequency damping is two.
+  - The planar endpoint obeys velocity kinematics with exact state feedback. The circular obstacle is stationary, its center is (1, -1), its safety radius is 0.5, and the barrier gain is two.
+digital_assumptions:
+  - Interval endpoints, matrix factors and SOS weights use exact rational arithmetic. The ODE and Arrhenius exponential are interpreted over the reals.
+  - The reactor jacket setpoint belongs to the actuator saturation interval. The robot applies the projected velocity continuously, with unrestricted actuation and exact position.
+premise_gaps: []
+references:
+  - ControlPaperLib.Foundations.Dynamics (Arrhenius law, temperature monotonicity and forward solutions)
+  - ControlPaperLib.CertificateCheckers.Core (RatInterval, RatLDLT and RatSOSCert)
+  - ControlPaperLib.DigitalImplementation.Assumptions (InputSaturationSpec and IsWithinSaturation)
+overlap_notes: >-
+  The reactor shares its kinetic expression with the FormalChem benchmark and adds material
+  and heat balances, jacket actuation and four-face safety certification. The independent
+  comparator states the concrete reactor and relative-mode microgrid challenges directly.

@@ -27,33 +27,166 @@ entries:
     domain: Safety
     kind: paper
     path: Papers/SampledDataCBF
-    status: in_progress
+    annotation: annotations/m1_c1_sampled_data_cbf.yaml
+    status: statement_audited
     axioms: pending_proof
     premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Papers.SampledDataCBF.sampledDataCBF_zoh_interSample_invariance
+      - Papers.SampledDataCBF.sampledDataCBF_digital_assumptions_invariance
+      - Papers.SampledDataCBF.sampledDataCBF_critical_period_violation
 
   - id: M1-C2
     title: "Port-Hamiltonian Interconnection, Negative-Feedback Passivity, and Nonlinear ISS Small-Gain Theorem"
     domain: Composition
     kind: paper
     path: Papers/CompositionalStability
-    status: in_progress
+    annotation: annotations/m1_c2_compositional_stability.yaml
+    status: statement_audited
     axioms: pending_proof
     premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Papers.CompositionalStability.portHamiltonian_passivity_inequality
+      - Papers.CompositionalStability.portHamiltonian_skew_interconnection_passive
+      - Papers.CompositionalStability.negative_feedback_passivity_stability
+      - Papers.CompositionalStability.nonlinear_iss_small_gain_theorem
 
   - id: M1-C3
     title: "Rational LDL^T / SOS / Interval Safety Certificate Checkers (CSTR, Microgrid Droop LMI, Robot Safety Filter)"
     domain: CertificateCheckers
     kind: paper
     path: Papers/CertifiedEngineering
-    status: in_progress
+    annotation: annotations/m1_c3_certified_engineering.yaml
+    status: statement_audited
     axioms: pending_proof
     premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Papers.CertifiedEngineering.cstr_box_invariance_of_certificate
+      - Papers.CertifiedEngineering.cstr_thermal_runaway_certified_safety
+      - Papers.CertifiedEngineering.microgrid_droop_lmi_certified_stability
+      - Papers.CertifiedEngineering.robot_obstacle_safety_filter_certified
 
   - id: M1-C4
     title: "Brockett Smooth Stabilization Obstruction, Aizerman Counterexample, and Control Theory Conjectures"
     domain: Stability
     kind: paper
     path: Papers/ClassicalObstructions
-    status: in_progress
+    annotation: annotations/m1_c4_classical_obstructions.yaml
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps:
+      - "Continuous Brockett obstruction takes BrouwerInwardSurjectivity (boundary-homotopy form of Brouwer degree) as an explicit Prop premise; C1 invertible-linearization obstruction and the 3D Aizerman counterexample are unconditional."
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Papers.ClassicalObstructions.brockett_c1_invertible_linearization_image_condition
+      - Papers.ClassicalObstructions.brockett_integrator_and_unicycle_fail_image_condition
+      - Papers.ClassicalObstructions.nonholonomic_no_invertible_c1_stabilizer
+      - Papers.ClassicalObstructions.brockett_continuous_obstruction_from_degree_principle
+      - Papers.ClassicalObstructions.aizerman_conjecture_false_dim3
+
+  - id: CONJ-01
+    title: "Blondel-Tsitsiklis Static Output Feedback (SOF) Complexity & Hardness"
+    domain: Stability
+    kind: conjecture
+    path: Conjectures/BlondelTsitsiklisSOF.lean
+    status: statement_audited
     axioms: pending_proof
     premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Conjectures.BlondelTsitsiklisSOF.SOFPolynomialTimeDecision
+      - Conjectures.BlondelTsitsiklisSOF.BlondelTsitsiklisSOFHardness
+
+  - id: CONJ-02
+    title: "Homogeneous Polynomial Lyapunov Degree Bounds & SOS Converse"
+    domain: Stability
+    kind: conjecture
+    path: Conjectures/HomogeneousLyapunovDegree.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Conjectures.HomogeneousLyapunovDegree.HomogeneousLyapunovUniformDegreeBoundConjecture
+      - Conjectures.HomogeneousLyapunovDegree.SOSLyapunovExistenceConjecture
+
+  - id: CONJ-03
+    title: "Joint Spectral Radius (JSR) Binary & Rational Finiteness Conjectures"
+    domain: Stability
+    kind: conjecture
+    path: Conjectures/JointSpectralRadiusFiniteness.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Conjectures.JointSpectralRadiusFiniteness.BinaryJSRFinitenessConjecture
+      - Conjectures.JointSpectralRadiusFiniteness.RationalJSRFinitenessConjecture
+
+  - id: CONJ-04
+    title: "Global CLF-CBF Pointwise Compatibility vs Continuous/Smooth Safe Stabilization"
+    domain: Safety
+    kind: conjecture
+    path: Conjectures/GlobalCLFCBFCompatibility.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - Conjectures.GlobalCLFCBFCompatibility.ContinuousGlobalCLFCBFCompatibility
+      - Conjectures.GlobalCLFCBFCompatibility.SmoothGlobalCLFCBFCompatibility
+
+  - id: COMP-C1
+    title: "Comparator Challenge: Sampled-Data ZOH CBF Invariance & Critical Period"
+    domain: Safety
+    kind: comparator
+    path: ComparatorChallenges/SampledDataCBF.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - ComparatorChallenges.SampledDataCBF.sampledDataCBF_zoh_interSample_invariance
+      - ComparatorChallenges.SampledDataCBF.sampledDataCBF_critical_period_violation
+
+  - id: COMP-C2
+    title: "Comparator Challenge: Port-Hamiltonian Interconnection & Nonlinear ISS Small-Gain"
+    domain: Composition
+    kind: comparator
+    path: ComparatorChallenges/CompositionalStability.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - ComparatorChallenges.CompositionalStability.portHamiltonian_skew_interconnection_passive
+      - ComparatorChallenges.CompositionalStability.nonlinear_iss_small_gain_theorem
+
+  - id: COMP-C3
+    title: "Comparator Challenge: CSTR Thermal Safety & Microgrid Droop LMI Stability"
+    domain: CertificateCheckers
+    kind: comparator
+    path: ComparatorChallenges/CertifiedEngineering.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - ComparatorChallenges.CertifiedEngineering.cstr_thermal_runaway_certified_safety
+      - ComparatorChallenges.CertifiedEngineering.microgrid_droop_lmi_certified_stability
+
+  - id: COMP-C4
+    title: "Comparator Challenge: Nonholonomic C1 Obstruction & 3D Aizerman Counterexample"
+    domain: Stability
+    kind: comparator
+    path: ComparatorChallenges/ClassicalObstructions.lean
+    status: statement_audited
+    axioms: pending_proof
+    premise_gaps: []
+    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    audited_declarations:
+      - ComparatorChallenges.ClassicalObstructions.nonholonomic_no_invertible_c1_stabilizer
+      - ComparatorChallenges.ClassicalObstructions.aizerman_conjecture_false_dim3

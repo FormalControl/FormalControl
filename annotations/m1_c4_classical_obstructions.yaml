@@ -1,0 +1,43 @@
+entry_id: M1-C4
+background: >-
+  Brockett's image condition asks whether every neighborhood of the equilibrium state
+  and control maps onto a neighborhood of zero velocity. An invertible strict derivative
+  of the closed-loop field gives this by the inverse function theorem. For continuous
+  feedback the statement takes a boundary-homotopy form of Brouwer degree as an explicit
+  premise. It treats both a strict local Lyapunov function and a locally well-posed
+  asymptotically stable equilibrium. The Aizerman target asks for a three-state autonomous
+  Lur'e system with exponentially stable linear gains throughout an open sector and a
+  global nonlinear trajectory that fails to converge to zero.
+physical_assumptions:
+  - The nonholonomic plants use continuous time, two real controls, and static feedback fixing zero.
+  - The unicycle angle is a real coordinate near zero. The lateral-velocity exclusion uses absolute heading less than pi/2.
+  - The Lur'e nonlinearity is a single continuous memoryless scalar function vanishing at zero. Exponential decay constants may depend on the constant gain.
+digital_assumptions: []
+premise_gaps:
+  - "Continuous Brockett obstruction takes BrouwerInwardSurjectivity (boundary-homotopy form of Brouwer degree) as an explicit Prop premise; C1 invertible-linearization obstruction and the 3D Aizerman counterexample are unconditional."
+references:
+  - "R. W. Brockett (1983), Asymptotic Stability and Feedback Stabilization. https://www.hrl.harvard.edu/publications/brockett83asymptotic.pdf"
+  - "V. A. Pliss (1958), Eiserman's problem in the case of three simultaneous differential equations, Doklady 121, 422–425. https://www.mathnet.ru/eng/dan23280"
+  - "V. Blondel and J. N. Tsitsiklis (1997), NP-hardness of some linear control design problems. https://perso.uclouvain.be/vincent.blondel/publications/97BT-controldesign.pdf"
+  - "J. Löfberg (2026), Static output-feedback stabilization is NP-hard, preprint. https://arxiv.org/abs/2609.16886"
+  - "A. A. Ahmadi, M. Krstić, and P. A. Parrilo (2011), A globally asymptotically stable polynomial vector field with no polynomial Lyapunov function, IEEE CDC 2011. https://doi.org/10.1109/CDC.2011.6161499"
+  - "A. A. Ahmadi and B. El Khadir (2018), On Algebraic Proofs of Stability for Homogeneous Vector Fields. https://arxiv.org/abs/1803.01877"
+  - "J. Liu and M. Fitzsimmons (2026), A Globally Asymptotically Stable Planar Homogeneous Polynomial Vector Field With No Polynomial Lyapunov Function, preprint. https://arxiv.org/abs/2607.16171"
+  - "T. Bousch and J. Mairesse (2002), Asymptotic height optimization for topical IFS, Tetris heaps, and the finiteness conjecture. https://doi.org/10.1090/S0894-0347-01-00378-2"
+  - "R. M. Jungers and V. D. Blondel (2008), On the finiteness property for rational matrices. https://doi.org/10.1016/j.laa.2007.07.007"
+  - "P. Mestres and J. Cortés (2023), Optimization-Based Safe Stabilizing Feedback With Guaranteed Region of Attraction. https://arxiv.org/abs/2203.12550"
+overlap_notes: >-
+  The two comparator challenges independently specify nonsingular C1 linearization
+  and the three-dimensional Aizerman counterexample. The continuous Brockett result has
+  a distinct degree premise. For SOF, the input dimensions vary and a binary encoding
+  measures running time. A 2026 preprint gives a reduction from Betweenness for the
+  historical hardness question. For homogeneous polynomial systems, fixed-dimension
+  degree lower bounds rule out the uniform bound. A 2026 planar cubic counterexample
+  also refutes polynomial SOS existence. Rational Lyapunov functions form a different
+  certificate class. For JSR, Bousch and Mairesse refuted unrestricted real finiteness.
+  The open rational and binary variants concern finite rational families and binary pairs,
+  respectively. Jungers and Blondel relate binary pairs to nonnegative rational families;
+  their signed rational reduction uses sign matrices. The CLF–CBF entry is a characterization
+  problem for given certificates and admissible controls. Pointwise input feasibility
+  is a hypothesis, while a global continuous selection and safe trajectory convergence
+  are properties to establish.
