@@ -1,0 +1,17 @@
+# JSON Schema expressed in YAML
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [entry_id, background, physical_assumptions, digital_assumptions, premise_gaps, references, overlap_notes]
+properties:
+  entry_id: &text
+    type: string
+    pattern: '\S'
+  background: *text
+  physical_assumptions: &list
+    type: array
+    items: *text
+  digital_assumptions: *list
+  premise_gaps: *list
+  references: *list
+  overlap_notes: *text

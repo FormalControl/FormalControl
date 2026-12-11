@@ -1,0 +1,14 @@
+{
+  "ComparatorChallenges/CertifiedEngineering.lean": "9e0408aeaecda8b054afedc1353123d921b74339dc5472590e564a42d44eb1dd",
+  "ComparatorChallenges/ClassicalObstructions.lean": "07c7f797a45588c912cdbab851e9a13b3e9fc229318f8b8baf9230bee67afe9f",
+  "ComparatorChallenges/CompositionalStability.lean": "0090d9fcd8cdf0029ef84a7cb086574626c08cb76db2884bc2449d1d8dbd3a5a",
+  "ComparatorChallenges/SampledDataCBF.lean": "5910674af1d771c1a8ebf78c3d5d2048eb7e2068590225c0d07759c085cc3cba",
+  "Conjectures/BlondelTsitsiklisSOF.lean": "226cf94a56bfc6f241fac27547dfa1f0e8682d8dbde377a8884309dc443cbf40",
+  "Conjectures/GlobalCLFCBFCompatibility.lean": "ae35160d5ce4aa2122d4706324654fafebb9de0f10e15ddd52113280b69eee6c",
+  "Conjectures/HomogeneousLyapunovDegree.lean": "602669d42875a814ae9b408c31958d8cb2bfee0a61d946c407e6140c00e1f82a",
+  "Conjectures/JointSpectralRadiusFiniteness.lean": "458c6000396021e6c3b71a10a43c7c4d96fd51c5dcadbc4dad93c8e884987579",
+  "Papers/CertifiedEngineering/Statement.lean": "b96e987ef24b1f78ed95d42312738617ef8b2d67170f6e4a2b095add15e8fa1b",
+  "Papers/ClassicalObstructions/Statement.lean": "4b7bc5c708dac87a44a37a8e10cef9afa2e9f937d97b1595ee32a202bebf1f0e",
+  "Papers/CompositionalStability/Statement.lean": "062205e1651536fa52c72bdcb19a793c827c85549895e024db8540347e3bd003",
+  "Papers/SampledDataCBF/Statement.lean": "5d2cbe1fadd7c90752fe5863a1bb4ff3fdd86101ada70a0d209bfd79d4a2b9eb"
+}

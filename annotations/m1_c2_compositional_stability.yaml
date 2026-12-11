@@ -1,0 +1,20 @@
+entry_id: M1-C2
+background: >
+  Continuous-time power balance for finite-dimensional port-Hamiltonian systems,
+  Lyapunov stability of a passive negative-feedback interconnection, and the
+  trajectory estimates underlying the two-system nonlinear ISS small-gain theorem.
+physical_assumptions:
+  - The Hamiltonian differential pairs the energy gradient with the velocity. The interconnection is skew-symmetric and the dissipative quadratic form is nonnegative.
+  - The systems follow forward trajectories with power-conjugate inputs and outputs. A skew matrix couples their combined ports without adding power.
+  - In negative feedback the storage functions are nonnegative and the output dissipation coefficients are nonnegative. Zero-reference stability uses class K-infinity lower and upper storage bounds.
+  - The ISS signals are continuous and nonnegative on nonnegative time. Both component estimates hold on every forward interval with a common external input bound. The composition of the two internal gains is strictly below the identity on positive arguments.
+digital_assumptions: []
+premise_gaps: []
+references:
+  - A. J. van der Schaft, L2-Gain and Passivity Techniques in Nonlinear Control.
+  - Z.-P. Jiang, A. R. Teel and L. Praly, Small-gain theorem for ISS systems and applications, Mathematics of Control, Signals, and Systems 7 (1994), 95–120.
+overlap_notes: >
+  Reuses the forward-solution and comparison-function definitions in
+  ControlPaperLib.Foundations. The port-Hamiltonian and negative-feedback
+  statements use dissipation inequalities. The ISS statement uses restarted
+  component estimates and gives separate asymptotic input bounds for the two signals.

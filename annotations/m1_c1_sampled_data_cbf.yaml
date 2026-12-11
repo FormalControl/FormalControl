@@ -1,0 +1,21 @@
+entry_id: M1-C1
+background: >
+  Forward invariance of a scalar barrier under sampled nonlinear feedback and a
+  scalar affine system with a sharp first-hold crossing time.
+physical_assumptions:
+  - The barrier is Fréchet differentiable on a real normed state space. Its derivative applied to the controlled vector field defines the Lie derivative.
+  - The speed along the implemented trajectory is bounded by M. The nominal result assumes state Lipschitz continuity of the Lie derivative at fixed input.
+  - The delayed result bounds state and input variations of the barrier residual on admissible inputs and assumes Lipschitz feedback.
+digital_assumptions:
+  - Piecewise ZOH solution semantics require continuity on nonnegative time and derivatives within each closed constant-input segment. Each switch has separate one-sided endpoint derivatives.
+  - The nominal sampled Lie derivative plus the decay term is at least L M T at each sample, with positive decay rate and decay rate times period at most one (since Lipschitz continuity is assumed on the Lie derivative alone).
+  - The delayed actuator switches once per sampling interval after a fixed delay between zero and one period. The preceding and current measured feedback commands are each clamped to the actuator interval.
+  - Nonnegative sample times obey the measurement error bound. With positive delay, the initial historical measurement one period before time zero obeys the same error bound relative to the initial state.
+  - At each sample, the residual (Lie derivative plus decay term) at saturated nominal feedback covers Lx M (T + d) for state drift and Lu K ε for measurement error after feedback and saturation, so no separate decay-times-period cap is needed; right-endpoint speed bounds are closed by continuity on nonnegative time.
+premise_gaps: []
+references:
+  - ControlPaperLib/DigitalImplementation/Assumptions.lean
+  - Papers/SampledDataCBF/Statement.lean
+overlap_notes: >
+  The comparator independently states the nominal invariance and critical-period
+  targets. The paper also includes the delayed, saturated, noisy-measurement result.
