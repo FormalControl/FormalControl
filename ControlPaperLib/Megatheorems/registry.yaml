@@ -1,0 +1,4 @@
+schema_version: 1
+# Audited upstream textbook theorems isolated under ControlPaperLib/Megatheorems/.
+# Every active entry must carry non-empty reference, justification, and review_record.
+axioms: []

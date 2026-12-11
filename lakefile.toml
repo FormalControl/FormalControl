@@ -1,0 +1,37 @@
+name = "FormalControl"
+defaultTargets = ["ControlPaperLib"]
+# Preserve traditional Lean file visibility during the Lean 4.36 module transition.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ControlPaperLib"
+globs = ["ControlPaperLib", "ControlPaperLib.+"]
+
+[[lean_lib]]
+name = "ControlPaperLibAlpha"
+roots = []
+globs = ["ControlPaperLibAlpha.+"]
+
+[[lean_lib]]
+name = "Papers"
+roots = []
+globs = ["Papers.+"]
+
+[[lean_lib]]
+name = "Conjectures"
+roots = []
+globs = ["Conjectures.+"]
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+roots = []
+globs = ["ComparatorChallenges.+"]

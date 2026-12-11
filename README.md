@@ -14,7 +14,7 @@ FormalControl follows an **open, interoperable, future-proof, and uncompromising
 
 - **Open Interoperability (Apache-2.0 / MIT)**: Designed to complement and interoperate cleanly with [Mathlib](https://github.com/leanprover-community/mathlib4), [Physlib](https://github.com/leanprover-community/physlib), [LeanForControl](https://github.com/AnandGokhale/LeanForControl), [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), [PDEAtlas / SymLean](https://github.com/lean-dojo/PDEAtlas), and [FormalChem](https://github.com/FormalChem/FormalChem).
 - **Explicit `DigitalImplementationAssumptions`**: Unlike purely idealized continuous-time proofs, FormalControl explicitly models sampling period $T_s$, zero-order hold (ZOH), actuation delay, input saturation, and measurement error as typed hypotheses rather than hidden assumptions.
-- **External-Solver-to-Lean `CertificateCheckers`**: Separates untrusted numerical search (Python / SDP / SOS / QP solvers finding Lyapunov matrices, barrier certificates, or LMI witnesses) from trusted **Lean 4 kernel verification** (exact rational $LDL^	op$, SOS polynomial identities, and interval-ball arithmetic).
+- **External-Solver-to-Lean `CertificateCheckers`**: Separates untrusted numerical search (Python / SDP / SOS / QP solvers finding Lyapunov matrices, barrier certificates, or LMI witnesses) from trusted **Lean 4 kernel verification** (exact rational $LDL^\top$, SOS polynomial identities, and interval-ball arithmetic).
 - **Strict Kernel Integrity**: Zero `sorry`, transitive `#print axioms` auditing (`propext`, `Classical.choice`, `Quot.sound` only, plus strictly audited `Megatheorems`), locked statement hashes, fault-injection CI benchmarks, and standalone `ComparatorChallenges/`.
 
 ---
@@ -60,7 +60,7 @@ Milestone 1 focuses on four high-value, zero-overlap pillars across digital safe
 |---|---|---|---|
 | `M1-C1` | `Papers/SampledDataCBF` | Sampled-data (ZOH) + delay/saturation nonlinear CBF inter-sample forward invariance & critical sampling-period violation counterexamples | `in_progress` |
 | `M1-C2` | `Papers/CompositionalStability` | Port-Hamiltonian skew-symmetric interconnection, closed-loop negative-feedback passivity, and nonlinear ISS Small-Gain Theorem | `in_progress` |
-| `M1-C3` | `Papers/CertifiedEngineering` | Rational $LDL^	op$/SOS/interval certificate checker applied to exothermic CSTR thermal-runaway safety (joint benchmark with `FormalChem`), microgrid droop LMI stability, and robotic arm obstacle-avoidance safety filters | `in_progress` |
+| `M1-C3` | `Papers/CertifiedEngineering` | Rational $LDL^\top$/SOS/interval certificate checker applied to exothermic CSTR thermal-runaway safety (joint benchmark with `FormalChem`), microgrid droop LMI stability, and robotic arm obstacle-avoidance safety filters | `in_progress` |
 | `M1-C4` | `Papers/ClassicalObstructions` & `Conjectures/` | Brockett's necessary condition for smooth stabilization (nonholonomic robots), Aizerman conjecture counterexample, and 4 foundational open control conjectures | `in_progress` |
 
 ---

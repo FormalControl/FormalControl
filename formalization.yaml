@@ -1,8 +1,11 @@
-schema_version: 1
+schema_version: "0.4"
 project: FormalControl
 core_library: ControlPaperLib
+alpha_library: ControlPaperLibAlpha
 license: Apache-2.0
-lean_version: "v4.36.0 (target alignment)"
+lean_version: "4.36.0"
+toolchain: "leanprover/lean4:v4.36.0"
+annotations_dir: annotations
 
 domains:
   - Foundations
@@ -22,27 +25,35 @@ entries:
   - id: M1-C1
     title: "Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation"
     domain: Safety
+    kind: paper
     path: Papers/SampledDataCBF
     status: in_progress
-    axioms: standard_only
+    axioms: pending_proof
+    premise_gaps: []
 
   - id: M1-C2
     title: "Port-Hamiltonian Interconnection, Negative-Feedback Passivity, and Nonlinear ISS Small-Gain Theorem"
     domain: Composition
+    kind: paper
     path: Papers/CompositionalStability
     status: in_progress
-    axioms: standard_only
+    axioms: pending_proof
+    premise_gaps: []
 
   - id: M1-C3
     title: "Rational LDL^T / SOS / Interval Safety Certificate Checkers (CSTR, Microgrid Droop LMI, Robot Safety Filter)"
     domain: CertificateCheckers
+    kind: paper
     path: Papers/CertifiedEngineering
     status: in_progress
-    axioms: standard_only
+    axioms: pending_proof
+    premise_gaps: []
 
   - id: M1-C4
     title: "Brockett Smooth Stabilization Obstruction, Aizerman Counterexample, and Control Theory Conjectures"
     domain: Stability
+    kind: paper
     path: Papers/ClassicalObstructions
     status: in_progress
-    axioms: standard_only
+    axioms: pending_proof
+    premise_gaps: []
