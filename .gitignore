@@ -1,0 +1,14 @@
+# Lean 4 / Lake
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

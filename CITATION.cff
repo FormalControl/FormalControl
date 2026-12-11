@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use FormalControl or ControlPaperLib in your research, please cite it as below."
+title: "FormalControl & ControlPaperLib: Machine-Checked Formalization of Control Theory and Safety-Critical Systems in Lean 4"
+type: software
+authors:
+  - family-names: "Hu"
+    given-names: "Keqin"
+    alias: "hukq16"
+  - name: "FormalControl Contributors"
+repository-code: "https://github.com/FormalControl/FormalControl"
+license: "Apache-2.0"
+version: "0.0.1"
+date-released: "2026-12-12"
