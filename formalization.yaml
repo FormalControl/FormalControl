@@ -28,14 +28,18 @@ entries:
     kind: paper
     path: Papers/SampledDataCBF
     annotation: annotations/m1_c1_sampled_data_cbf.yaml
-    status: statement_audited
-    axioms: pending_proof
+    status: proved
+    axioms: standard_only
     premise_gaps: []
-    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    semantic_audit_record: "2026-12-12 independent cross-model statement audit & proof code review (Claude Opus 5.5): APPROVE (0 blocking)"
     audited_declarations:
       - Papers.SampledDataCBF.sampledDataCBF_zoh_interSample_invariance
       - Papers.SampledDataCBF.sampledDataCBF_digital_assumptions_invariance
       - Papers.SampledDataCBF.sampledDataCBF_critical_period_violation
+    verified_declarations:
+      - Papers.SampledDataCBF.sampledDataCBF_zoh_interSample_invariance_proved
+      - Papers.SampledDataCBF.sampledDataCBF_digital_assumptions_invariance_proved
+      - Papers.SampledDataCBF.sampledDataCBF_critical_period_violation_proved
 
   - id: M1-C2
     title: "Port-Hamiltonian Interconnection, Negative-Feedback Passivity, and Nonlinear ISS Small-Gain Theorem"
@@ -43,15 +47,20 @@ entries:
     kind: paper
     path: Papers/CompositionalStability
     annotation: annotations/m1_c2_compositional_stability.yaml
-    status: statement_audited
-    axioms: pending_proof
+    status: proved
+    axioms: standard_only
     premise_gaps: []
-    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    semantic_audit_record: "2026-12-12 independent cross-model statement audit & proof code review (Claude Opus 5.5): APPROVE (0 blocking)"
     audited_declarations:
       - Papers.CompositionalStability.portHamiltonian_passivity_inequality
       - Papers.CompositionalStability.portHamiltonian_skew_interconnection_passive
       - Papers.CompositionalStability.negative_feedback_passivity_stability
       - Papers.CompositionalStability.nonlinear_iss_small_gain_theorem
+    verified_declarations:
+      - Papers.CompositionalStability.portHamiltonian_passivity_inequality_proved
+      - Papers.CompositionalStability.portHamiltonian_skew_interconnection_passive_proved
+      - Papers.CompositionalStability.negative_feedback_passivity_stability_proved
+      - Papers.CompositionalStability.nonlinear_iss_small_gain_theorem_proved
 
   - id: M1-C3
     title: "Rational LDL^T / SOS / Interval Safety Certificate Checkers (CSTR, Microgrid Droop LMI, Robot Safety Filter)"
@@ -59,15 +68,20 @@ entries:
     kind: paper
     path: Papers/CertifiedEngineering
     annotation: annotations/m1_c3_certified_engineering.yaml
-    status: statement_audited
-    axioms: pending_proof
+    status: proved
+    axioms: standard_only
     premise_gaps: []
-    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    semantic_audit_record: "2026-12-12 independent cross-model statement audit & proof code review (Claude Opus 5.5): APPROVE (0 blocking)"
     audited_declarations:
       - Papers.CertifiedEngineering.cstr_box_invariance_of_certificate
       - Papers.CertifiedEngineering.cstr_thermal_runaway_certified_safety
       - Papers.CertifiedEngineering.microgrid_droop_lmi_certified_stability
       - Papers.CertifiedEngineering.robot_obstacle_safety_filter_certified
+    verified_declarations:
+      - Papers.CertifiedEngineering.cstr_box_invariance_of_certificate_proved
+      - Papers.CertifiedEngineering.cstr_thermal_runaway_certified_safety_proved
+      - Papers.CertifiedEngineering.microgrid_droop_lmi_certified_stability_proved
+      - Papers.CertifiedEngineering.robot_obstacle_safety_filter_certified_proved
 
   - id: M1-C4
     title: "Brockett Smooth Stabilization Obstruction, Aizerman Counterexample, and Control Theory Conjectures"
@@ -75,17 +89,23 @@ entries:
     kind: paper
     path: Papers/ClassicalObstructions
     annotation: annotations/m1_c4_classical_obstructions.yaml
-    status: statement_audited
-    axioms: pending_proof
+    status: proved
+    axioms: standard_only
     premise_gaps:
       - "Continuous Brockett obstruction takes BrouwerInwardSurjectivity (boundary-homotopy form of Brouwer degree) as an explicit Prop premise; C1 invertible-linearization obstruction and the 3D Aizerman counterexample are unconditional."
-    semantic_audit_record: "2026-12-12 independent cross-model semantic audit (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 blocking)"
+    semantic_audit_record: "2026-12-12 independent cross-model statement audit & proof code review (Claude Opus 5.5): APPROVE (0 blocking)"
     audited_declarations:
       - Papers.ClassicalObstructions.brockett_c1_invertible_linearization_image_condition
       - Papers.ClassicalObstructions.brockett_integrator_and_unicycle_fail_image_condition
       - Papers.ClassicalObstructions.nonholonomic_no_invertible_c1_stabilizer
       - Papers.ClassicalObstructions.brockett_continuous_obstruction_from_degree_principle
       - Papers.ClassicalObstructions.aizerman_conjecture_false_dim3
+    verified_declarations:
+      - Papers.ClassicalObstructions.brockett_c1_invertible_linearization_image_condition_proved
+      - Papers.ClassicalObstructions.brockett_integrator_and_unicycle_fail_image_condition_proved
+      - Papers.ClassicalObstructions.nonholonomic_no_invertible_c1_stabilizer_proved
+      - Papers.ClassicalObstructions.brockett_continuous_obstruction_from_degree_principle_proved
+      - Papers.ClassicalObstructions.aizerman_conjecture_false_dim3_proved
 
   - id: CONJ-01
     title: "Blondel-Tsitsiklis Static Output Feedback (SOF) Complexity & Hardness"

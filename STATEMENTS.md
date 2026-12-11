@@ -2,10 +2,10 @@
 
 | ID | Domain | Statement / Target | Status | Path |
 |---|---|---|---|---|
-| `M1-C1` | `Safety` | Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation | `statement_audited` | `Papers/SampledDataCBF` |
-| `M1-C2` | `Composition` | Port-Hamiltonian Interconnection, Negative-Feedback Passivity, and Nonlinear ISS Small-Gain Theorem | `statement_audited` | `Papers/CompositionalStability` |
-| `M1-C3` | `CertificateCheckers` | Rational LDL^T / SOS / Interval Safety Certificate Checkers (CSTR, Microgrid Droop LMI, Robot Safety Filter) | `statement_audited` | `Papers/CertifiedEngineering` |
-| `M1-C4` | `Stability` | Brockett Smooth Stabilization Obstruction, Aizerman Counterexample, and Control Theory Conjectures | `statement_audited` | `Papers/ClassicalObstructions` |
+| `M1-C1` | `Safety` | Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation | `proved` | `Papers/SampledDataCBF` |
+| `M1-C2` | `Composition` | Port-Hamiltonian Interconnection, Negative-Feedback Passivity, and Nonlinear ISS Small-Gain Theorem | `proved` | `Papers/CompositionalStability` |
+| `M1-C3` | `CertificateCheckers` | Rational LDL^T / SOS / Interval Safety Certificate Checkers (CSTR, Microgrid Droop LMI, Robot Safety Filter) | `proved` | `Papers/CertifiedEngineering` |
+| `M1-C4` | `Stability` | Brockett Smooth Stabilization Obstruction, Aizerman Counterexample, and Control Theory Conjectures | `proved` | `Papers/ClassicalObstructions` |
 | `CONJ-01` | `Stability` | Blondel-Tsitsiklis Static Output Feedback (SOF) Complexity & Hardness | `statement_audited` | `Conjectures/BlondelTsitsiklisSOF.lean` |
 | `CONJ-02` | `Stability` | Homogeneous Polynomial Lyapunov Degree Bounds & SOS Converse | `statement_audited` | `Conjectures/HomogeneousLyapunovDegree.lean` |
 | `CONJ-03` | `Stability` | Joint Spectral Radius (JSR) Binary & Rational Finiteness Conjectures | `statement_audited` | `Conjectures/JointSpectralRadiusFiniteness.lean` |

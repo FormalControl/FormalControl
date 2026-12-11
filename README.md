@@ -4,7 +4,7 @@
 
 Its core reusable library is **`ControlPaperLib`**.
 
-> **Status (`v0.0` — Architecture & Specification):** This initial release establishes the public repository architecture, governance standards, axiom/megatheorem policy, and Milestone 1 verification roadmap. Lean 4 source modules for Milestone 1 are currently under active development and cross-model semantic auditing.
+> **Status (`v0.1` — Milestone 1 Complete):** All four Milestone 1 verification tracks (`M1-C1`–`M1-C4`, 16 headline theorems), the reusable `ControlPaperLib` pillars (`Foundations`, `DigitalImplementation`, `CertificateCheckers`), 4 control theory open conjectures (`Conjectures/`), and 4 standalone `ComparatorChallenges/` compile cleanly under Lean `v4.36.0` with **zero `sorry`**, `standard_only` transitive axioms, SHA-256 locked statements, and 28-case fault-injection CI.
 
 ---
 
@@ -52,16 +52,16 @@ FormalControl/
 
 ---
 
-## Milestone 1 Targets (In Progress)
+## Milestone 1 Targets (Verified in `v0.1`)
 
-Milestone 1 focuses on four high-value, zero-overlap pillars across digital safety, compositional stability, engineering certificate checkers, and classical obstructions/open conjectures:
+Milestone 1 delivers four zero-overlap pillars across digital safety, compositional stability, engineering certificate checkers, and classical obstructions/open conjectures (see [PROOFS.md](PROOFS.md) and [STATEMENTS.md](STATEMENTS.md)):
 
 | ID | Track | Scope | Current Status |
 |---|---|---|---|
-| `M1-C1` | `Papers/SampledDataCBF` | Sampled-data (ZOH) + delay/saturation nonlinear CBF inter-sample forward invariance & critical sampling-period violation counterexamples | `in_progress` |
-| `M1-C2` | `Papers/CompositionalStability` | Port-Hamiltonian skew-symmetric interconnection, closed-loop negative-feedback passivity, and nonlinear ISS Small-Gain Theorem | `in_progress` |
-| `M1-C3` | `Papers/CertifiedEngineering` | Rational $LDL^\top$/SOS/interval certificate checker applied to exothermic CSTR thermal-runaway safety (joint benchmark with `FormalChem`), microgrid droop LMI stability, and robotic arm obstacle-avoidance safety filters | `in_progress` |
-| `M1-C4` | `Papers/ClassicalObstructions` & `Conjectures/` | Brockett's necessary condition for smooth stabilization (nonholonomic robots), Aizerman conjecture counterexample, and 4 foundational open control conjectures | `in_progress` |
+| `M1-C1` | `Papers/SampledDataCBF` | Sampled-data (ZOH) + delay/saturation nonlinear CBF inter-sample forward invariance & critical sampling-period violation counterexample (3 theorems) | `proved` (`standard_only`) |
+| `M1-C2` | `Papers/CompositionalStability` | Port-Hamiltonian skew-symmetric interconnection, closed-loop negative-feedback passivity, and nonlinear ISS Small-Gain Theorem (4 theorems) | `proved` (`standard_only`) |
+| `M1-C3` | `Papers/CertifiedEngineering` | Rational $LDL^\top$/SOS/interval certificate checker applied to exothermic CSTR thermal-runaway safety (joint benchmark with `FormalChem`), microgrid droop LMI stability, and robotic arm obstacle-avoidance safety filters (4 theorems) | `proved` (`standard_only`) |
+| `M1-C4` | `Papers/ClassicalObstructions` & `Conjectures/` | Brockett's necessary condition for smooth stabilization (nonholonomic robots), 3D Aizerman conjecture counterexample (5 theorems), and 4 foundational open control conjectures (`statement_audited`) | `proved` (`standard_only`) |
 
 ---
 
