@@ -2,53 +2,6 @@ domain: Composition
 layer: 1
 layer_name: "Mathematical & Systems Foundations"
 entries:
-  - id: CAT-COMP-001
-    title: "Willems dissipativity: available storage and required supply"
-    target_path: "ControlPaperLib/Composition/Dissipativity.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-    primary_reference: "Willems, J.C., Dissipative dynamical systems Part I: General theory, Archive for Rational Mechanics and Analysis 45(5), 1972, 321-351."
-    key_theorems:
-      - "A system is dissipative with respect to a supply rate s if and only if its available storage V_a(x0) = sup over inputs and T >= 0 of minus the integral of s from 0 to T is finite for every state x0 reachable from a reference state"
-      - "Every storage function V satisfies V_a <= V <= V_r, where V_r is the required supply, and V_a and V_r are themselves storage functions"
-      - "The set of storage functions of a dissipative system is convex"
-    scope_notes: "Abstract state-space systems with locally integrable supply rates and a reference state from which every state is reachable. Non-claims: no differentiable-storage characterisation (see CAT-COMP-002), no discrete-time or hybrid dissipativity, no cyclo-dissipativity."
-
-  - id: CAT-COMP-002
-    title: "Nonlinear L2-gain and the Hamilton-Jacobi inequality"
-    target_path: "ControlPaperLib/Composition/L2GainHJI.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-    primary_reference: "van der Schaft, A., L2-Gain and Passivity Techniques in Nonlinear Control, 3rd ed., Springer, 2017 (chapters on L2-gain and dissipative systems)."
-    key_theorems:
-      - "For x' = f(x) + g(x)u, y = h(x) with f(0) = 0 and h(0) = 0, if a C^1 function V >= 0 with V(0) = 0 satisfies V_x f + (1/(4 gamma^2)) V_x g g^T V_x^T + h^T h <= 0, then the system has L2-gain at most gamma from the initial state 0"
-      - "The same inequality with the integrated form V(x(T)) - V(x(0)) <= integral of (gamma^2 |u|^2 - |y|^2) is equivalent to dissipativity with the supply rate gamma^2 |u|^2 - |y|^2"
-      - "For a linear system with V = x^T P x, the Hamilton-Jacobi inequality is the Riccati inequality A^T P + P A + (1/gamma^2) P B B^T P + C^T C <= 0"
-    scope_notes: "Control-affine systems with C^1 storage functions and square-integrable inputs. The existence of a solution to the inequality is assumed as a hypothesis, so this module does not claim any CARE or H-infinity existence result. Non-claims: no necessity direction (existence of a storage from finite gain), no output-feedback H-infinity synthesis."
-
-  - id: CAT-COMP-003
-    title: "Interconnection and damping assignment passivity-based control"
-    target_path: "ControlPaperLib/Composition/IDAPassivityBasedControl.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-    primary_reference: "Ortega, R., van der Schaft, A.J., Maschke, B. and Escobar, G., Interconnection and damping assignment passivity-based control of port-controlled Hamiltonian systems, Automatica 38(4), 2002, 585-596."
-    key_theorems:
-      - "For x' = (J(x) - R(x)) grad H(x) + g(x)u, if a feedback u and a function Hd satisfy the matching equation (J - R) grad H + g u = (Jd - Rd) grad Hd, then the closed loop is the port-Hamiltonian system with energy Hd"
-      - "If Rd is positive semidefinite and Hd has a strict local minimum at x*, then x* is a stable equilibrium of the closed loop with Lyapunov function Hd, and the derivative of Hd equals minus grad Hd^T Rd grad Hd"
-      - "If in addition the largest invariant set in {grad Hd^T Rd grad Hd = 0} is {x*} and sublevel sets of Hd are compact, then x* is asymptotically stable on the connected sublevel set around x*"
-    scope_notes: "Smooth port-controlled Hamiltonian systems; the matching equation is assumed solved. Non-claims: no solution theory for the matching partial differential equation, no systematic choice of Jd and Rd, no robustness analysis."
-
   - id: CAT-COMP-004
     title: "Input-output stability: Zames small-gain and passivity theorems"
     target_path: "ControlPaperLib/Composition/InputOutputStability.lean"

@@ -248,10 +248,14 @@ storage_separation:
     role: Genuinely unresolved problems. They never belong in the catalog.
 
 graduation_rule: >
-  A module graduating out of the catalog enters `formalization.yaml` with
-  `kind: core_library`, `status: proved`, `axioms: standard_only`, is imported
-  from `ControlPaperLib.lean`, and its entry is deleted from the domain file in
-  the same pull request.
+  A module graduating out of the catalog is built under `ControlPaperLib/` via
+  the `ControlPaperLib.+` library glob in `lakefile.toml` (`ControlPaperLib.lean`
+  remains a minimal root anchor), enters `formalization.yaml` with
+  `kind: core_library`, `status: proved`, `axioms: standard_only` and its
+  explicit `verified_declarations`, updates `PROOFS.md`, and has its entry
+  deleted from the domain file in the same pull request (or narrowed to a
+  non-colliding follow-up module path if only a subset of the original key
+  theorems was formalized).
 
 overlap_policy: >
   Entries deliberately avoid results already formalized in
