@@ -15,19 +15,3 @@ entries:
       - "The operator I + H2 H1 has a causal bounded inverse given by the Neumann series when gamma1 gamma2 < 1"
       - "If H1 is passive with finite gain and H2 is input-strictly passive, the negative feedback loop is finite-gain L2 stable"
     scope_notes: "Causal operators on extended L2 over [0,infinity) with zero initial data. Distinct from the existing ISS small-gain theorem in `PassivityAndSmallGain`, which composes comparison functions on states. Non-claims: no L_p for p other than 2 in the passivity theorem, no conic-sector theorem, no well-posedness for state-space realizations."
-
-  - id: CAT-COMP-005
-    title: "ISS small-gain theorem for networks and the Omega-path construction"
-    target_path: "ControlPaperLib/Composition/NetworkSmallGain.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-    primary_reference: "Dashkovskiy, S.N., Ruffer, B.S. and Wirth, F.R., Small gain theorems for large scale systems and construction of ISS Lyapunov functions, SIAM Journal on Control and Optimization 48(6), 2010, 4089-4118."
-    key_theorems:
-      - "For a gain matrix Gamma of class K-infinity gains in maximum form, the cyclic small-gain condition (every cycle gamma_{k1 k2} o ... o gamma_{kr k1}(s) < s for s > 0) holds if and only if there is a strictly increasing path sigma with Gamma(sigma(s)) < sigma(s) componentwise for s > 0"
-      - "If each subsystem i has an ISS-Lyapunov function V_i with gains gamma_ij and the gain matrix admits such a path sigma, then V(x) = max_i sigma_i^(-1)(V_i(x_i)) is an ISS-Lyapunov function for the interconnection"
-      - "For linear gains gamma_ij(s) = g_ij s with nonnegative matrix G, the cyclic small-gain condition is equivalent to every simple cycle product g_{k1 k2} ... g_{kr k1} being less than 1, it is implied by the spectral radius of G being less than 1, and the converse fails: G with all entries 0.9 satisfies the cyclic condition but has spectral radius 1.8"
-    scope_notes: "Finite interconnections with maximum-type gains on a finite index set. Catalog dependency: uses ISS-Lyapunov functions from CAT-STAB-002. Non-claims: no summation-type gains beyond the linear case, no infinite networks, no time-delay or hybrid networks."

@@ -15,7 +15,7 @@ entries:
       - "A system x' = f(x,u) with f locally Lipschitz is ISS if and only if it admits a smooth ISS-Lyapunov function V with alpha1(|x|) <= V(x) <= alpha2(|x|) and a class K-infinity function chi such that |x| >= chi(|u|) implies the derivative of V along trajectories is at most -alpha3(|x|)"
       - "ISS is equivalent to global asymptotic stability of the zero-input system together with the asymptotic gain property limsup |x(t)| <= gamma(sup |u|) (Sontag-Wang, IEEE TAC 41(9), 1996)"
       - "The cascade of an ISS system z' = g(z,x) driven by a globally asymptotically stable system x' = f(x) is globally asymptotically stable (Sontag, IEEE TAC 34(4), 1989)"
-    scope_notes: "Finite-dimensional systems with locally essentially bounded measurable inputs. Statements one and two are the hard converse directions and require comparison-function and converse-Lyapunov machinery. Non-claims: no integral-ISS, no hybrid or discrete-time ISS (see existing discrete ISS bound), no small-gain results (see CAT-COMP-005)."
+    scope_notes: "Finite-dimensional systems with locally essentially bounded measurable inputs. Statements one and two are the hard converse directions and require comparison-function and converse-Lyapunov machinery. Non-claims: no integral-ISS, no hybrid or discrete-time ISS (see existing discrete ISS bound), no small-gain results (already formalized in ControlPaperLib.Composition.NetworkSmallGain)."
 
   - id: CAT-STAB-005
     title: "Filippov solutions and nonsmooth Lyapunov stability for discontinuous systems"

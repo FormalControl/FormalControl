@@ -40,12 +40,13 @@ entries:
       - "ControlPaperLib.Foundations.LinearControl"
       - "ControlPaperLib.Foundations.PoleAssignment"
       - "ControlPaperLib.RobustAndAdaptive.SlidingModeControl"
+      - "ControlPaperLib.Foundations.WonhamMultiInput"
     primary_reference: "Utkin, V.I., Variable structure systems with sliding modes, IEEE Transactions on Automatic Control 22(2), 1977, 212-222."
     key_theorems:
       - "For a linear system in regular form z1' = A11 z1 + A12 z2, z2' = A21 z1 + A22 z2 + u with sliding surface z2 = -K z1, the reduced-order eigenvalues of A11 - A12 K can be assigned arbitrarily if and only if (A11, A12) is controllable"
       - "Under the scalar reaching condition s s' <= -eta |s| with eta > 0, the sliding variable satisfies s(t) = 0 for every t >= |s(0)| / eta (strengthening finite-time hitting to persistent invariance on the sliding surface)"
       - "Any linear plant x' = A x + B u with B of full column rank transforms via an invertible coordinate change to regular form in which matched disturbances enter only the z2 subsystem"
-    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.SlidingModeControl (which already proves finite-time reaching, sliding invariance, equivalent-control matched-disturbance rejection, regular-form reduced dynamics, and boundary-layer ultimate bounds). Catalog dependency: multi-input eigenvalue assignment depends on CAT-FOUND-002. Non-claims: no Filippov existence theory (see CAT-STAB-005), no higher-order sliding modes, no unmatched disturbances."
+    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.SlidingModeControl (which already proves finite-time reaching, sliding invariance, equivalent-control matched-disturbance rejection, regular-form reduced dynamics, and boundary-layer ultimate bounds). Builds on ControlPaperLib.Foundations.WonhamMultiInput for multi-input eigenvalue assignment. Non-claims: no Filippov existence theory (see CAT-STAB-005), no higher-order sliding modes, no unmatched disturbances."
 
   - id: CAT-ROBUST-004
     title: "Persistent-excitation converse theorem and scalar MRAC instantiation"

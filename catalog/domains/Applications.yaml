@@ -34,22 +34,6 @@ entries:
       - "General L1 impulse-response characterization: for a causal convolution operator with impulse response h in L1, its L-infinity induced gain equals |h|_L1, so L-infinity string stability holds if and only if |h|_L1 <= 1, implying |H(j w)| <= |h|_L1 <= 1 while the converse fails for an explicit underdamped second-order counterexample"
     scope_notes: "Follow-up to ControlPaperLib.Applications.PlatoonStringStability (which already proves time-domain L2 cascade attenuation from HasFiniteL2Gain, first-order-lag L-infinity peak bounds, PD predecessor-following constant-spacing resonance amplification, and positive constant-time-headway frequency attenuation). Identical vehicles in a predecessor-following topology. Non-claims: no nonlinear or heterogeneous platoons, no communication delay."
 
-  - id: CAT-APP-004
-    title: "Algebraic connectivity existence and Fiedler-rate Laplacian consensus"
-    target_path: "ControlPaperLib/Applications/GraphSpectralGapConsensus.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Applications.NetworkConsensus"
-    primary_reference: "Olfati-Saber, R. and Murray, R.M., Consensus problems in networks of agents with switching topology and time-delays, IEEE Transactions on Automatic Control 49(9), 2004, 1520-1533."
-    key_theorems:
-      - "Positive algebraic connectivity: for every connected finite undirected graph on at least two vertices, the minimum of x^T L x / |x|^2 over nonzero vectors orthogonal to the all-ones vector is attained and strictly positive, equalling the second smallest eigenvalue lambda_2(L)"
-      - "Undirected consensus without an assumed spectral-gap parameter: for every connected finite undirected graph, any solution of x' = -L x satisfies |x(t) - mean(x0) 1| <= exp(-lambda_2(L) t) |x0 - mean(x0) 1|"
-      - "Balanced-digraph Fiedler rate: for every strongly connected weight-balanced digraph, the symmetric part (L + L^T)/2 has strictly positive second smallest eigenvalue lambda_2((L + L^T)/2), and x' = -L x converges to mean(x0) 1 at rate at least lambda_2((L + L^T)/2)"
-    scope_notes: "Follow-up to ControlPaperLib.Applications.NetworkConsensus (which already proves the balanced-digraph Dirichlet identity, kernel dimension equal to connected components, average conservation, complete-graph spectral gap, and exponential convergence given a positive Rayleigh spectral-gap bound). Fixed topology, scalar agents, continuous time, no delay. Non-claims: no switching topology, no communication delay, no unbalanced digraphs, no discrete-time consensus."
-
   - id: CAT-APP-005
     title: "Time-varying stabilization of driftless systems and the unicycle"
     target_path: "ControlPaperLib/Applications/UnicycleTimeVaryingStabilization.lean"

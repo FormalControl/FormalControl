@@ -1019,6 +1019,245 @@ entries:
   - ControlPaperLib.Applications.swing_saddle
   - ControlPaperLib.Applications.swing_stability_region_compact
   - ControlPaperLib.Applications.swing_stability_region_invariant
+- id: CORE-42
+  title: Continuous Dependence on Initial Data and Parameters, Maximal-Solution Escape, and Finite Escape Witness
+  domain: Foundations
+  kind: core_library
+  path: ControlPaperLib/Foundations/ContinuousDependence.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-FOUND-004 (100% key theorems proved; general finite-escape blow-up uses ProperSpace E,
+    with R as an unconditional instance for x' = x^2 on [0, 1)).
+  verified_declarations:
+  - ControlPaperLib.Foundations.IsMaximalForwardSolution.tendsto_norm_atTop
+  - ControlPaperLib.Foundations.IsMaximalForwardSolution.unbounded
+  - ControlPaperLib.Foundations.bounded_solution_endpoint
+  - ControlPaperLib.Foundations.exists_extension_of_frequently_bounded
+  - ControlPaperLib.Foundations.forward_solution_unique
+  - ControlPaperLib.Foundations.initial_data_estimate
+  - ControlPaperLib.Foundations.parameter_estimate
+  - ControlPaperLib.Foundations.parameter_estimate_integral
+  - ControlPaperLib.Foundations.parameter_estimate_zero
+  - ControlPaperLib.Foundations.quadraticEscape_maximal
+  - ControlPaperLib.Foundations.quadraticEscape_no_continuous_extension
+  - ControlPaperLib.Foundations.quadraticEscape_no_solution
+  - ControlPaperLib.Foundations.quadraticEscape_solution
+  - ControlPaperLib.Foundations.quadraticEscape_tendsto
+- id: CORE-43
+  title: Heymann Cyclic Reduction, Multi-Input Wonham Arbitrary Pole Assignment, and Uncontrollable-Spectrum Invariance
+  domain: Foundations
+  kind: core_library
+  path: ControlPaperLib/Foundations/WonhamMultiInput.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-FOUND-002 (100% key theorems proved, completing single-input PoleAssignment.lean with
+    multi-input Heymann reduction, full Wonham iff, and uncontrollable-spectrum invariance over any field).
+  verified_declarations:
+  - ControlPaperLib.Foundations.controllabilityMatrix_surjective_iff_span
+  - ControlPaperLib.Foundations.controllable_singleInput_iff
+  - ControlPaperLib.Foundations.exists_cyclic_feedback_of_controllable
+  - ControlPaperLib.Foundations.heymann_lemma
+  - ControlPaperLib.Foundations.multiInput_charpoly_feedback_invariance_on_uncontrollable
+  - ControlPaperLib.Foundations.wonham_pole_assignment_iff
+- id: CORE-44
+  title: Network Cyclic Small-Gain Condition, Explicit Omega-Path Construction, Composite ISS-Lyapunov Function, and Linear
+    Spectral-Radius Counterexample
+  domain: Composition
+  kind: core_library
+  path: ControlPaperLib/Composition/NetworkSmallGain.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-COMP-005 (100% key theorems proved, including finite-vertex elimination Omega-path construction
+    under general continuous monotone gains, composite max-type ISS-Lyapunov theorem, and exact spectrum {0, 9/5} for the
+    all-0.9 matrix).
+  verified_declarations:
+  - ControlPaperLib.Composition.IsNetworkGain.nonneg
+  - ControlPaperLib.Composition.IsNetworkGain.of_classK
+  - ControlPaperLib.Composition.IsOmegaPath.cyclicSmallGain
+  - ControlPaperLib.Composition.IsOmegaPath.walk_lt
+  - ControlPaperLib.Composition.NetworkDissipation.active
+  - ControlPaperLib.Composition.NetworkDissipation.antitone
+  - ControlPaperLib.Composition.NetworkDissipation.tendsto_max
+  - ControlPaperLib.Composition.apply_gainInverse
+  - ControlPaperLib.Composition.cycleProducts_of_mulVec_lt
+  - ControlPaperLib.Composition.cyclicSmallGain_iff_exists_omegaPath
+  - ControlPaperLib.Composition.cyclicSmallGain_not_spectral_converse
+  - ControlPaperLib.Composition.cyclicSmallGain_of_gainSpectralRadius_lt_one
+  - ControlPaperLib.Composition.exists_mulVec_lt_of_gainSpectralRadius_lt_one
+  - ControlPaperLib.Composition.gainInverse_apply
+  - ControlPaperLib.Composition.gainInverse_classKInf
+  - ControlPaperLib.Composition.gainSpectralRadius_lt_one_iff
+  - ControlPaperLib.Composition.gainSpectralRadius_lt_one_of_mulVec_lt
+  - ControlPaperLib.Composition.isOmegaPath_iff_maxGain
+  - ControlPaperLib.Composition.linearGains_regular
+  - ControlPaperLib.Composition.linear_cyclicSmallGain_iff_cycleProducts
+  - ControlPaperLib.Composition.networkInputGain_classK
+  - ControlPaperLib.Composition.networkInputGain_classKInf
+  - ControlPaperLib.Composition.networkInputGain_regular
+  - ControlPaperLib.Composition.networkLyapunov_bounds
+  - ControlPaperLib.Composition.networkLyapunov_continuous
+  - ControlPaperLib.Composition.network_iss_lyapunov
+  - ControlPaperLib.Composition.nineTenths_eigenvector
+  - ControlPaperLib.Composition.nineTenths_spectrum
+  - ControlPaperLib.Composition.walkGain_linear
+- id: CORE-45
+  title: Discrete-Time Supermartingale Ville Safety Bounds, c-Drift Finite-Horizon Bounds, and Deterministic Specialization
+  domain: Safety
+  kind: core_library
+  path: ControlPaperLib/Safety/StochasticBarrierCertificates.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-SAFE-005 (100% key theorems proved, including finite- and infinite-horizon Ville inequalities
+    via hitting times, c-supermartingale drift bounds, and both direct and Dirac-measure deterministic specializations).
+  verified_declarations:
+  - ControlPaperLib.Safety.deterministic_barrier
+  - ControlPaperLib.Safety.deterministic_barrier_of_dirac
+  - ControlPaperLib.Safety.stochastic_barrier_finite
+  - ControlPaperLib.Safety.stochastic_barrier_finite_of_drift
+  - ControlPaperLib.Safety.stochastic_barrier_finite_of_drift_of_initial
+  - ControlPaperLib.Safety.stochastic_barrier_finite_of_initial
+  - ControlPaperLib.Safety.stochastic_barrier_infinite
+  - ControlPaperLib.Safety.stochastic_barrier_infinite_of_initial
+  - ControlPaperLib.Safety.ville_inequality_finite
+- id: CORE-46
+  title: 'Economic MPC: Strict Dissipativity, Rotated Stage Cost and Value Function, Closed-Loop Asymptotic Stability, and
+    Asymptotic Average Performance'
+  domain: OptimalControl
+  kind: core_library
+  path: ControlPaperLib/OptimalControl/EconomicMPC.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-OPT-002 (100% key theorems proved; closed-loop attractivity is unconditional while Lyapunov
+    stability assumes continuity of the rotated value function at the steady state relative to the feasible set).
+  verified_declarations:
+  - ControlPaperLib.OptimalControl.EconomicMPC.asymptotic_stability
+  - ControlPaperLib.OptimalControl.EconomicMPC.averageCost_le
+  - ControlPaperLib.OptimalControl.EconomicMPC.average_performance_of_compact
+  - ControlPaperLib.OptimalControl.EconomicMPC.closedLoop_feasible
+  - ControlPaperLib.OptimalControl.EconomicMPC.closedLoop_steady
+  - ControlPaperLib.OptimalControl.EconomicMPC.closedLoop_tendsto
+  - ControlPaperLib.OptimalControl.EconomicMPC.economicValue_descent
+  - ControlPaperLib.OptimalControl.EconomicMPC.economicValue_eq_cost
+  - ControlPaperLib.OptimalControl.EconomicMPC.economicValue_lower_bound
+  - ControlPaperLib.OptimalControl.EconomicMPC.eventually_averageCost_le
+  - ControlPaperLib.OptimalControl.EconomicMPC.exists_closedLoop
+  - ControlPaperLib.OptimalControl.EconomicMPC.hasMinimizers_of_compact
+  - ControlPaperLib.OptimalControl.EconomicMPC.limsup_averageCost_le
+  - ControlPaperLib.OptimalControl.EconomicMPC.lyapunov_descent
+  - ControlPaperLib.OptimalControl.EconomicMPC.recursive_feasibility
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedStageCost_lower_bound
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedStageCost_nonneg
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedStageCost_pos
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_descent
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_eq
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_eq_cost
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_eq_normalized
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_lower_bound
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_pos
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotatedValue_steady
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotated_isMinOn_iff
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotated_planCost_eq
+  - ControlPaperLib.OptimalControl.EconomicMPC.rotated_planCost_eq_normalized
+  - ControlPaperLib.OptimalControl.EconomicMPC.shift_feasible
+  - ControlPaperLib.OptimalControl.EconomicMPC.steady_plan_feasible
+- id: CORE-47
+  title: Spectral-Norm Weyl Perturbation, Vectorized Gram-Subspace Orthogonal Projection, and End-to-End Infeasible Rational
+    SOS Certification
+  domain: CertificateCheckers
+  kind: core_library
+  path: ControlPaperLib/CertificateCheckers/SpectralRationalProjection.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-CERT-004 (100% key theorems proved, completing RationalProjection.lean; posDef_of_spectral_perturbation
+    requires symmetry only on Q and the Rayleigh lower bound on Q0).
+  verified_declarations:
+  - ControlPaperLib.CertificateCheckers.IsGramOrthogonalProjection.unique
+  - ControlPaperLib.CertificateCheckers.existsUnique_gramOrthogonalProjection
+  - ControlPaperLib.CertificateCheckers.exists_rowSpaceInverse
+  - ControlPaperLib.CertificateCheckers.gramFrobeniusNorm_sq
+  - ControlPaperLib.CertificateCheckers.gramOrthogonalProjection_rat_and_residual_bound
+  - ControlPaperLib.CertificateCheckers.mem_gramAffineSubspace_iff_mulVec
+  - ControlPaperLib.CertificateCheckers.mem_map_gramAffineSubspace_iff_mulVec
+  - ControlPaperLib.CertificateCheckers.orthogonalProjection_rat_and_l2_residual_bound
+  - ControlPaperLib.CertificateCheckers.posDef_of_spectral_perturbation
+  - ControlPaperLib.CertificateCheckers.quadForm_abs_le_spectralNorm
+  - ControlPaperLib.CertificateCheckers.ratRoundProjectGram_infeasible_preserves_pd
+  - ControlPaperLib.CertificateCheckers.spectralNorm_le_frobenius
+  - ControlPaperLib.CertificateCheckers.spectralNorm_le_iff
+  - ControlPaperLib.CertificateCheckers.spectralNorm_le_maxRowSum
+- id: CORE-48
+  title: 'Data-Rate Theorem: Complex-Mode Volume Necessity, Scalar Wong-Brockett Characterization, and Diagonalizable Multidimensional
+    Zoom-In/Zoom-Out Stabilization'
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/DataRateTheorem.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-DIG-006 (100% key theorems proved; volume necessity counts complex eigenvalues by algebraic
+    multiplicity for N >= 1, scalar iff covers critical N = |a|, and multidimensional stabilization assumes modal actuation
+    B R = P).
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.FeedbackCodec.finiteControl
+  - ControlPaperLib.DigitalImplementation.dataRate_det_necessity
+  - ControlPaperLib.DigitalImplementation.dataRate_volume_necessity
+  - ControlPaperLib.DigitalImplementation.dataRate_volume_necessity_of_blocks
+  - ControlPaperLib.DigitalImplementation.diagonalZoom_card
+  - ControlPaperLib.DigitalImplementation.diagonal_dataRate_sufficiency
+  - ControlPaperLib.DigitalImplementation.scalarZoom_global
+  - ControlPaperLib.DigitalImplementation.scalar_dataRate_iff
+  - ControlPaperLib.DigitalImplementation.scalar_dataRate_necessity
+  - ControlPaperLib.DigitalImplementation.scalar_dataRate_sufficiency
+  - ControlPaperLib.DigitalImplementation.two_le_alphabet
+  - ControlPaperLib.DigitalImplementation.unstableBitRate_of_blocks
+- id: CORE-49
+  title: Positive Algebraic Connectivity (Second Smallest Laplacian Eigenvalue) and Unconditional Fiedler-Rate Consensus on
+    Undirected and Balanced Digraphs
+  domain: Applications
+  kind: core_library
+  path: ControlPaperLib/Applications/GraphSpectralGapConsensus.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-APP-004 (100% key theorems proved, completing NetworkConsensus.lean with compactness proof
+    of lambda_2 > 0 matching Mathlib's sorted second smallest eigenvalue and direct consensus rates without an external gap
+    hypothesis).
+  verified_declarations:
+  - ControlPaperLib.Applications.IsAlgebraicConnectivity.minimum
+  - ControlPaperLib.Applications.IsAlgebraicConnectivity.quotient_minimum
+  - ControlPaperLib.Applications.balanced_digraph_consensus_fiedler_rate
+  - ControlPaperLib.Applications.balanced_graphLaplacian_algebraic_connectivity
+  - ControlPaperLib.Applications.graphLaplacian_algebraic_connectivity
+  - ControlPaperLib.Applications.graphLaplacian_symmetricPart
+  - ControlPaperLib.Applications.symmetricPart_connected_of_strongly_connected
+  - ControlPaperLib.Applications.symmetricPart_isHermitian
+  - ControlPaperLib.Applications.symmetricPart_quadForm
+  - ControlPaperLib.Applications.symmetricPart_symm
+  - ControlPaperLib.Applications.undirected_consensus_fiedler_rate
+  - ControlPaperLib.Applications.zeroSumUnitSphere_isCompact
+  - ControlPaperLib.Applications.zeroSumUnitSphere_nonempty
 - id: M1-C1
   title: Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation
   domain: Safety

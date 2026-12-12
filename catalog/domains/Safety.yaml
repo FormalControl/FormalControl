@@ -16,18 +16,3 @@ entries:
       - "Haddad: for an upper semicontinuous set-valued map F with nonempty compact convex values and linear growth, a closed set K is viable for x' in F(x) if and only if F(x) meets T_K(x) for every x in K"
       - "The viability kernel of a closed set K, the set of initial states with at least one solution that stays in K, is the largest closed viable subset of K when F has the properties above"
     scope_notes: "Finite-dimensional differential inclusions, closed constraint sets, forward-in-time solutions. Non-claims: no control-barrier-function formulation (continuous CBFs are covered elsewhere), no discrete-time viability, no computational kernel algorithms, no Hamilton-Jacobi characterisation."
-
-  - id: CAT-SAFE-005
-    title: "Stochastic barrier certificates and supermartingale safety bounds"
-    target_path: "ControlPaperLib/Safety/StochasticBarrierCertificates.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.DiscreteDynamics"
-      - "ControlPaperLib.Safety.ControlBarrierFunctions"
-    primary_reference: "Prajna, S., Jadbabaie, A. and Pappas, G.J., A framework for worst-case and stochastic safety verification using barrier certificates, IEEE Transactions on Automatic Control 52(8), 2007, 1415-1428."
-    key_theorems:
-      - "If B >= 0 and E[B(x_(k+1)) | x_k] <= B(x_k) for a discrete-time Markov process, then for every gamma > 0 the probability that B(x_k) >= gamma for some k is at most B(x_0)/gamma (Ville's inequality for nonnegative supermartingales)"
-      - "If instead E[B(x_(k+1)) | x_k] <= B(x_k) + c, then the probability that B(x_k) >= gamma for some k <= N is at most (B(x_0) + c N)/gamma"
-      - "For deterministic dynamics the supermartingale condition becomes B(f(x)) <= B(x), and B(x_0) < gamma implies the state never enters {B >= gamma}"
-    scope_notes: "Discrete-time Markov processes on a measurable state space, following Kushner (Stochastic Stability and Control, Academic Press, 1967) for the discrete-time bound. Non-claims: no continuous-time diffusion version, no synthesis of B by sum-of-squares programming, no controlled (CBF-style) stochastic safety filter."

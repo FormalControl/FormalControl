@@ -17,22 +17,6 @@ entries:
       - "On the critical region containing the origin in its interior where no input or state constraint is active, the first input of z*(x) equals the finite-horizon LQR feedback obtained from the Riccati recursion"
     scope_notes: "Linear time-invariant prediction models, quadratic stage and terminal costs, polyhedral constraints, strictly convex cost. Non-claims: no region-enumeration algorithm, no closed-loop stability or recursive-feasibility result (the nominal terminal-cost argument is in `BellmanAndMPC`), no mixed-integer or nonlinear case."
 
-  - id: CAT-OPT-002
-    title: "Economic MPC: strict dissipativity, rotated cost and closed-loop convergence"
-    target_path: "ControlPaperLib/OptimalControl/EconomicMPC.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.DiscreteDynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
-    primary_reference: "Diehl, M., Amrit, R. and Rawlings, J.B., A Lyapunov function for economic optimizing model predictive control, IEEE Transactions on Automatic Control 56(3), 2011, 703-707."
-    key_theorems:
-      - "If the stage cost l is strictly dissipative with respect to a steady state (xs, us) with storage lambda, then the rotated stage cost l(x,u) - l(xs,us) + lambda(x) - lambda(f(x,u)) is nonnegative and positive definite in x - xs"
-      - "For the finite-horizon problem with terminal constraint x_N = xs, the rotated value function equals V_N(x) + lambda(x) - N l(xs,us), and it is a Lyapunov function for the receding-horizon closed loop on the feasible set, so xs is asymptotically stable"
-      - "Under the same assumptions, the asymptotic average closed-loop cost is at most l(xs,us) (Angeli-Amrit-Rawlings, IEEE TAC 57(7), 2012)"
-    scope_notes: "Discrete-time systems with compact constraints, continuous stage cost and a terminal equality constraint. Non-claims: no terminal-penalty or no-terminal-constraint economic MPC, no periodic or transient optimal operation, no stochastic economic MPC."
-
   - id: CAT-OPT-003
     title: "Dynamic programming principle and viscosity solution of the Hamilton-Jacobi-Bellman\
   \ equation"
