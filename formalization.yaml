@@ -936,8 +936,8 @@ entries:
   semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): mathematical soundness, anti-cheat,
     isolation, and privacy verified (0 P0)'
   notes: Proves time-domain L2 cascade bounds from HasFiniteL2Gain, first-order-lag L-infinity string stability, constant-spacing
-    resonant amplification, and positive constant-time-headway frequency attenuation; Plancherel H-infinity-to-L2 bridge and
-    general L1 convolution characterization remain tracked in catalog CAT-APP-003 (PlatoonL1FrequencyStringStability.lean).
+    resonant amplification, and positive constant-time-headway frequency attenuation; the Plancherel H-infinity-to-L2 bridge,
+    exact N-vehicle induced L2 gain, and general L1 convolution characterization are now completed by CORE-72 (PlatoonL1FrequencyStringStability.lean).
   verified_declarations:
   - ControlPaperLib.Applications.cascade_frequency_gain
   - ControlPaperLib.Applications.cascade_frequency_gain_tendsto_atTop
@@ -1803,6 +1803,220 @@ entries:
   - ControlPaperLib.DigitalImplementation.predictor_l2_stabilization
   - ControlPaperLib.DigitalImplementation.predictor_solution_of_integrable
   - ControlPaperLib.DigitalImplementation.predictor_solution_unique
+- id: CORE-66
+  title: 'Sampled-Data Stabilization via Approximate Discrete-Time Models: Euler Consistency, Corrected SPAS Transfer, Unbounded-Controller
+    Counterexample, and Emulated Linear Feedback'
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/SampledDataStabilization.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION under refutation-and-correction standard)'
+  notes: 'Graduated from catalog CAT-DIG-002 under refutation-and-correction standard: the literal informal wording of catalog
+    key theorem 2 omitted uniform boundedness of the controller family on compact state sets and is formally refuted by euler_spas_counterexample
+    (f(x,u) = u_1 x + u_2 with kappa(T,x) = (2/T, -3x/T) makes Euler map identically 0 while exact ZOH samples grow with multiplier
+    (3 - exp 2)/2); sampled_spas_of_euler proves the corrected Nesic-Teel-Kokotovic SPAS transfer theorem with uniform compact-set
+    controller boundedness alongside euler_one_step_consistency and emulated_linear_feedback_exponential.'
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.IsSampledFeedbackSolution.zoh
+  - ControlPaperLib.DigitalImplementation.emulated_linear_feedback_exponential
+  - ControlPaperLib.DigitalImplementation.euler_one_step_consistency
+  - ControlPaperLib.DigitalImplementation.euler_spas_counterexample
+  - ControlPaperLib.DigitalImplementation.sampled_spas_of_euler
+- id: CORE-67
+  title: 'Global Stabilization of Linear Systems with Bounded Controls: Unstable Eigenvalue Obstruction, Teel Nested Saturation,
+    and Sussmann-Sontag-Yang Stabilizability Theorem'
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/BoundedControlStabilization.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-DIG-005 (100% key theorems proved, completing 100% of the DigitalImplementation Foundation
+    Catalog; uses InputSaturationSpec / clampSatVec / IsWithinSaturation, proves unstable_eigenvalue_obstruction and no_bounded_feedback_of_unstable,
+    Teel nested-saturation global stabilization for arbitrary n-integrator chains, and full Sussmann-Sontag-Yang bounded global
+    stabilization for stabilizable pairs with closed-left-half-plane spectrum including arbitrary multiplicities, purely imaginary
+    modes, and higher-order Jordan blocks).
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.no_bounded_feedback_of_unstable
+  - ControlPaperLib.DigitalImplementation.sussmann_sontag_yang_bounded_stabilization
+  - ControlPaperLib.DigitalImplementation.teel_integrator_chain_stabilization
+  - ControlPaperLib.DigitalImplementation.unstable_eigenvalue_obstruction
+- id: CORE-68
+  title: 'High-Gain Observers: Exponential Error Decay from Hurwitz Gramians, Uniform Peaking Lower Bound, and Semiglobal
+    Saturated Output-Feedback Recovery'
+  domain: Estimation
+  kind: core_library
+  path: ControlPaperLib/Estimation/HighGainObserver.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-EST-002 (100% key theorems proved for integrator-chain canonical systems with globally
+    Lipschitz nonlinearity; constructs the fast Lyapunov matrix directly from the Hurwitz polynomial via hurwitzGramian, proves
+    a uniform linear peaking lower bound for all eps > 0 and arbitrary initial errors with bounded supremum, and proves Khalil-Esfandiari
+    semiglobal output-feedback recovery including closed-loop existence and fast-time invariance; excludes coordinate transformation
+    to canonical form, measurement-noise amplification, and extended high-gain observers).
+  verified_declarations:
+  - ControlPaperLib.Estimation.HighGain.exponential_decay
+  - ControlPaperLib.Estimation.HighGain.fast_lyapunov
+  - ControlPaperLib.Estimation.HighGain.linear_peaking
+  - ControlPaperLib.Estimation.HighGain.saturated_well_posed
+  - ControlPaperLib.Estimation.HighGain.scaled_dynamics
+  - ControlPaperLib.Estimation.HighGain.semiglobal_recovery
+  - ControlPaperLib.Estimation.HighGain.semiglobal_recovery_in_region
+- id: CORE-69
+  title: 'Discrete-Time Extended Kalman Filter: Deterministic Exponential Convergence, Mean-Square Exponential Boundedness,
+    and Uniform LTV Riccati Covariance Bounds'
+  domain: Estimation
+  kind: core_library
+  path: ControlPaperLib/Estimation/ExtendedKalmanFilter.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-EST-005 (100% key theorems proved, completing 100% of the Estimation Foundation Catalog;
+    proves local deterministic exponential convergence, stochastic mean-square exponential boundedness on a probability space
+    under a.s.-bounded process/measurement noise and local quadratic linearization remainders, and Deyst-Price / Jazwinski
+    uniform positive-definite upper and lower bounds for the LTV Kalman Riccati recursion from uniform complete observability
+    and controllability).
+  verified_declarations:
+  - ControlPaperLib.Estimation.EKF.deterministic_exponential_convergence
+  - ControlPaperLib.Estimation.EKF.joseph
+  - ControlPaperLib.Estimation.EKF.local_error_bound
+  - ControlPaperLib.Estimation.EKF.riccati_covariance_bounds
+  - ControlPaperLib.Estimation.EKF.riccati_covariance_bounds_from_start
+  - ControlPaperLib.Estimation.EKF.stochastic_mean_square_bound
+- id: CORE-70
+  title: 'Finite-Horizon Optimal Control: Dynamic Programming Principle, HJB Viscosity Solution, and Crandall-Ishii-Lions Comparison
+    and Uniqueness'
+  domain: OptimalControl
+  kind: core_library
+  path: ControlPaperLib/OptimalControl/HJBViscosity.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-OPT-003 (100% key theorems proved, completing 100% of the OptimalControl Foundation Catalog;
+    uses right-continuous piecewise-constant admissible step controls with Picard-Lindelof trajectory existence/uniqueness,
+    proves bounded joint Lipschitz regularity and the dynamic programming principle, proves V is a viscosity solution of -V_t
+    - min_u (f . DV + l) = 0 with V(T, x) = g(x), and proves the Crandall-Ishii-Lions comparison and uniqueness theorem for
+    bounded uniformly continuous viscosity solutions on [0, T] x E including the t = 0 boundary).
+  verified_declarations:
+  - ControlPaperLib.OptimalControl.HJB.Problem.IsArc.piecewise_C1
+  - ControlPaperLib.OptimalControl.HJB.Problem.IsArc.unique
+  - ControlPaperLib.OptimalControl.HJB.Problem.comparison
+  - ControlPaperLib.OptimalControl.HJB.Problem.dynamic_programming
+  - ControlPaperLib.OptimalControl.HJB.Problem.exists_arc
+  - ControlPaperLib.OptimalControl.HJB.Problem.flow_arc
+  - ControlPaperLib.OptimalControl.HJB.Problem.flow_bound
+  - ControlPaperLib.OptimalControl.HJB.Problem.flow_start
+  - ControlPaperLib.OptimalControl.HJB.Problem.hjb_min
+  - ControlPaperLib.OptimalControl.HJB.Problem.running_integral
+  - ControlPaperLib.OptimalControl.HJB.Problem.terminal
+  - ControlPaperLib.OptimalControl.HJB.Problem.unique
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_bound
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_buc
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_lipschitz
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_solution
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_space_lipschitz
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_subsolution
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_supersolution
+  - ControlPaperLib.OptimalControl.HJB.Problem.value_unique
+- id: CORE-71
+  title: 'Topological Obstruction to Global Attitude Stabilization on SO(3), Unconditional Non-Contractibility of SO(3), and
+    Quaternion Unwinding'
+  domain: Applications
+  kind: core_library
+  path: ControlPaperLib/Applications/AttitudeObstruction.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-APP-002 (100% key theorems proved; exceeds catalog scope by proving so3_not_contractible
+    unconditionally with zero extra assumptions via the S^3 -> SO(3) double covering map and homotopy lifting, proves GAS implies
+    contractibility for both continuous semiflows and locally Lipschitz vector fields, and proves asymptotic stability of north,
+    instability of south, and near-2pi unwinding traversal for the rigid-body quaternion PD closed loop on S^3 x R^3).
+  verified_declarations:
+  - ControlPaperLib.Applications.Attitude.Solution.angle_le_travel
+  - ControlPaperLib.Applications.Attitude.Solution.converges
+  - ControlPaperLib.Applications.Attitude.Solution.damping
+  - ControlPaperLib.Applications.Attitude.Solution.unit
+  - ControlPaperLib.Applications.Attitude.Solution.unwinding
+  - ControlPaperLib.Applications.Attitude.angle_at_south
+  - ControlPaperLib.Applications.Attitude.antipode_ne
+  - ControlPaperLib.Applications.Attitude.contractible_of_gas
+  - ControlPaperLib.Applications.Attitude.contractible_of_vectorFieldGAS
+  - ControlPaperLib.Applications.Attitude.energy_deriv
+  - ControlPaperLib.Applications.Attitude.euler_equation
+  - ControlPaperLib.Applications.Attitude.north_asymptotically_stable
+  - ControlPaperLib.Applications.Attitude.not_gas_of_not_contractible
+  - ControlPaperLib.Applications.Attitude.pd_equilibria
+  - ControlPaperLib.Applications.Attitude.rotation_covering
+  - ControlPaperLib.Applications.Attitude.rotation_eq_iff
+  - ControlPaperLib.Applications.Attitude.rotation_surjective
+  - ControlPaperLib.Applications.Attitude.same_attitude
+  - ControlPaperLib.Applications.Attitude.so3_no_locallyLipschitz_gas
+  - ControlPaperLib.Applications.Attitude.so3_not_contractible
+  - ControlPaperLib.Applications.Attitude.so3_not_gas
+  - ControlPaperLib.Applications.Attitude.solution_exists
+  - ControlPaperLib.Applications.Attitude.south_unstable
+  - ControlPaperLib.Applications.Attitude.trace_rotation
+  - ControlPaperLib.Applications.Attitude.travel_near_south
+  - ControlPaperLib.Applications.Attitude.unwinding_near_south
+- id: CORE-72
+  title: 'Platoon Frequency-Domain H-Infinity to L2 Plancherel Bridge, Exact N-Vehicle Induced L2 Gain, and General L1 Convolution
+    String Stability'
+  domain: Applications
+  kind: core_library
+  path: ControlPaperLib/Applications/PlatoonL1FrequencyStringStability.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-APP-003 (100% key theorems proved, completing PlatoonStringStability.lean and closing the
+    final partial follow-up from the initial 52-entry catalog; proves the Plancherel H-infinity-to-L2 bridge via Mathlib tempered
+    distributions, exact N-link induced L2 gain (sup |H(jw)|)^N on real causal inputs, L-infinity string stability iff ||h||_L1
+    <= 1, and an explicit underdamped Butterworth counterexample with sup |H(jw)| = 1 and ||h||_L1 = (1 + e^-pi)/(1 - e^-pi)
+    > 1).
+  verified_declarations:
+  - ControlPaperLib.Applications.butterworth_integrable
+  - ControlPaperLib.Applications.butterworth_l1
+  - ControlPaperLib.Applications.butterworth_l1_gt_one
+  - ControlPaperLib.Applications.butterworth_negative
+  - ControlPaperLib.Applications.butterworth_response
+  - ControlPaperLib.Applications.butterworth_response_le_one
+  - ControlPaperLib.Applications.butterworth_response_sq
+  - ControlPaperLib.Applications.butterworth_response_sup
+  - ControlPaperLib.Applications.butterworth_string_counterexample
+  - ControlPaperLib.Applications.causalLink_eq_integral
+  - ControlPaperLib.Applications.causalLink_hasFiniteL2Gain
+  - ControlPaperLib.Applications.causalLink_l2
+  - ControlPaperLib.Applications.causalLink_peak_approx
+  - ControlPaperLib.Applications.linkCascade_l2
+  - ControlPaperLib.Applications.linkCascade_l2_step
+  - ControlPaperLib.Applications.linkCascade_l2_string_stable
+  - ControlPaperLib.Applications.linkCascade_linf_iff
+  - ControlPaperLib.Applications.linkCascade_linf_string_stable
+  - ControlPaperLib.Applications.linkCascade_succ
+  - ControlPaperLib.Applications.linkL2Gain_eq
+  - ControlPaperLib.Applications.linkL2Gain_isLeast
+  - ControlPaperLib.Applications.linkL2Gain_tendsto_atTop
+  - ControlPaperLib.Applications.linkLInfGain_eq
+  - ControlPaperLib.Applications.linkLInfGain_isLeast
+  - ControlPaperLib.Applications.linkResponse_le_l1
+  - ControlPaperLib.Applications.linkResponse_pow_le_l2_bound
+  - ControlPaperLib.Applications.linkResponse_sup_le_l1
+  - ControlPaperLib.Applications.linkResponse_unit_of_l1
 - id: M1-C1
   title: Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation
   domain: Safety

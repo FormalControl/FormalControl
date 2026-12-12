@@ -1,20 +1,4 @@
 domain: OptimalControl
 layer: 2
 layer_name: "Core Control Theory"
-entries:
-  - id: CAT-OPT-003
-    title: "Dynamic programming principle and viscosity solution of the Hamilton-Jacobi-Bellman\
-  \ equation"
-    target_path: "ControlPaperLib/OptimalControl/HJBViscosity.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.GronwallAndComparison"
-      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
-    primary_reference: "Bardi, M. and Capuzzo-Dolcetta, I., Optimal Control and Viscosity Solutions of Hamilton-Jacobi-Bellman Equations, Birkhauser, 1997, Ch. III."
-    key_theorems:
-      - "For a finite-horizon problem with compact input set, dynamics and running cost Lipschitz in the state uniformly in the input, and bounded Lipschitz terminal cost, the value function V is bounded and Lipschitz in x, and satisfies V(t,x) = inf over inputs of [integral from t to t+h of the running cost + V(t+h, x(t+h))] for every h > 0 (dynamic programming principle)"
-      - "V is a viscosity solution of -V_t - min over u of [f(x,u) . DV + l(x,u)] = 0 with V(T,x) equal to the terminal cost"
-      - "Comparison: a bounded uniformly continuous viscosity subsolution lies below a bounded uniformly continuous viscosity supersolution whenever it does at the terminal time, so V is the unique such solution"
-    scope_notes: "Finite horizon, deterministic dynamics, relaxed regularity not covered. Non-claims: no stochastic (second-order) HJB, no infinite-horizon or unbounded-cost case, no state constraints, no numerical schemes."
+entries: []
