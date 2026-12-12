@@ -1,0 +1,154 @@
+# FormalControl 与 ControlPaperLib
+
+**控制理论、信息物理系统安全与可认证控制工程的数学基础，在 Lean 4 中逐条机器校验。**
+
+[概览](#概览) · [当前状态](#当前状态) · [设计约定](#设计约定) · [仓库结构](#仓库结构) · [验证模型](#验证模型) · [论文套件](#论文套件milestone-1-已验证--milestone-2-已审查) · [快速开始](#快速开始) · [文档入口](#文档入口)
+
+<sub>English：[`README.md`](README.md)。英文页为准，两页在同一次提交内维护。</sub>
+
+---
+
+## 概览
+
+控制理论有成熟的数学传统：Lyapunov 稳定性、无源性与小增益、屏障函数、MPC、观测器。但这些结论在工程中往往带着隐含的理想化假设，例如连续时间信号、无限精度的数值，以及不受限的执行器。**FormalControl** 提供一套共享、可复用的 Lean 4 基础，使控制结论可以被精确陈述、一次证明，并显式写明其数字实现与物理假设。
+
+可复用的核心库为 **`ControlPaperLib`**，基于 Lean 4.36.0 与 Mathlib `v4.36.0`，版本分别由 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json) 固定。
+
+当前实际验证的范围比上述范畴窄，数字在下一节精确给出。
+
+## 当前状态
+
+**`v0.2` — 核心基础覆盖 10/10 科学域、Milestone 1 已验证、Milestone 2 陈述已审查、Foundation Catalog 上线。** 全部数字取自 [`formalization.yaml`](formalization.yaml) 与 [`catalog/domains/`](catalog/README.md)，并由 [`scripts/check_repo.py`](scripts/check_repo.py) 与 [`PROOFS.md`](PROOFS.md)、[`STATEMENTS.md`](STATEMENTS.md) 逐项核对。
+
+- **202 条内核验证定理**，分属 **21 个 `proved` 条目**，全部处于 `standard_only` 公理配置（`propext`、`Classical.choice`、`Quot.sound`），零 `sorry`：
+  - **核心库 `ControlPaperLib/`**：**17 个 `core_library` 模块**（`CORE-01` 至 `CORE-17`，共 `3,623` 行，**186 条**内核验证公开定理），覆盖全部 **10/10 科学域**加 `Meta`，全部单独登记在 `formalization.yaml` 并逐条通过内核公理审计。`Megatheorems/registry.yaml` 当前含 **0** 条公理。
+  - **Milestone 1 论文套件**：**4 个 `paper` 条目**（`M1-C1` 至 `M1-C4`），共 **16 条**核心定理。
+- **16 个 `statement_audited` 条目**（共 **42 个**已审声明），加上上述 21 个已证条目，`formalization.yaml` 共计 **37 个条目**；**20 个陈述文件**（8 个 `Papers/*/Statement.lean`、4 个 `Conjectures/*.lean`、8 个 `ComparatorChallenges/*.lean`）由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定：
+  - **Milestone 2 论文套件**（`M2-C1` 至 `M2-C4`）：4 个经跨模型语义审查的陈述套件，共 **13 条** `Prop`（待补 `Proof.lean`）。
+  - **4 个开放猜想**（`Conjectures/`，`CONJ-01` 至 `CONJ-04`，8 个已审声明）与 **8 个 comparator 挑战**（`ComparatorChallenges/`，`COMP-C1` 至 `COMP-C4` 与 `COMP-M2-C1` 至 `COMP-M2-C4`，21 个已审声明）。
+- **Foundation Catalog（[`catalog/`](catalog/README.md)）**：覆盖全部 **10 个科学域**的 **52 个**待形式化经典控制模块（156 个目标定理），与现有 `ControlPaperLib/` 零冲突。
+- **28 个故障注入用例**（20 个静态、8 个内核）验证检查脚本确实会拒绝各类缺陷，由 [`scripts/self_test_ci.py`](scripts/self_test_ci.py) 运行。
+
+## 设计约定
+
+- **开放与互操作。** 许可证为 Apache-2.0。只采用 Apache-2.0、MIT 或 BSD 的上游代码，明确排除 copyleft（例如 GPL-3.0）与非商用或限制 AI 使用的条款。设计上与 [Mathlib](https://github.com/leanprover-community/mathlib4)、[Physlib](https://github.com/leanprover-community/physlib)、[LeanForControl](https://github.com/AnandGokhale/LeanForControl)、[google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)、[PDEAtlas / SymLean](https://github.com/lean-dojo/PDEAtlas) 与 [FormalChem](https://github.com/FormalChem/FormalChem) 互补。与 LeanForControl 和 formal-papers 的边界，以及被排除的作品，见 [`ROADMAP.zh-CN.md`](ROADMAP.zh-CN.md)。
+- **显式的 `DigitalImplementationAssumptions`。** 采样周期 $T_s$、零阶保持（ZOH）、执行器延迟、输入饱和与测量误差，写成带类型的假设，而不是藏在定义里。事件触发时刻表、均匀量化器与有界丢包也有各自的结构。
+- **外部求解器到 Lean 的 `CertificateCheckers`。** 数值搜索（Python、SDP、SOS、QP 求解器寻找 Lyapunov 矩阵、屏障证书或 LMI 见证）不在可信基之内。Lean 4 内核检查精确有理数据：有理 $LDL^\top$、SOS 多项式恒等式与区间算术。
+- **严格的内核完整性。** 声称已证明的结果零 `sorry`；对每个已登记定理做传递的 `#print axioms` 审计；陈述文件哈希锁定；故障注入自测；独立的 `ComparatorChallenges/`。`axiom` 只允许出现在 `ControlPaperLib/Megatheorems/`，并须登记。
+
+## 仓库结构
+
+```text
+FormalControl/
+├── README.md                        英文说明（权威）
+├── README.zh-CN.md                  本页
+├── ROADMAP.md / ROADMAP.zh-CN.md    路线图
+├── LICENSE                          Apache-2.0
+├── CITATION.cff
+├── AI-POLICY.md                     AI 辅助形式化与语义审查的标准
+├── CONTRIBUTING.md
+├── formalization.yaml               机器可读的已验证/已审登记表（37 条目，schema 0.4）
+├── STATEMENTS.md                    已审陈述、开放猜想与 comparator 的索引
+├── PROOFS.md                        内核验证（零 sorry）证明的索引（202 条定理）
+├── ControlPaperLib/                 可复用的核心库（17 个模块，3,623 行，186 条定理）
+│   ├── Foundations/                 前向解、比较函数、Gronwall、LTI/Gramian/Schur、不变性、离散 RPI 动力学
+│   ├── Composition/                 耗散存储代数、port-Hamiltonian 斜对称互联、无源性、小增益核心
+│   ├── Stability/                   连续/离散 Lyapunov 稳定性、ISS、平均驻留时间切换系统
+│   ├── Safety/                      控制仿射 CBF（连续、ZOH、分段、鲁棒）与最小范数半空间安全滤波器
+│   ├── OptimalControl/              有限时域 Bellman 验证、滚动时域 MPC 可行性与下降、离散 LQR Riccati
+│   ├── RobustAndAdaptive/           S-procedure、多胞不确定性 LMI、圆判据、有界扰动终极界
+│   ├── Estimation/                  连续/离散 Luenberger 观测器、量化/噪声 ISS 界、分离原理
+│   ├── CertificateCheckers/         精确有理 LDL^T、SOS、区间/盒、Rayleigh、Lyapunov、收缩与 Schur 检查器
+│   ├── DigitalImplementation/       ZOH、延迟、饱和、测量误差、事件触发、量化与丢包的带类型假设
+│   ├── Applications/                CSTR、微电网下垂 LMI、Brockett 积分器与独轮车、双积分器、升压变换器基准
+│   ├── Megatheorems/                已登记的上游公理（registry.yaml 当前含 0 条公理）
+│   └── Meta/                        域、条目类型、状态与公理配置的类型化枚举
+├── ControlPaperLibAlpha/            孵化命名空间，稳定核心不得导入
+├── Papers/                          逐篇论文的 Statement.lean 与 Proof.lean（4 个已证 M1 + 4 个已审 M2）
+├── Conjectures/                     控制理论中的开放问题陈述（4 文件）
+├── ComparatorChallenges/            供独立重证的自包含陈述（8 文件）
+├── annotations/                     每个论文条目的假设、前提缺口、文献与重叠说明
+├── catalog/                         Foundation Catalog：覆盖 10 域的 52 个待形式化经典控制模块
+├── docs/                            架构、验证模型与分域目录文档
+└── scripts/                         构建、哈希锁（20 文件）、公理审计与 28 用例故障注入自测
+```
+
+### 域与分层
+
+10 个科学域加上 `Megatheorems` 与 `Meta` 两个基础设施命名空间，共 12 个登记域，按 [`catalog/schema.yaml`](catalog/schema.yaml) 与 [`docs/domains.md`](docs/domains.md) 统一分为四层：
+
+| 层 | 域 | 核心模块 | 已证条目 | 已审条目 | 已验证定理 | 目录规划模块 |
+|---|---|---:|---:|---:|---:|---:|
+| **1. 数学与系统基础** | `Foundations` | 5 | 5 | 0 | 62 | 5 |
+| | `Composition` | 1 | 2 | 1 | 17 | 5 |
+| | `Megatheorems`（基础设施） | 0 | 0 | 0 | 0 | — |
+| | `Meta`（基础设施） | 1 | 1 | 0 | 2 | — |
+| **2. 核心控制理论** | `Stability` | 1 | 2 | 6 | 13 | 6 |
+| | `Safety` | 1 | 2 | 2 | 14 | 5 |
+| | `OptimalControl` | 1 | 1 | 2 | 10 | 5 |
+| **3. 不确定性、估计与验证** | `RobustAndAdaptive` | 1 | 1 | 0 | 8 | 5 |
+| | `Estimation` | 1 | 1 | 2 | 5 | 5 |
+| | `CertificateCheckers` | 2 | 3 | 1 | 33 | 4 |
+| **4. 数字实现与信息物理应用** | `DigitalImplementation` | 2 | 2 | 2 | 25 | 6 |
+| | `Applications` | 1 | 1 | 0 | 13 | 6 |
+| **合计** | **10 科学域 + 2 基础设施** | **17** | **21** | **16** | **202** | **52** |
+
+## 验证模型
+
+仓库按三个层级验证，每个层级对应一类内容和一种保证。
+
+| 层级 | 位置 | 检查内容 |
+|---|---|---|
+| **1. 核心库** | `ControlPaperLib/` | `lake build`；源码策略检查（无 `sorry`、`admit`、`axiom`、`unsafe`、`native_decide`）；导入边界；全部 17 个 `core_library` 模块单独登记在 `formalization.yaml`（`status: proved`），186 条公开定理逐条通过 `standard_only` 传递公理审计 |
+| **2. 论文套件与 comparator** | `Papers/<Slug>/`、`ComparatorChallenges/` | 陈述文件的 SHA-256 锁（16 文件）；已证套件 `Proof.lean` 中的定理在内核中以 `standard_only` 重新检查；已审 M2 套件与 comparator 声明检查其存在性与归属模块 |
+| **3. 猜想库** | `Conjectures/` | 陈述文件的 SHA-256 锁（4 文件）；声明的存在性与归属模块。没有证明，因此不做公理查询 |
+
+内核检查只说明证明确实构造了该类型，不说明该类型就是想要的控制命题。定义是否退化、假设是否过强，需要独立的语义审查，见 [`AI-POLICY.md`](AI-POLICY.md) 与 [`docs/verification.md`](docs/verification.md)。
+
+## 论文套件（Milestone 1 已验证 / Milestone 2 已审查）
+
+Milestone 1 交付四个已证明的互不重叠方向，Milestone 2 四个套件已完成跨模型语义审查与 SHA-256 锁定（待补证明），详见 [`PROOFS.md`](PROOFS.md) 与 [`STATEMENTS.md`](STATEMENTS.md)。
+
+| ID | 套件 | 范围 | 数量 | 状态 |
+|---|---|---|---:|---|
+| `M1-C1` | `Papers/SampledDataCBF` | 带延迟与饱和的采样数据（ZOH）非线性 CBF：采样间前向不变性，以及临界采样周期的违反反例 | 3 条定理 | `proved`（`standard_only`） |
+| `M1-C2` | `Papers/CompositionalStability` | port-Hamiltonian 斜对称互联、负反馈无源性，以及非线性 ISS 小增益定理 | 4 条定理 | `proved`（`standard_only`） |
+| `M1-C3` | `Papers/CertifiedEngineering` | 有理 $LDL^\top$、SOS 与区间证书检查器，应用于放热 CSTR 热失控安全（与 `FormalChem` 的联合基准）、微电网下垂 LMI 稳定性与机器人避障安全滤波器 | 4 条定理 | `proved`（`standard_only`） |
+| `M1-C4` | `Papers/ClassicalObstructions` | 非完整系统的 Brockett 光滑镇定必要条件与三维 Aizerman 反例。连续 Brockett 障碍以 `BrouwerInwardSurjectivity` 为显式前提，C¹ 可逆线性化障碍与 Aizerman 反例无条件成立 | 5 条定理 | `proved`（`standard_only`） |
+| `M2-C1` | `Papers/EventTriggeredControl` | 事件触发控制：一致最小事件间隔（MIET）、Zeno 排除、事件间指数与 ISS 稳定性，以及零阈值 Zeno 累积反例 | 3 条 `Prop` | `statement_audited` |
+| `M2-C2` | `Papers/ObserverSafetySeparation` | 测量噪声、均匀量化与有界丢包下的观测器-控制器安全分离与裕度不足反例 | 3 条 `Prop` | `statement_audited` |
+| `M2-C3` | `Papers/SwitchedAverageDwellTime` | 切换系统平均驻留时间指数稳定性、双 Hurwitz 模态快速切换失稳反例与可认证升压变换器 | 3 条 `Prop` | `statement_audited` |
+| `M2-C4` | `Papers/RobustTubeMPC` | 离散时间鲁棒 tube MPC：RPI 收缩、递归可行性、名义 Lyapunov 下降与终极界，以及有理认证双积分器 | 4 条 `Prop` | `statement_audited` |
+
+四个开放猜想为 Blondel–Tsitsiklis 静态输出反馈复杂度、齐次多项式 Lyapunov 次数与 SOS 逆命题、联合谱半径有限性，以及 CLF-CBF 相容性。它们只是被精确陈述的问题，不表明其真假。各域已有内容与假设见 [`docs/domains.md`](docs/domains.md)。
+
+## 快速开始
+
+```bash
+lake exe cache get                      # 获取预编译的 Mathlib v4.36.0
+bash scripts/build_all.sh               # 构建 ControlPaperLib 及其余有源码的库
+python3 -B scripts/check_repo.py        # 哈希锁、卫生检查、目录、源码策略、索引、内核审计
+python3 -B scripts/self_test_ci.py      # 故障注入自测
+```
+
+需要 [`elan`](https://github.com/leanprover/elan) 与带 `PyYAML` 的 Python 3。各项检查拒绝什么、不能证明什么，见 [`docs/verification.md`](docs/verification.md)。
+
+## 文档入口
+
+- [`docs/README.md`](docs/README.md)：阅读路径与各页索引。
+- [`docs/architecture.md`](docs/architecture.md)：分层、两个支柱、目录模式、公理管理。
+- [`docs/verification.md`](docs/verification.md)：构建与审计命令，以及检查的能力边界。
+- [`docs/domains.md`](docs/domains.md)：12 个域的模块、已登记结果与假设。
+- [`catalog/README.md`](catalog/README.md)：Foundation Catalog（覆盖 10 个科学域的 52 个待形式化经典控制模块）。
+- [`ROADMAP.zh-CN.md`](ROADMAP.zh-CN.md)：现状、计划，以及采用外部工作的条件。
+- [`AI-POLICY.md`](AI-POLICY.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)：完整性规则与贡献范围。
+
+## 相关仓库
+
+- **配套的组合式控制器引擎**：[FormalControl/FormalControlGen](https://github.com/FormalControl/FormalControlGen)
+- **姊妹项目（化学基础）**：[FormalChem/FormalChem](https://github.com/FormalChem/FormalChem) 与 [FormalChem/FormalChemGen](https://github.com/FormalChem/FormalChemGen)
+
+## 许可证
+
+依据 **Apache License 2.0** 发布，见 [`LICENSE`](LICENSE)。
+

@@ -1,0 +1,80 @@
+domain: OptimalControl
+layer: 2
+layer_name: "Core Control Theory"
+entries:
+  - id: CAT-OPT-001
+    title: "Explicit linear MPC as a piecewise affine law from multiparametric quadratic programming"
+    target_path: "ControlPaperLib/OptimalControl/ExplicitMPC.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Bemporad, A., Morari, M., Dua, V. and Pistikopoulos, E.N., The explicit linear quadratic regulator for constrained systems, Automatica 38(1), 2002, 3-20."
+    key_theorems:
+      - "For the parametric program min (1/2) z^T H z + x^T F z subject to G z <= W + S x with H positive definite, the set of parameters x for which the program is feasible is a convex polyhedron, and the optimal value V*(x) is convex and piecewise quadratic on it"
+      - "The unique optimizer z*(x) is continuous and piecewise affine, and under nondegeneracy the feasible parameter set is covered by finitely many polyhedral critical regions on each of which a fixed active set gives an affine z*"
+      - "On the critical region containing the origin in its interior where no input or state constraint is active, the first input of z*(x) equals the finite-horizon LQR feedback obtained from the Riccati recursion"
+    scope_notes: "Linear time-invariant prediction models, quadratic stage and terminal costs, polyhedral constraints, strictly convex cost. Non-claims: no region-enumeration algorithm, no closed-loop stability or recursive-feasibility result (the nominal terminal-cost argument is in `BellmanAndMPC`), no mixed-integer or nonlinear case."
+
+  - id: CAT-OPT-002
+    title: "Economic MPC: strict dissipativity, rotated cost and closed-loop convergence"
+    target_path: "ControlPaperLib/OptimalControl/EconomicMPC.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.DiscreteDynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Diehl, M., Amrit, R. and Rawlings, J.B., A Lyapunov function for economic optimizing model predictive control, IEEE Transactions on Automatic Control 56(3), 2011, 703-707."
+    key_theorems:
+      - "If the stage cost l is strictly dissipative with respect to a steady state (xs, us) with storage lambda, then the rotated stage cost l(x,u) - l(xs,us) + lambda(x) - lambda(f(x,u)) is nonnegative and positive definite in x - xs"
+      - "For the finite-horizon problem with terminal constraint x_N = xs, the rotated value function equals V_N(x) + lambda(x) - N l(xs,us), and it is a Lyapunov function for the receding-horizon closed loop on the feasible set, so xs is asymptotically stable"
+      - "Under the same assumptions, the asymptotic average closed-loop cost is at most l(xs,us) (Angeli-Amrit-Rawlings, IEEE TAC 57(7), 2012)"
+    scope_notes: "Discrete-time systems with compact constraints, continuous stage cost and a terminal equality constraint. Non-claims: no terminal-penalty or no-terminal-constraint economic MPC, no periodic or transient optimal operation, no stochastic economic MPC."
+
+  - id: CAT-OPT-003
+    title: "Dynamic programming principle and viscosity solution of the Hamilton-Jacobi-Bellman equation"
+    target_path: "ControlPaperLib/OptimalControl/HJBViscosity.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.GronwallAndComparison"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Bardi, M. and Capuzzo-Dolcetta, I., Optimal Control and Viscosity Solutions of Hamilton-Jacobi-Bellman Equations, Birkhauser, 1997, Ch. III."
+    key_theorems:
+      - "For a finite-horizon problem with compact input set, dynamics and running cost Lipschitz in the state uniformly in the input, and bounded Lipschitz terminal cost, the value function V is bounded and Lipschitz in x, and satisfies V(t,x) = inf over inputs of [integral from t to t+h of the running cost + V(t+h, x(t+h))] for every h > 0 (dynamic programming principle)"
+      - "V is a viscosity solution of -V_t - min over u of [f(x,u) . DV + l(x,u)] = 0 with V(T,x) equal to the terminal cost"
+      - "Comparison: a bounded uniformly continuous viscosity subsolution lies below a bounded uniformly continuous viscosity supersolution whenever it does at the terminal time, so V is the unique such solution"
+    scope_notes: "Finite horizon, deterministic dynamics, relaxed regularity not covered. Non-claims: no stochastic (second-order) HJB, no infinite-horizon or unbounded-cost case, no state constraints, no numerical schemes."
+
+  - id: CAT-OPT-004
+    title: "Discounted dynamic programming: Bellman contraction, value iteration and policy iteration"
+    target_path: "ControlPaperLib/OptimalControl/DiscountedDP.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Bertsekas, D.P., Dynamic Programming and Optimal Control, Vol. II, 4th ed., Athena Scientific, 2012, Ch. 1 (Discounted Problems: Theory)."
+    key_theorems:
+      - "For bounded stage cost g and discount factor beta in [0,1), the Bellman operator (TJ)(x) = inf over u of [g(x,u) + beta J(f(x,u))] is a contraction with modulus beta in the sup norm on bounded functions, so it has a unique fixed point J* equal to the optimal discounted cost"
+      - "Value iteration J_(k+1) = T J_k satisfies sup-norm error |J_k - J*| <= beta^k |J_0 - J*| for any bounded J_0"
+      - "For finite state and input sets, policy iteration produces a sequence of policies with J_(mu_(k+1)) <= J_(mu_k) and reaches an optimal stationary policy in finitely many iterations"
+    scope_notes: "Deterministic dynamics (Markov decision processes with deterministic transitions are the immediate extension), bounded cost, stationary policies. Non-claims: no undiscounted or stochastic-shortest-path case, no approximate dynamic programming error bounds, no continuous-time discounting."
+
+  - id: CAT-OPT-005
+    title: "Inverse optimality and gain margins of LQR feedback"
+    target_path: "ControlPaperLib/OptimalControl/InverseOptimality.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Kalman, R.E., When is a linear control system optimal?, Journal of Basic Engineering (Transactions of the ASME, Series D) 86(1), 1964, 51-60."
+    key_theorems:
+      - "If P is symmetric and satisfies A^T P + P A - P B R^(-1) B^T P + Q = 0 with R positive definite and Q positive semidefinite, and K = R^(-1) B^T P, then the return difference T(s) = I + K (sI - A)^(-1) B satisfies T(-j w)^T R T(j w) = R + B^T (-j w I - A^T)^(-1) Q (j w I - A)^(-1) B, so T(-j w)^T R T(j w) >= R for all real w"
+      - "Under the same hypotheses with (A, Q^(1/2)) detectable, scaling the feedback to u = -alpha K x preserves asymptotic stability for every alpha > 1/2, via the same quadratic Lyapunov function"
+      - "Freeman-Kokotovic: if V is positive definite and l = -L_f V + (1/4) L_g V R^(-1) (L_g V)^T is nonnegative, then u = -(1/2) R^(-1) (L_g V)^T minimizes the integral of l + u^T R u among controls driving the state to 0, with optimal cost V(x0)"
+    scope_notes: "The Riccati solution P is a hypothesis; existence and uniqueness of P are out of scope, which keeps this module disjoint from CARE/DARE formalizations. Non-claims: no 60-degree phase-margin statement (it needs the Nyquist criterion), no output-feedback or LQG robustness failure, no discrete-time version. Supplementary reading: Freeman, R.A. and Kokotovic, P.V., Inverse optimality in robust stabilization, SIAM J. Control Optim. 34(4), 1996, 1365-1391."

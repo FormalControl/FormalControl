@@ -1,0 +1,79 @@
+domain: Safety
+layer: 2
+layer_name: "Core Control Theory"
+entries:
+  - id: CAT-SAFE-001
+    title: "Maximal output admissible sets and finite determination"
+    target_path: "ControlPaperLib/Safety/OutputAdmissibleSets.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.DiscreteDynamics"
+      - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Foundations.NagumoAndInvariance"
+    primary_reference: "Gilbert, E.G. and Tan, K.T., Linear systems with state and control constraints: the theory and application of maximal output admissible sets, IEEE Transactions on Automatic Control 36(9), 1991, 1008-1020."
+    key_theorems:
+      - "For x+ = A x and y = C x with constraint set Y, the set O_inf = {x : C A^k x in Y for all k >= 0} is positively invariant, convex when Y is convex, and contains every positively invariant subset of {x : C x in Y}"
+      - "If A is Schur stable, (C,A) is observable, and Y is compact and convex with 0 in its interior, then O_inf is compact and finitely determined: there is t* with O_inf = O_t* where O_t = {x : C A^k x in Y for k = 0,...,t}"
+      - "If O_t = O_(t+1) for some t, then O_inf = O_t"
+    scope_notes: "Autonomous discrete-time linear systems, polyhedral or general compact convex constraints. The closed-loop form x+ = (A + BK) x with constraint on u = K x is the intended application. Non-claims: no disturbance (robust) version, no algorithm for computing the finite index t*, no continuous-time version."
+
+  - id: CAT-SAFE-002
+    title: "Controlled-invariant kernel iteration for target tubes"
+    target_path: "ControlPaperLib/Safety/ControlledInvariantKernel.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.DiscreteDynamics"
+      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
+    primary_reference: "Bertsekas, D.P. and Rhodes, I.B., On the minimax reachability of target sets and target tubes, Automatica 7(2), 1971, 233-247."
+    key_theorems:
+      - "For x+ = f(x,u) with state constraint set X and input set U, the recursion S_0 = X, S_(k+1) = {x in X : exists u in U with f(x,u) in S_k} produces a nested decreasing sequence S_(k+1) subset S_k, and S_k is the set of states from which some input sequence keeps the state in X for k+1 steps"
+      - "If S_(k+1) = S_k for some k, then S_k is the largest controlled-invariant subset of X"
+      - "If X is closed, U is compact and f is continuous, then each S_k is closed, and the intersection of all S_k is controlled invariant (the viability kernel)"
+    scope_notes: "Deterministic discrete-time systems with set-valued constraints; the stopping criterion is a set equality, not an algorithm. Non-claims: no disturbance or game version, no computational representation of the sets, no continuous-time viability (see CAT-SAFE-003)."
+
+  - id: CAT-SAFE-003
+    title: "Viability theorem and Nagumo invariance with contingent cones"
+    target_path: "ControlPaperLib/Safety/ViabilityTheorem.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.NagumoAndInvariance"
+    primary_reference: "Aubin, J.-P., Viability Theory, Birkhauser, Boston, 1991."
+    key_theorems:
+      - "Nagumo: for a locally Lipschitz vector field f and a closed set K, K is forward invariant if and only if f(x) lies in the Bouligand contingent cone T_K(x) for every x in K"
+      - "Haddad: for an upper semicontinuous set-valued map F with nonempty compact convex values and linear growth, a closed set K is viable for x' in F(x) if and only if F(x) meets T_K(x) for every x in K"
+      - "The viability kernel of a closed set K, the set of initial states with at least one solution that stays in K, is the largest closed viable subset of K when F has the properties above"
+    scope_notes: "Finite-dimensional differential inclusions, closed constraint sets, forward-in-time solutions. Non-claims: no control-barrier-function formulation (continuous CBFs are covered elsewhere), no discrete-time viability, no computational kernel algorithms, no Hamilton-Jacobi characterisation."
+
+  - id: CAT-SAFE-004
+    title: "High-order control barrier functions for high relative degree constraints"
+    target_path: "ControlPaperLib/Safety/HighOrderCBF.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.NagumoAndInvariance"
+      - "ControlPaperLib.Safety.ControlBarrierFunctions"
+    primary_reference: "Xiao, W. and Belta, C., High-order control barrier functions, IEEE Transactions on Automatic Control 67(7), 2022, 3655-3662."
+    key_theorems:
+      - "Define psi_0 = h and psi_i = d/dt psi_(i-1) + alpha_i(psi_(i-1)) with class K functions alpha_i and C_i = {psi_(i-1) >= 0}; if the initial state lies in the intersection of the C_i and a control law keeps psi_m >= 0 along solutions, then the intersection of the C_i is forward invariant"
+      - "If h has relative degree m with respect to a control-affine system, then psi_m is affine in the input u, with coefficient L_g L_f^(m-1) h"
+      - "With linear alpha_i(s) = p_i s, psi_m equals the operator (d/dt + p_m) ... (d/dt + p_1) applied to h, so psi_m >= 0 is the exponential-CBF condition with characteristic polynomial prod (s + p_i)"
+    scope_notes: "Continuously differentiable control-affine systems with a constant relative degree m for h on the safe set. The first-order case m = 1 is the classic CBF theorem already in `ControlBarrierFunctions`. Non-claims: no feasibility guarantee for the quadratic program, no input constraints, no sampled-data version."
+
+  - id: CAT-SAFE-005
+    title: "Stochastic barrier certificates and supermartingale safety bounds"
+    target_path: "ControlPaperLib/Safety/StochasticBarrierCertificates.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.DiscreteDynamics"
+      - "ControlPaperLib.Safety.ControlBarrierFunctions"
+    primary_reference: "Prajna, S., Jadbabaie, A. and Pappas, G.J., A framework for worst-case and stochastic safety verification using barrier certificates, IEEE Transactions on Automatic Control 52(8), 2007, 1415-1428."
+    key_theorems:
+      - "If B >= 0 and E[B(x_(k+1)) | x_k] <= B(x_k) for a discrete-time Markov process, then for every gamma > 0 the probability that B(x_k) >= gamma for some k is at most B(x_0)/gamma (Ville's inequality for nonnegative supermartingales)"
+      - "If instead E[B(x_(k+1)) | x_k] <= B(x_k) + c, then the probability that B(x_k) >= gamma for some k <= N is at most (B(x_0) + c N)/gamma"
+      - "For deterministic dynamics the supermartingale condition becomes B(f(x)) <= B(x), and B(x_0) < gamma implies the state never enters {B >= gamma}"
+    scope_notes: "Discrete-time Markov processes on a measurable state space, following Kushner (Stochastic Stability and Control, Academic Press, 1967) for the discrete-time bound. Non-claims: no continuous-time diffusion version, no synthesis of B by sum-of-squares programming, no controlled (CBF-style) stochastic safety filter."

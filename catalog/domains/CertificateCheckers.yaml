@@ -1,0 +1,66 @@
+domain: CertificateCheckers
+layer: 3
+layer_name: "Uncertainty, Estimation & Verification"
+entries:
+  - id: CAT-CERT-001
+    title: "Sum-of-squares certificates with exact rational Gram matrices"
+    target_path: "ControlPaperLib/CertificateCheckers/SOSCertificates.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.CertificateCheckers.Core"
+      - "ControlPaperLib.CertificateCheckers.MatrixCertificates"
+    primary_reference: "Parrilo, P.A., Semidefinite programming relaxations for semialgebraic problems, Mathematical Programming, Series B 96(2), 2003, 293-320."
+    key_theorems:
+      - "If p(x) = z(x)^T Q z(x) for a vector z of monomials and a positive semidefinite matrix Q, then p(x) >= 0 for every real x"
+      - "A polynomial p is a sum of squares if and only if it has a positive semidefinite Gram matrix, and the Gram matrices of p form the affine subspace of symmetric Q whose entries sum along each monomial product to the coefficient of p"
+      - "If p = s0 + s1 g1 + ... + sk gk with each s_i a sum of squares and each g_i a polynomial, then p(x) >= 0 at every x with g_1(x) >= 0, ..., g_k(x) >= 0"
+    scope_notes: "Polynomials over the rationals in finitely many real variables, with the positive semidefinite check done by the existing exact rational LDL^T certificate. Non-claims: no Positivstellensatz completeness, no degree bounds for the existence of multipliers, no numerical semidefinite programming, no symmetry reduction."
+
+  - id: CAT-CERT-002
+    title: "Polynomial Lyapunov and barrier certificates checked by sum-of-squares identities"
+    target_path: "ControlPaperLib/CertificateCheckers/SOSLyapunovBarrier.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.CertificateCheckers.Core"
+      - "ControlPaperLib.CertificateCheckers.MatrixCertificates"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Safety.ControlBarrierFunctions"
+    primary_reference: "Prajna, S. and Jadbabaie, A., Safety verification of hybrid systems using barrier certificates, in Hybrid Systems: Computation and Control (HSCC 2004), Lecture Notes in Computer Science 2993, Springer, 2004, 477-492."
+    key_theorems:
+      - "For a polynomial vector field f with f(0) = 0 and a polynomial V with V(0) = 0, if V - epsilon |x|^2 and -(dV/dx) f - epsilon |x|^2 are sums of squares for some epsilon > 0, then the origin is globally asymptotically stable"
+      - "If a polynomial B satisfies B <= 0 on the initial set X0, B > 0 on the unsafe set Xu, and (dB/dx) f <= 0 on the region of interest, then no trajectory starting in X0 reaches Xu; these three conditions follow from sum-of-squares identities with set-defining multipliers"
+      - "A certificate record consisting of exact rational Gram matrices and multiplier polynomials is accepted by a Boolean checker that compares coefficients in the rational polynomial ring and runs LDL^T on each Gram matrix, and the checker returning true implies the stability or safety statement"
+    scope_notes: "Autonomous polynomial systems with semialgebraic sets given by finitely many polynomial inequalities. Catalog dependency: uses CAT-CERT-001 for the sum-of-squares soundness lemma. The entry certifies; it does not search for certificates. Non-claims: no hybrid-automaton barrier certificates with guards and resets, no controlled (CBF) synthesis, no rational-function dynamics."
+
+  - id: CAT-CERT-003
+    title: "Krawczyk interval certificates for equilibrium existence, uniqueness and stability"
+    target_path: "ControlPaperLib/CertificateCheckers/KrawczykEquilibrium.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.CertificateCheckers.Core"
+      - "ControlPaperLib.CertificateCheckers.MatrixCertificates"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Rump, S.M., Verification methods: rigorous results using floating-point arithmetic, Acta Numerica 19, 2010, 287-449."
+    key_theorems:
+      - "For a C^1 map f, a box X with center x0, a matrix R, and an interval enclosure F'(X) of the Jacobian over X, the Krawczyk set K(X) = x0 - R f(x0) + (I - R F'(X))(X - x0) contains every zero of f in X"
+      - "If K(X) lies in the interior of X, then f has exactly one zero in X"
+      - "If in addition a rational positive definite P satisfies A^T P + P A negative definite for every vertex A of the interval matrix F'(X), then the unique zero in X is an exponentially stable equilibrium of x' = f(x)"
+    scope_notes: "Boxes with rational endpoints and exact rational interval arithmetic from the existing `RatInterval`; existence follows from the Banach fixed-point theorem applied to x - R f(x), so no Brouwer theorem is needed. The vertex check costs 2^(n^2) Lyapunov tests and is intended for small n. Non-claims: no floating-point rounding model, no automatic differentiation, no verified integration of trajectories."
+
+  - id: CAT-CERT-004
+    title: "Rational rounding and projection of numerical Gram matrices with positive semidefiniteness guarantees"
+    target_path: "ControlPaperLib/CertificateCheckers/RationalProjection.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.CertificateCheckers.Core"
+      - "ControlPaperLib.CertificateCheckers.MatrixCertificates"
+    primary_reference: "Peyrl, H. and Parrilo, P.A., Computing sum of squares decompositions with rational coefficients, Theoretical Computer Science 409(2), 2008, 269-281."
+    key_theorems:
+      - "Weyl: if a real symmetric matrix Q* has smallest eigenvalue at least delta > 0 and a symmetric matrix Q satisfies the spectral-norm bound |Q - Q*| < delta, then Q is positive definite"
+      - "The orthogonal projection of a symmetric matrix Q onto the affine subspace {Q : A(Q) = b} is rational whenever Q, A and b are rational, and it moves Q by at most the norm of the pseudoinverse of A times the residual |A(Q) - b|"
+      - "If the rounded numerical Gram matrix has residual small enough that the projection error plus rounding error stays below the smallest eigenvalue delta of the numerical solution, then the projected rational matrix is an exact positive definite Gram matrix of the target polynomial and passes the rational LDL^T check"
+    scope_notes: "Strictly feasible (positive definite interior) numerical solutions only. Non-claims: no facial reduction for solutions on the boundary of the positive semidefinite cone, no floating-point eigenvalue computation inside the trusted base (the checker uses only exact rational arithmetic), no complexity statements."

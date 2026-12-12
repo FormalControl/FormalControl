@@ -1,0 +1,116 @@
+# FormalControl Foundation Catalog
+
+This directory is the roadmap of classic control-theory modules that have
+**not yet been formalized in Lean 4**. Each entry is a self-contained
+mathematical result that a contributor can claim, prove, and register in the
+repository. Nothing in this directory is claimed to be proved.
+
+The machine-readable format is specified in [`schema.yaml`](schema.yaml). The
+design follows the Foundation Catalog of the sister project
+[FormalChem](https://github.com/FormalChem/FormalChem).
+
+## Why a separate catalog
+
+| Layer | Location | What it holds |
+|---|---|---|
+| **Foundation Catalog** | `catalog/domains/<Domain>.yaml` | Known textbook and published control-theory results with no Lean 4 formalization in this repository yet. Intent, not evidence. |
+| **Verified Registry** | `formalization.yaml` | Authoritative registry of proved or audited Lean code. Statuses and axiom profiles are checked by `scripts/check_repo.py`. |
+| **Conjecture Track** | `Conjectures/` | Genuinely unresolved problems. They never belong in the catalog. |
+
+A module must never appear in the catalog and in the registry at the same
+time. The catalog only lists modules whose `target_path` does not exist under
+`ControlPaperLib/`; results already formalized there (for example Lyapunov and
+ISS bounds, passivity and small-gain, continuous and sampled-data CBFs, finite
+horizon LQR and the MPC shift argument, Luenberger observers and separation,
+LMI/S-procedure/circle criterion, rational LDL^T certificates) appear in
+`prerequisites` instead.
+
+## Coverage
+
+The catalog launches with **52 modules** and **156 key theorem targets**
+across **10 domains** in four layers. The layers group domains for readers;
+they do not merge Lean namespaces, and each domain keeps its own directory
+under `ControlPaperLib/`.
+
+| Layer | Name | Domains |
+|---|---|---|
+| 1 | Mathematical & Systems Foundations | Foundations, Composition |
+| 2 | Core Control Theory | Stability, Safety, OptimalControl |
+| 3 | Uncertainty, Estimation & Verification | RobustAndAdaptive, Estimation, CertificateCheckers |
+| 4 | Digital Implementation & Cyber-Physical Applications | DigitalImplementation, Applications |
+
+| Domain | Layer | Modules | Foundational | Intermediate | Hard | Key theorem targets |
+|---|---|---|---|---|---|---|
+| Foundations | 1 | 5 | 0 | 3 | 2 | 15 |
+| Composition | 1 | 5 | 0 | 3 | 2 | 15 |
+| Stability | 2 | 6 | 1 | 2 | 3 | 18 |
+| Safety | 2 | 5 | 0 | 3 | 2 | 15 |
+| OptimalControl | 2 | 5 | 0 | 2 | 3 | 15 |
+| RobustAndAdaptive | 3 | 5 | 0 | 2 | 3 | 15 |
+| Estimation | 3 | 5 | 0 | 1 | 4 | 15 |
+| CertificateCheckers | 3 | 4 | 0 | 2 | 2 | 12 |
+| DigitalImplementation | 4 | 6 | 0 | 2 | 4 | 18 |
+| Applications | 4 | 6 | 0 | 4 | 2 | 18 |
+| **Total** | | **52** | **1** | **24** | **27** | **156** |
+
+Every number is computed from `catalog/domains/*.yaml`; each module carries
+exactly three `key_theorems`.
+
+### Difficulty grades
+
+- **Foundational**: direct consequences of definitions and standard Mathlib
+  analysis, algebra or linear algebra. A reasonable first contribution.
+- **Intermediate**: a nontrivial construction or a multi-step argument,
+  typically building on one or two existing modules.
+- **Hard**: research-level formalization with substantial measure theory,
+  topology, functional analysis, or a long chain of dependencies.
+
+## Overlap policy
+
+Entries avoid duplicating public Lean work. In particular they exclude
+continuous control barrier functions, nominal nonlinear MPC, the SISO
+Kalman-Yakubovich-Popov lemma, CARE/DARE, the Pontryagin maximum principle and
+LQG (google-deepmind/formal-papers), and basic linear systems, Hautus tests,
+Kalman decomposition, LaSalle, converse Lyapunov theorems, contraction theory
+and Lur'e multiplier certificates (AnandGokhale/LeanForControl). Write proofs
+from the cited primary references. Do not copy or translate code from any
+GPL-3.0 project.
+
+## How to claim and graduate a module
+
+1. **Pick an entry**, for example `CAT-STAB-004` in
+   `catalog/domains/Stability.yaml`. Open an issue or comment on a tracking
+   issue so the claim is visible. `Foundational` entries are the easiest start.
+2. **Check the prerequisites.** Every `ControlPaperLib.*` item in
+   `prerequisites` already exists. A list that is exactly `["Mathlib"]` means no
+   in-repository dependency. Dependencies on other catalog entries are named by
+   `id` in `scope_notes`; claim those first. Read `scope_notes` before
+   starting: the assumptions and non-claims are part of the contract.
+3. **Write the proof** at the entry's `target_path`, with zero `sorry`, zero
+   custom axioms, and Mathlib as the only dependency.
+4. **Register the module** in the same pull request: import it from
+   `ControlPaperLib.lean`, add a `formalization.yaml` record (`kind:
+   core_library`, `status: proved`, `axioms: standard_only`, with
+   `verified_declarations`), update `PROOFS.md`, and delete the entry from the
+   domain file.
+5. **Verify locally** with `bash scripts/build_all.sh` and
+   `python3 -B scripts/check_repo.py`.
+
+## Adding new entries
+
+- Use the eight per-record keys in the order `id`, `title`, `target_path`,
+  `difficulty`, `prerequisites`, `primary_reference`, `key_theorems`,
+  `scope_notes`. The record's `domain` comes from the file header.
+- Follow `CAT-<PREFIX>-<NNN>` with the domain prefix from `schema.yaml`, and a
+  `target_path` under `ControlPaperLib/<Domain>/` that does not exist yet.
+- Write exactly three `key_theorems`, each self-contained and falsifiable.
+- Cite one verifiable `primary_reference`: textbook or peer-reviewed paper with
+  author, title, edition or journal, year, and pages or chapter where known.
+  Do not cite preprint identifiers.
+- Put modelling assumptions and explicit non-claims in `scope_notes`.
+- Never renumber or reuse an identifier.
+
+## License
+
+Catalog metadata is contributed under the repository license (Apache-2.0). See
+`LICENSE` and `CITATION.cff` at the repository root.

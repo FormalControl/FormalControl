@@ -1,0 +1,26 @@
+entry_id: M2-C3
+background: >-
+  A family of mode-dependent Lyapunov functions bounds squared-state decay from time zero.
+  The second statement asks for two exponentially stable planar modes with a divergent
+  periodically switched orbit. The third applies exact rational certificates to the
+  incremental current and voltage of a boost converter.
+physical_assumptions:
+  - Switch times increase strictly to infinity. The state is continuous at switches and satisfies the active ODE on each closed interval with one-sided derivatives at its endpoints.
+  - The converter uses normalized inductance 1, capacitance 1/2, inductor series resistance 1 and load resistance 1. The diode and switch are ideal in continuous conduction.
+  - The two converter trajectories share their input voltage and switch signal. Subtracting their equations cancels the affine supply term. The state is their inductor-current and capacitor-voltage difference.
+digital_assumptions:
+  - Switching and state evolution are in exact continuous time. The dwell-time count includes every positive partition point, including a subdivision that repeats a mode.
+  - The two storage matrices and two dissipation matrices have exact rational LDLT factors with identity lower factor. Their quadratic forms act on real-valued states.
+premise_gaps:
+  - The switch count is anchored at zero. A uniform estimate from every restart time requires the corresponding count bound on every shifted interval.
+  - Application to hardware requires validating continuous conduction, timing and component values. The estimate bounds trajectory differences and does not specify an output setpoint.
+references:
+  - "J. P. Hespanha and A. S. Morse, Stability of Switched Systems with Average Dwell-Time, CDC 1999. https://www.eng.yale.edu/controls/1999/average.pdf"
+  - "D. Liberzon and A. S. Morse, Basic Problems in Stability and Design of Switched Systems, IEEE Control Systems Magazine, 1999. https://www.eng.yale.edu/controls/1999/basic.pdf"
+  - ControlPaperLib.CertificateCheckers.Core (RatLDLT.verify and rational matrix semantics)
+overlap_notes: >-
+  M1-C3 checks a single fixed-mode Lyapunov identity. Here the two storage functions
+  can differ at a switch, with comparison factor 2 and within-mode decay rate 2.
+  A separate instability witness uses matrices with diagonal entries -1/10 and
+  off-diagonal pairs (-4, 1/4) and (-1/4, 4). Starting on the second coordinate
+  axis and alternating every π/2 gives a signed multiplier of -16 exp(-π/10) per period.

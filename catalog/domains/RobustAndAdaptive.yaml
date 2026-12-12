@@ -1,0 +1,76 @@
+domain: RobustAndAdaptive
+layer: 3
+layer_name: "Uncertainty, Estimation & Verification"
+entries:
+  - id: CAT-ROBUST-001
+    title: "Kharitonov's theorem for interval polynomials and the Hermite-Biehler interlacing theorem"
+    target_path: "ControlPaperLib/RobustAndAdaptive/KharitonovTheorem.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+    primary_reference: "Kharitonov, V.L., Asymptotic stability of an equilibrium position of a family of systems of linear differential equations, Differentsial'nye Uravneniya 14(11), 1978, 2086-2088."
+    key_theorems:
+      - "Hermite-Biehler: a real polynomial p(s) = h(s^2) + s g(s^2) of degree n with positive leading coefficient is Hurwitz if and only if h(-w^2) and w g(-w^2) have only real simple roots that strictly interlace and the leading coefficients of h and g have the same sign"
+      - "Kharitonov: the interval family of polynomials with coefficients a_i in [l_i, u_i], with 0 not in [l_n, u_n], consists only of Hurwitz polynomials if and only if its four Kharitonov vertex polynomials are Hurwitz"
+      - "For degree 3 a single specific Kharitonov polynomial is sufficient, for degree 4 two specific polynomials suffice, and for degree 5 three specific polynomials suffice (Anderson-Jury-Mansour reductions)"
+    scope_notes: "Real interval polynomials with independent coefficient uncertainty and continuous-time stability. Catalog dependency: shares the Hurwitz notion with CAT-FOUND-001 but needs no result from it. Supplementary reading: Bhattacharyya, Chapellat and Keel, Robust Control: The Parametric Approach, Prentice Hall, 1995. Non-claims: no dependent (affine) coefficient uncertainty (edge theorem), no complex coefficients, no discrete-time Schur version."
+
+  - id: CAT-ROBUST-002
+    title: "Structured singular value: robust stability test and upper bound"
+    target_path: "ControlPaperLib/RobustAndAdaptive/StructuredSingularValue.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Packard, A. and Doyle, J., The complex structured singular value, Automatica 29(1), 1993, 71-109."
+    key_theorems:
+      - "For a complex matrix M and a block structure with admissible set B of uncertainty matrices with largest singular value at most 1, det(I - M Delta) is nonzero for every Delta in B if and only if the structured singular value mu(M) is less than 1, where mu(M) = 1 / min{sigma_max(Delta) : Delta structured, det(I - M Delta) = 0}"
+      - "The bounds spectral_radius(M) <= mu(M) <= inf over scalings D in the commutant set of sigma_max(D M D^(-1)) <= sigma_max(M) hold, with mu = sigma_max for a single full block and mu = spectral radius for a single repeated scalar block"
+      - "If the structure has S repeated scalar blocks and F full blocks with 2S + F <= 3, then mu(M) equals the scaling upper bound inf_D sigma_max(D M D^(-1))"
+    scope_notes: "Complex constant matrices with complex block structure, pointwise in frequency. Non-claims: no frequency-sweep or H-infinity small-gain wrapper (the M-Delta loop theorem for transfer functions needs a separate module), no real or mixed uncertainty, no D-K synthesis. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996, chapter on mu analysis."
+
+  - id: CAT-ROBUST-003
+    title: "Sliding-mode control: reaching condition, equivalent dynamics and matched-disturbance invariance"
+    target_path: "ControlPaperLib/RobustAndAdaptive/SlidingModeControl.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.GronwallAndComparison"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Utkin, V.I., Variable structure systems with sliding modes, IEEE Transactions on Automatic Control 22(2), 1977, 212-222."
+    key_theorems:
+      - "If a scalar sliding variable satisfies s s' <= -eta |s| with eta > 0 along a solution, then s reaches 0 no later than |s(0)|/eta and stays at 0 afterwards"
+      - "For x' = f(x) + B(u + d) with sliding function s = S x and S B invertible, on the surface s = 0 the equivalent control u_eq = -(S B)^(-1) S f - d yields the reduced dynamics x' = (I - B (S B)^(-1) S) f(x), which does not depend on the matched disturbance d"
+      - "For the linear system in regular form z1' = A11 z1 + A12 z2, z2' = A21 z1 + A22 z2 + u with sliding surface z2 = -K z1, the sliding dynamics are z1' = (A11 - A12 K) z1, and the eigenvalues of A11 - A12 K can be assigned arbitrarily if and only if (A11, A12) is controllable"
+    scope_notes: "The first statement is a scalar comparison argument and does not need the existence theory of Filippov solutions; that theory is catalogued as CAT-STAB-005. Non-claims: no chattering analysis or boundary-layer approximation, no higher-order sliding modes, no unmatched disturbances, no discrete-time sliding mode."
+
+  - id: CAT-ROBUST-004
+    title: "Lyapunov-based model-reference adaptive control and parameter convergence under persistent excitation"
+    target_path: "ControlPaperLib/RobustAndAdaptive/AdaptiveControl.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Foundations.GronwallAndComparison"
+    primary_reference: "Narendra, K.S. and Annaswamy, A.M., Stable Adaptive Systems, Prentice Hall, 1989 (Dover reprint, 2005)."
+    key_theorems:
+      - "For the scalar plant x' = a x + b u with unknown a and b of known sign, reference model x_m' = -a_m x_m + b_m r with a_m > 0, control u = theta_x x + theta_r r and adaptation theta_x' = -sign(b) gamma e x, theta_r' = -sign(b) gamma e r with e = x - x_m, the function V = e^2/2 + (|b|/(2 gamma))(theta_x_tilde^2 + theta_r_tilde^2) has derivative -a_m e^2, so e and the parameters are bounded and e is in L2"
+      - "In the same setting with bounded r, the tracking error e tends to 0 (via Barbalat's lemma)"
+      - "For a bounded regressor phi, the parameter-error system theta_tilde' = -gamma phi phi^T theta_tilde is uniformly exponentially stable if and only if phi is persistently exciting, meaning integral over [t, t+T] of phi phi^T >= c I for some T, c > 0 and all t (Anderson 1977; Morgan-Narendra 1977)"
+    scope_notes: "Scalar plant and matched parametrisation for the first two statements; the third statement is for a general bounded regressor. Catalog dependency: the second statement needs Barbalat's lemma (CAT-STAB-001). Non-claims: no relative degree greater than one, no robust modifications (sigma-modification, projection, dead zone), no output-feedback adaptive control."
+
+  - id: CAT-ROBUST-005
+    title: "Youla-Kucera parametrization of all stabilizing controllers"
+    target_path: "ControlPaperLib/RobustAndAdaptive/YoulaParametrization.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Youla, D.C., Jabr, H.A. and Bongiorno, J.J., Modern Wiener-Hopf design of optimal controllers, Part II: The multivariable case, IEEE Transactions on Automatic Control 21(3), 1976, 319-338."
+    key_theorems:
+      - "If A + B F and A + L C are Hurwitz, the state-space formulas for N, M, N~, M~, X, Y, X~, Y~ in terms of F and L give stable proper rational matrices that form a doubly coprime factorization of P(s) = C (sI - A)^(-1) B + D, meaning the Bezout identity holds"
+      - "Given a doubly coprime factorization, the set of all controllers that internally stabilize P is {(Y - M Q)(X - N Q)^(-1) : Q stable proper rational, det(X - N Q) not identically zero at infinity}"
+      - "The closed-loop maps from exogenous inputs to the plant input and output are affine in the free parameter Q"
+    scope_notes: "Finite-dimensional linear time-invariant plants with proper rational transfer matrices over the ring of stable proper rational functions, internal stability in the Hurwitz sense. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996 (controller parametrization). Non-claims: no H-infinity or H2 optimization over Q, no infinite-dimensional or delay plants, no nonlinear parametrization."

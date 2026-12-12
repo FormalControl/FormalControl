@@ -1,0 +1,75 @@
+domain: Foundations
+layer: 1
+layer_name: "Mathematical & Systems Foundations"
+entries:
+  - id: CAT-FOUND-001
+    title: "Routh-Hurwitz and Lienard-Chipart stability criteria for real polynomials"
+    target_path: "ControlPaperLib/Foundations/RouthHurwitz.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Gantmacher, F.R., The Theory of Matrices, Vol. 2, Chelsea, 1959, Ch. XV (The Problem of Routh-Hurwitz and Related Questions)."
+    key_theorems:
+      - "A real monic polynomial of degree n has all roots in the open left half-plane if and only if all n leading principal minors of its Hurwitz matrix are positive"
+      - "Lienard-Chipart: a real polynomial with positive leading coefficient is Hurwitz if and only if all its coefficients are positive and every second leading principal minor of the Hurwitz matrix (those of one fixed parity) is positive"
+      - "For degree 2 the polynomial s^2 + a1 s + a0 is Hurwitz if and only if a1 > 0 and a0 > 0, and for degree 3 the polynomial s^3 + a2 s^2 + a1 s + a0 is Hurwitz if and only if a2, a1, a0 > 0 and a2 a1 > a0"
+    scope_notes: "Real coefficients, continuous-time (open left half-plane) stability. Non-claims: no Routh-table algorithm or complexity statement, no Schur-Cohn or Jury discrete-time analogue, no count of right-half-plane roots in the singular (zero-pivot) case."
+
+  - id: CAT-FOUND-002
+    title: "Wonham pole assignment and Ackermann's formula"
+    target_path: "ControlPaperLib/Foundations/PoleAssignment.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Wonham, W.M., On pole assignment in multi-input controllable linear systems, IEEE Transactions on Automatic Control 12(6), 1967, 660-665."
+    key_theorems:
+      - "For a single-input pair (A,b) with nonsingular controllability matrix and any monic real polynomial p of degree n, the state feedback K = -e_n^T C^{-1} p(A) makes the characteristic polynomial of A + bK equal to p (Ackermann's formula, up to the stated sign convention)"
+      - "The pair (A,B) is controllable if and only if for every monic real polynomial p of degree n there exists a real matrix K such that A + BK has characteristic polynomial p"
+      - "State feedback does not change the uncontrollable spectrum: every eigenvalue of A that is not controllable remains an eigenvalue of A + BK for every K"
+    scope_notes: "Real matrices, state feedback only. Catalog dependency: none. Non-claims: no output-feedback pole placement (Kimura-Davison conditions), no numerically robust pole placement, no eigenstructure or minimum-gain assignment."
+
+  - id: CAT-FOUND-003
+    title: "Ho-Kalman realization: minimal realizations from Markov parameters"
+    target_path: "ControlPaperLib/Foundations/MinimalRealization.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Ho, B.L. and Kalman, R.E., Effective construction of linear state-variable models from input/output functions, Regelungstechnik 14(12), 1966, 545-548."
+    key_theorems:
+      - "A realization (A,B,C) of a Markov sequence H_k = C A^(k-1) B is minimal if and only if it is controllable and observable"
+      - "Any two minimal realizations of the same Markov sequence are related by a unique invertible state-space similarity transformation"
+      - "If the block Hankel matrix of a Markov sequence has finite rank r, the Ho-Kalman factorization of the Hankel matrix produces a realization of order r that reproduces the sequence"
+    scope_notes: "Discrete-time, finite-dimensional, time-invariant, real-valued sequences with finite Hankel rank. Non-claims: no partial realization from finite data, no stochastic or noisy Hankel approximation (subspace identification), no continuous-time transfer-function realization beyond the Markov-sequence form."
+
+  - id: CAT-FOUND-004
+    title: "Continuous dependence on initial data and parameters, and finite escape time"
+    target_path: "ControlPaperLib/Foundations/ContinuousDependence.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.GronwallAndComparison"
+    primary_reference: "Khalil, H.K., Nonlinear Systems, 3rd ed., Prentice Hall, 2002, Ch. 3 (Fundamental Properties)."
+    key_theorems:
+      - "If f is Lipschitz in x with constant L on a set containing two solutions on [0,T], then their distance satisfies |x(t) - y(t)| <= e^(L t) |x(0) - y(0)| for all t in [0,T]"
+      - "If f(x,lambda) is Lipschitz in x with constant L and |f(x,lambda) - f(x,mu)| <= c |lambda - mu|, then the solutions with a common initial state satisfy |x(t;lambda) - x(t;mu)| <= (c/L)(e^(L t) - 1) |lambda - mu|"
+      - "If a locally Lipschitz vector field has a maximal solution on [0,T) with T finite, then |x(t)| is unbounded as t approaches T, and x' = x^2 with x(0) = 1 has maximal interval [0,1)"
+    scope_notes: "Autonomous or parameter-dependent ordinary differential equations with Lipschitz right-hand side on a normed space. Non-claims: no Caratheodory (measurable-in-time) solutions, no differential inclusions, no smooth dependence (sensitivity equation) beyond the Lipschitz estimates."
+
+  - id: CAT-FOUND-005
+    title: "Lie-algebra rank conditions for nonlinear controllability and observability"
+    target_path: "ControlPaperLib/Foundations/LieAlgebraRankCondition.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.LinearControl"
+    primary_reference: "Hermann, R. and Krener, A.J., Nonlinear controllability and observability, IEEE Transactions on Automatic Control 22(5), 1977, 728-740."
+    key_theorems:
+      - "For real-analytic control-affine systems, if the accessibility Lie algebra generated by the drift and input vector fields has dimension n at x0, then the set reachable from x0 has nonempty interior"
+      - "For driftless real-analytic control systems, the Lie algebra rank condition at x0 implies that the reachable set from x0 in arbitrarily short time contains a neighbourhood of x0 (Chow-Rashevskii)"
+      - "For a linear system the Lie algebra rank condition reduces to the Kalman rank condition on [B, AB, ..., A^(n-1)B], and the Brockett integrator satisfies the condition at the origin through the bracket [g1, g2] = 2 d/dz"
+    scope_notes: "Smooth or analytic vector fields on an open subset of R^n, local statements near a point. Catalog dependency: none. Non-claims: no global controllability, no accessibility-versus-controllability gap characterisation for systems with drift (Sussmann's conditions), no manifolds beyond coordinate charts, no observability sufficiency beyond the stated rank condition."

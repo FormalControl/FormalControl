@@ -1,0 +1,29 @@
+entry_id: M2-C4
+background: >-
+  At each sample the controller applies the first nominal input plus linear
+  feedback on the difference between the measured state and the plan center.
+  Shifting a positive-horizon plan and appending the terminal law gives the
+  feasible candidate for the next sample. The cost comparison permits the
+  controller to select a new feasible center within the error tube.
+physical_assumptions:
+  - The plant follows the specified discrete linear dynamics. Every additive disturbance belongs to the supplied disturbance set at its sample.
+  - The error set is robust positively invariant under ancillary feedback. State and input constraints are tightened by the error set and its feedback image, respectively.
+  - The terminal law preserves the terminal set and satisfies the tightened input constraint there. The terminal set lies in the tightened state constraint.
+digital_assumptions:
+  - State measurement, model propagation and feedback use exact real arithmetic at the sampling instants. The horizon has at least one input move.
+  - For descent, each selected plan is feasible, contains the measured state in its initial tube, and costs at most the shifted candidate. The stage cost bounds a positive multiple of the squared nominal state norm, and the nonnegative terminal cost decreases by at least the terminal stage cost.
+  - The double-integrator example has exact rational data and LDLT factors. Its closed-loop matrix squares to zero, and the Young bound uses weight 1 with squared-energy disturbance budget 1/16.
+premise_gaps:
+  - Hardware use requires bounds on measurement error, actuation delay, finite precision and disturbances between sampling instants.
+  - The general descent result assumes the online plan meets the cost comparison at every sample. Solver termination and numerical error require separate analysis.
+  - The scalar boundary example witnesses failure of untightened constraints for every positive constant disturbance. A plant-specific necessity claim would require further hypotheses.
+references:
+  - "D. Q. Mayne, M. M. Seron and S. V. Raković, Robust model predictive control of constrained linear systems with bounded disturbances, Automatica 41 (2005), 219–224. https://doi.org/10.1016/j.automatica.2004.08.019"
+  - ControlPaperLib.Foundations.DiscreteDynamics (pontryaginDiff, IsRobustPositivelyInvariant and quadratic_ellipsoid_rpi)
+  - ControlPaperLib.CertificateCheckers.Core (RatLDLT.verify and realMatrix)
+overlap_notes: >-
+  The shared discrete-time library supplies the error-set invariance and
+  tightening primitives. This entry combines them with a finite prediction
+  horizon, terminal continuation, a cost comparison and a concrete
+  double-integrator certificate. The ultimate norm bound uses the finite
+  product norm and an outer closed ball for the error set.
