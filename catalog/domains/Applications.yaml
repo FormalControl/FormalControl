@@ -3,17 +3,17 @@ layer: 4
 layer_name: "Digital Implementation & Cyber-Physical Applications"
 entries:
   - id: CAT-APP-005
-    title: "Time-varying stabilization of driftless systems and the unicycle"
-    target_path: "ControlPaperLib/Applications/UnicycleTimeVaryingStabilization.lean"
+    title: "Coron's general time-varying periodic stabilization theorem for driftless LARC systems on R^n"
+    target_path: "ControlPaperLib/Applications/CoronDriftlessStabilization.lean"
     difficulty: Hard
     prerequisites:
       - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Applications.Benchmarks"
+      - "ControlPaperLib.Foundations.LieAlgebraRankCondition"
+      - "ControlPaperLib.Foundations.ContinuousDependence"
+      - "ControlPaperLib.Applications.UnicycleTimeVaryingStabilization"
     primary_reference: "Coron, J.-M., Global asymptotic stabilization for controllable systems without drift, Mathematics of Control, Signals, and Systems 5(3), 1992, 295-312."
     key_theorems:
-      - "For a smooth driftless system x' = sum of u_i f_i(x) on R^n whose Lie algebra rank condition holds at every point, there is a continuous feedback u(t,x), periodic in t and vanishing at x = 0, that makes the origin globally asymptotically stable"
-      - "The Brockett integrator and the unicycle kinematics satisfy the Lie algebra rank condition at every point, so the time-varying stabilization theorem applies to both"
-      - "No feedback u(t,x) that is C^1 in x with bounded and uniformly continuous Jacobian and satisfies u(t,0) = 0 makes the origin of the Brockett integrator exponentially stable, because the Jacobian linearization of the closed loop has a zero row in the third coordinate"
-    scope_notes: "Complements the Milestone 1 Brockett obstruction for time-invariant continuous feedback, which is already in `Papers/ClassicalObstructions`. The first statement is a general existence theorem; restricting it to an explicit feedback for the Brockett integrator is an acceptable first milestone. Non-claims: no exponential stabilization by homogeneous non-smooth feedback (M'Closkey-Murray), no path following, no input constraints."
+      - "Return-method periodic loop existence: for a smooth driftless system x' = sum of u_i f_i(x) on R^n satisfying the Lie algebra rank condition at every point, there exists a smooth T-periodic time-varying feedback whose closed-loop return map preserves the origin and is locally controllable along a nontrivial reference loop"
+      - "Global continuous periodic stabilization (Coron 1992): for any smooth driftless system x' = sum of u_i f_i(x) on R^n (n >= 1) whose Lie algebra rank condition holds at every point, there exists a continuous feedback u(t, x), periodic in t and vanishing at x = 0, that makes the origin globally asymptotically stable"
+      - "Specialization to the Brockett integrator and unicycle kinematics: the general LARC-based Coron existence theorem applies directly to both benchmarks via their everywhere-valid Lie algebra rank condition"
+    scope_notes: "Follow-up to ControlPaperLib.Applications.UnicycleTimeVaryingStabilization (CORE-78), which already proves explicit smooth 2*pi-periodic global asymptotic stabilization for the 3D chained system, the Brockett integrator, and the unicycle (on a real heading), proves LARC everywhere for both benchmarks, and proves the obstruction against C^1 or locally Lipschitz time-varying exponential stabilization of the Brockett integrator. This remaining entry tracks only Coron's general arbitrary-dimension R^n existence theorem from LARC. Non-claims: no homogeneous non-smooth exponential stabilization (M'Closkey-Murray), no path following, no input constraints."

@@ -27,25 +27,29 @@ LMI/S-procedure/circle criterion, rational LDL^T certificates) appear in
 
 ## Coverage
 
-From an initial launch of 52 entries across **10 domains** in four layers, **46**
+From an initial launch of 52 entries across **10 domains** in four layers, **51**
 entries have fully graduated into [`formalization.yaml`](../formalization.yaml).
-The latest batch (Batch 7) graduated seven entries (`CAT-DIG-002`, `CAT-DIG-005`,
-`CAT-EST-002`, `CAT-EST-005`, `CAT-OPT-003`, `CAT-APP-002`, `CAT-APP-003`).
-`CAT-APP-003` had earlier been graduated only in part, through
-`PlatoonStringStability.lean`; its remaining targets are now proved, so no entry
-is left partially graduated.
-`CAT-DIG-002` graduated in corrected form: the informal wording of its second key
-theorem omitted a uniform bound on the controller family over compact state sets,
-which the registered counterexample `euler_spas_counterexample` refutes, and
-`sampled_spas_of_euler` proves the corrected transfer theorem. Six domains,
-`CertificateCheckers`, `Composition`, `DigitalImplementation`, `Estimation`,
-`OptimalControl` and `RobustAndAdaptive`, are now **100% graduated** and list no
-entries. The catalog currently tracks **6 remaining open modules** and **18 key
-theorem targets** (0 Foundational, 0 Intermediate, 6 Hard) in four domains:
-`CAT-FOUND-005` (Foundations), `CAT-STAB-002`, `CAT-STAB-005` and `CAT-STAB-006`
-(Stability), `CAT-SAFE-003` (Safety) and `CAT-APP-005` (Applications). The layers
-group domains for readers; they do not merge Lean namespaces, and each domain
-keeps its own directory under `ControlPaperLib/`.
+The latest batch (Batch 8) graduated six entries (`CAT-FOUND-005`,
+`CAT-SAFE-003`, `CAT-STAB-002`, `CAT-STAB-005`, `CAT-STAB-006`, and the
+milestone target of `CAT-APP-005`), covering Lie-algebra rank conditions,
+viability theory, ISS characterizations, Filippov systems, the Zubov region of
+attraction and time-varying periodic stabilization of the chained, Brockett and
+unicycle benchmarks.
+`CAT-APP-005` is the only entry still in the catalog, narrowed to the part its
+graduated milestone does not cover: Coron's general existence theorem for
+driftless systems under the Lie algebra rank condition on `ℝⁿ`.
+`CAT-DIG-002` had graduated earlier in corrected form: the informal wording of
+its second key theorem omitted a uniform bound on the controller family over
+compact state sets, which the registered counterexample
+`euler_spas_counterexample` refutes, and `sampled_spas_of_euler` proves the
+corrected transfer theorem. Nine domains, `Foundations`, `Stability`,
+`Composition`, `Safety`, `OptimalControl`, `RobustAndAdaptive`, `Estimation`,
+`CertificateCheckers` and `DigitalImplementation`, are now **100% graduated** and
+list no entries. The catalog currently tracks **1 remaining open module** and
+**3 key theorem targets** (0 Foundational, 0 Intermediate, 1 Hard) in one
+domain: `CAT-APP-005` (Applications). The layers group domains for readers; they
+do not merge Lean namespaces, and each domain keeps its own directory under
+`ControlPaperLib/`.
 
 | Layer | Name | Domains |
 |---|---|---|
@@ -56,17 +60,17 @@ keeps its own directory under `ControlPaperLib/`.
 
 | Domain | Layer | Modules | Foundational | Intermediate | Hard | Key theorem targets |
 |---|---:|---:|---:|---:|---:|---:|
-| Foundations | 1 | 1 | 0 | 0 | 1 | 3 |
+| Foundations | 1 | 0 | 0 | 0 | 0 | 0 |
 | Composition | 1 | 0 | 0 | 0 | 0 | 0 |
-| Stability | 2 | 3 | 0 | 0 | 3 | 9 |
-| Safety | 2 | 1 | 0 | 0 | 1 | 3 |
+| Stability | 2 | 0 | 0 | 0 | 0 | 0 |
+| Safety | 2 | 0 | 0 | 0 | 0 | 0 |
 | OptimalControl | 2 | 0 | 0 | 0 | 0 | 0 |
 | RobustAndAdaptive | 3 | 0 | 0 | 0 | 0 | 0 |
 | Estimation | 3 | 0 | 0 | 0 | 0 | 0 |
 | CertificateCheckers | 3 | 0 | 0 | 0 | 0 | 0 |
 | DigitalImplementation | 4 | 0 | 0 | 0 | 0 | 0 |
 | Applications | 4 | 1 | 0 | 0 | 1 | 3 |
-| **Total** | | **6** | **0** | **0** | **6** | **18** |
+| **Total** | | **1** | **0** | **0** | **1** | **3** |
 
 Every number is computed from `catalog/domains/*.yaml`; each module carries
 exactly three `key_theorems`.
@@ -93,11 +97,10 @@ GPL-3.0 project.
 
 ## How to claim and graduate a module
 
-1. **Pick an entry**, for example `CAT-FOUND-005` in
-   `catalog/domains/Foundations.yaml` (or `CAT-STAB-002` in
-   `catalog/domains/Stability.yaml`). Open an issue or comment on a
-   tracking issue so the claim is visible. Every remaining entry is graded
-   `Hard`, so start with one whose `prerequisites` you already control.
+1. **Pick an entry**, here `CAT-APP-005` in
+   `catalog/domains/Applications.yaml`. Open an issue or comment on a
+   tracking issue so the claim is visible. It is graded `Hard`, so check its
+   `prerequisites` and `scope_notes` before starting.
 2. **Check the prerequisites.** Every `ControlPaperLib.*` item in
    `prerequisites` already exists. A list that is exactly `["Mathlib"]` means no
    in-repository dependency. Dependencies on other catalog entries are named by
