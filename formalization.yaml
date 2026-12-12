@@ -2301,66 +2301,78 @@ entries:
   kind: paper
   path: Papers/EventTriggeredControl
   annotation: annotations/m2_c1_event_triggered_control.yaml
-  status: statement_audited
-  axioms: pending_proof
+  status: proved
+  axioms: standard_only
   premise_gaps:
   - The logarithmic dwell-time bound comes from a comparison estimate for the error norm. It is sufficient and can be conservative.
   - The stability estimate assumes a trajectory and a schedule satisfying the inter-event inequality. Existence under a specific
     scheduling algorithm requires a separate argument.
   - The counterexample uses strictly positive thresholds tending to zero. It exhibits finite accumulation for this trigger
     sequence.
-  semantic_audit_record: '2026-12-12 independent cross-model semantic audit & comparator re-check (Claude Opus 5.5): APPROVE
-    (0 blocking)'
+  semantic_audit_record: '2026-12-12 independent cross-model statement audit, comparator re-check, and proof code review (Claude
+    Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0, 0 P1)'
   audited_declarations:
   - Papers.EventTriggeredControl.etc_uniform_miet_and_zeno_exclusion
   - Papers.EventTriggeredControl.etc_inter_event_exponential_and_iss_stability
   - Papers.EventTriggeredControl.etc_zero_threshold_zeno_accumulation_counterexample
+  verified_declarations:
+  - Papers.EventTriggeredControl.etc_uniform_miet_and_zeno_exclusion_proved
+  - Papers.EventTriggeredControl.etc_inter_event_exponential_and_iss_stability_proved
+  - Papers.EventTriggeredControl.etc_zero_threshold_zeno_accumulation_counterexample_proved
 - id: M2-C2
   title: Observer-Controller Safety Separation under Measurement Noise, Uniform Quantization, and Packet Dropouts
   domain: Estimation
   kind: paper
   path: Papers/ObserverSafetySeparation
   annotation: annotations/m2_c2_observer_safety_separation.yaml
-  status: statement_audited
-  axioms: pending_proof
+  status: proved
+  axioms: standard_only
   premise_gaps:
   - The observer bound assumes a classical forward error trajectory. Existence for arbitrary discontinuous quantized signals
     or an almost-everywhere solution model requires additional analysis.
   - Application requires a valid observer certificate, an initial-error bound and feasibility of the tightened residual under
     the actuator limits at each received estimate.
-  semantic_audit_record: '2026-12-12 independent cross-model semantic audit & comparator re-check (Claude Opus 5.5): APPROVE
-    (0 blocking)'
+  semantic_audit_record: '2026-12-12 independent cross-model statement audit, comparator re-check, and proof code review (Claude
+    Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0, 0 P1)'
   audited_declarations:
   - Papers.ObserverSafetySeparation.observer_iss_error_bound_with_quantization
   - Papers.ObserverSafetySeparation.observer_based_cbf_safety_separation_with_dropouts
   - Papers.ObserverSafetySeparation.observer_cbf_violation_under_insufficient_margin_counterexample
+  verified_declarations:
+  - Papers.ObserverSafetySeparation.observer_iss_error_bound_with_quantization_proved
+  - Papers.ObserverSafetySeparation.observer_based_cbf_safety_separation_with_dropouts_proved
+  - Papers.ObserverSafetySeparation.observer_cbf_violation_under_insufficient_margin_counterexample_proved
 - id: M2-C3
   title: Switched Systems Average Dwell Time Stability, Fast-Switching Counterexample, and Certified Boost Converter
   domain: Stability
   kind: paper
   path: Papers/SwitchedAverageDwellTime
   annotation: annotations/m2_c3_switched_adt.yaml
-  status: statement_audited
-  axioms: pending_proof
+  status: proved
+  axioms: standard_only
   premise_gaps:
   - The switch count is anchored at zero. A uniform estimate from every restart time requires the corresponding count bound
     on every shifted interval.
   - Application to hardware requires validating continuous conduction, timing and component values. The estimate bounds trajectory
     differences and does not specify an output setpoint.
-  semantic_audit_record: '2026-12-12 independent cross-model semantic audit & comparator re-check (Claude Opus 5.5): APPROVE
-    (0 blocking)'
+  semantic_audit_record: '2026-12-12 independent cross-model statement audit, comparator re-check, and proof code review (Claude
+    Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0, 0 P1)'
   audited_declarations:
   - Papers.SwitchedAverageDwellTime.switched_average_dwell_time_exponential_stability
   - Papers.SwitchedAverageDwellTime.hurwitz_pair_fast_switching_instability_counterexample
   - Papers.SwitchedAverageDwellTime.switched_power_converter_certified_adt_stability
+  verified_declarations:
+  - Papers.SwitchedAverageDwellTime.switched_average_dwell_time_exponential_stability_proved
+  - Papers.SwitchedAverageDwellTime.hurwitz_pair_fast_switching_instability_counterexample_proved
+  - Papers.SwitchedAverageDwellTime.switched_power_converter_certified_adt_stability_proved
 - id: M2-C4
   title: 'Discrete-Time Robust Tube MPC: RPI Tightening, Recursive Feasibility, Ultimate Bound, and Rational Certificate'
   domain: OptimalControl
   kind: paper
   path: Papers/RobustTubeMPC
   annotation: annotations/m2_c4_robust_tube_mpc.yaml
-  status: statement_audited
-  axioms: pending_proof
+  status: proved
+  axioms: standard_only
   premise_gaps:
   - Hardware use requires bounds on measurement error, actuation delay, finite precision and disturbances between sampling
     instants.
@@ -2368,13 +2380,18 @@ entries:
     error require separate analysis.
   - The scalar boundary example witnesses failure of untightened constraints for every positive constant disturbance. A plant-specific
     necessity claim would require further hypotheses.
-  semantic_audit_record: '2026-12-12 independent cross-model semantic audit & comparator re-check (Claude Opus 5.5): APPROVE
-    (0 blocking)'
+  semantic_audit_record: '2026-12-12 independent cross-model statement audit, comparator re-check, and proof code review (Claude
+    Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0, 0 P1)'
   audited_declarations:
   - Papers.RobustTubeMPC.tubeMPC_recursive_feasibility_and_constraint_satisfaction
   - Papers.RobustTubeMPC.tubeMPC_nominal_lyapunov_descent_and_ultimate_bound
   - Papers.RobustTubeMPC.nominal_mpc_constraint_violation_without_tightening
   - Papers.RobustTubeMPC.tubeMPC_rational_certified_double_integrator
+  verified_declarations:
+  - Papers.RobustTubeMPC.tubeMPC_recursive_feasibility_and_constraint_satisfaction_proved
+  - Papers.RobustTubeMPC.tubeMPC_nominal_lyapunov_descent_and_ultimate_bound_proved
+  - Papers.RobustTubeMPC.nominal_mpc_constraint_violation_without_tightening_proved
+  - Papers.RobustTubeMPC.tubeMPC_rational_certified_double_integrator_proved
 - id: CONJ-01
   title: Blondel-Tsitsiklis Static Output Feedback (SOF) Complexity & Hardness
   domain: Stability

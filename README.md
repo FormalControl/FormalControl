@@ -6,7 +6,7 @@ Its core reusable library is **`ControlPaperLib`**.
 
 <sub>中文版：[`README.zh-CN.md`](README.zh-CN.md) · Roadmap: [`ROADMAP.md`](ROADMAP.md) · Foundation Catalog: [`catalog/README.md`](catalog/README.md) · Documentation: [`docs/README.md`](docs/README.md)</sub>
 
-> **Status (`v0.8` — 78-Module Core Library + Milestone 1 Proved + Milestone 2 Audited + Foundation Catalog Batch 8):** **1,122 kernel-verified theorems** across **82 `proved` entries** in [`formalization.yaml`](formalization.yaml) (**78** `core_library` modules `CORE-01`–`CORE-78` spanning **10/10** scientific domains + `Meta`, `40,897` lines, **1,106** public theorems; plus **4** Milestone 1 paper suites `M1-C1`–`M1-C4`, **16** headline theorems), all compiling cleanly under Lean `v4.36.0` with **zero `sorry`** and `standard_only` transitive axioms. In addition, **16 `statement_audited` entries** (**4** Milestone 2 statement suites `M2-C1`–`M2-C4` with **13** cross-model-audited `Prop`s, **4** open conjectures `CONJ-01`–`CONJ-04` with **8** declarations, and **8** standalone `ComparatorChallenges/` with **21** declarations) bring the registry to **98 total entries** with **42** audited declarations and **20** statement files SHA-256 locked in [`scripts/statement_hashes.json`](scripts/statement_hashes.json), backed by a **28-case** fault-injection CI. From the initial 52-entry Foundation Catalog ([`catalog/`](catalog/README.md)), **51** entries have fully graduated into `formalization.yaml`; nine domains are 100% graduated, leaving **one** narrowed follow-up entry (**3** target theorems) in `Applications`: `CAT-APP-005`, Coron's general driftless stabilization theorem. Batch 8 adds six modules (`CORE-73`–`CORE-78`): Lie-algebra rank conditions, the Nagumo–Haddad viability theorem, ISS characterizations, Filippov systems, the Zubov region of attraction, and time-varying periodic stabilization of chained, Brockett and unicycle systems.
+> **Status (`v0.9` — 78-Module Core Library + Milestones 1 and 2 Proved + Foundation Catalog Batch 8):** **1,135 kernel-verified theorems** across **86 `proved` entries** in [`formalization.yaml`](formalization.yaml) (**78** `core_library` modules `CORE-01`–`CORE-78` spanning **10/10** scientific domains + `Meta`, `40,897` lines, **1,106** public theorems; plus **8** paper suites — Milestone 1 `M1-C1`–`M1-C4` with **16** headline theorems and Milestone 2 `M2-C1`–`M2-C4` with **13**), all compiling cleanly under Lean `v4.36.0` with **zero `sorry`** and `standard_only` transitive axioms. In addition, **12 `statement_audited` entries** (**4** open conjectures `CONJ-01`–`CONJ-04` with **8** declarations and **8** standalone `ComparatorChallenges/` with **21** declarations) bring the registry to **98 total entries** with **29** audited declarations and **20** statement files SHA-256 locked in [`scripts/statement_hashes.json`](scripts/statement_hashes.json), backed by a **28-case** fault-injection CI. From the initial 52-entry Foundation Catalog ([`catalog/`](catalog/README.md)), **51** entries have fully graduated into `formalization.yaml`; nine domains are 100% graduated, leaving **one** narrowed follow-up entry (**3** target theorems) in `Applications`: `CAT-APP-005`, Coron's general driftless stabilization theorem. Batch 8 adds six modules (`CORE-73`–`CORE-78`): Lie-algebra rank conditions, the Nagumo–Haddad viability theorem, ISS characterizations, Filippov systems, the Zubov region of attraction, and time-varying periodic stabilization of chained, Brockett and unicycle systems. `v0.9` completes Milestone 2: each of the four statement suites now carries a `Proof.lean` whose theorems pass the kernel audit, adding **13** theorems in about 800 lines of proof code, with no change to any hash-locked `Statement.lean`.
 
 ---
 
@@ -34,7 +34,7 @@ FormalControl/
 ├── CONTRIBUTING.md
 ├── formalization.yaml               # Machine-readable verified/audited registry (98 entries, schema 0.4)
 ├── STATEMENTS.md                    # Index of audited formal statements, conjectures & comparators
-├── PROOFS.md                        # Index of kernel-verified (zero-sorry) proofs (1,122 theorems)
+├── PROOFS.md                        # Index of kernel-verified (zero-sorry) proofs (1,135 theorems)
 ├── ControlPaperLib/                 # Core reusable Lean 4 control library (78 modules, 40,897 lines, 1,106 theorems)
 │   ├── Foundations/                 # ODE flows, discrete RPI, Gronwall, LTI/Gramians, Nagumo, Routh-Hurwitz, pole assignment, continuous dependence, multi-input Wonham, Ho-Kalman minimal realization, arbitrary-degree Routh-Hurwitz and Liénard-Chipart criteria, Lie-algebra rank conditions (12)
 │   ├── Composition/                 # Passivity & small-gain, Willems dissipativity, L2-gain HJI/BRL, IDA-PBC, network cyclic small gain, Zames L2e input-output stability (6)
@@ -49,7 +49,7 @@ FormalControl/
 │   ├── Megatheorems/                # Audited upstream textbook axioms (registry.yaml currently has 0 active axioms)
 │   └── Meta/                        # Typed domain, entry kind, proof status, and axiom profile contracts (1)
 ├── ControlPaperLibAlpha/            # Incubator namespace (never imported by ControlPaperLib)
-├── Papers/                          # Per-paper Statement.lean & Proof.lean suites (4 proved M1 + 4 audited M2)
+├── Papers/                          # Per-paper Statement.lean & Proof.lean suites (8 proved: M1-C1–M1-C4, M2-C1–M2-C4)
 ├── Conjectures/                     # Open problems in control theory (SOF, JSR, Lyapunov degree, CLF-CBF)
 ├── ComparatorChallenges/            # Self-contained verification targets for headline theorems (8 files)
 ├── annotations/                     # Per-entry assumptions, premise gaps, references & overlap sidecars
@@ -70,21 +70,21 @@ The 10 scientific domains (plus infrastructure namespaces `Megatheorems` and `Me
 | | `Composition` | 6 | 7 | 1 | 111 | 0 |
 | | `Megatheorems` *(infra)* | 0 | 0 | 0 | 0 | — |
 | | `Meta` *(infra)* | 1 | 1 | 0 | 2 | — |
-| **2. Core Control Theory** | `Stability` | 7 | 8 | 6 | 94 | 0 |
+| **2. Core Control Theory** | `Stability` | 7 | 9 | 5 | 97 | 0 |
 | | `Safety` | 6 | 7 | 2 | 74 | 0 |
-| | `OptimalControl` | 6 | 6 | 2 | 144 | 0 |
+| | `OptimalControl` | 6 | 7 | 1 | 148 | 0 |
 | **3. Uncertainty, Estimation & Verification** | `RobustAndAdaptive` | 8 | 8 | 0 | 119 | 0 |
-| | `Estimation` | 6 | 6 | 2 | 56 | 0 |
+| | `Estimation` | 6 | 7 | 1 | 59 | 0 |
 | | `CertificateCheckers` | 7 | 8 | 1 | 120 | 0 |
-| **4. Digital Implementation & Cyber-Physical Applications** | `DigitalImplementation` | 10 | 10 | 2 | 105 | 0 |
+| **4. Digital Implementation & Cyber-Physical Applications** | `DigitalImplementation` | 10 | 11 | 1 | 108 | 0 |
 | | `Applications` | 9 | 9 | 0 | 155 | 1 |
-| **Total** | **10 scientific + 2 infra** | **78** | **82** | **16** | **1,122** | **1** |
+| **Total** | **10 scientific + 2 infra** | **78** | **86** | **12** | **1,135** | **1** |
 
 ---
 
-## Paper Suites (Milestone 1 Proved & Milestone 2 Audited)
+## Paper Suites (Milestones 1 and 2 Proved)
 
-See [`PROOFS.md`](PROOFS.md) for all 1,122 kernel-verified theorems and [`STATEMENTS.md`](STATEMENTS.md) for all audited statements, conjectures, and comparator challenges.
+See [`PROOFS.md`](PROOFS.md) for all 1,135 kernel-verified theorems and [`STATEMENTS.md`](STATEMENTS.md) for all registered statements, conjectures, and comparator challenges. Each suite has a hash-locked `Statement.lean` and a `Proof.lean`; the verified theorem is the claim name suffixed with `_proved`.
 
 | ID | Suite | Scope | Status |
 |---|---|---|---|
@@ -92,10 +92,10 @@ See [`PROOFS.md`](PROOFS.md) for all 1,122 kernel-verified theorems and [`STATEM
 | `M1-C2` | `Papers/CompositionalStability` | Port-Hamiltonian skew-symmetric interconnection, closed-loop negative-feedback passivity, and nonlinear ISS Small-Gain Theorem (4 theorems) | `proved` (`standard_only`) |
 | `M1-C3` | `Papers/CertifiedEngineering` | Rational $LDL^\top$/SOS/interval certificate checker applied to exothermic CSTR thermal-runaway safety (joint benchmark with `FormalChem`), microgrid droop LMI stability, and robotic arm obstacle-avoidance safety filters (4 theorems) | `proved` (`standard_only`) |
 | `M1-C4` | `Papers/ClassicalObstructions` | Brockett's necessary condition for smooth stabilization (nonholonomic robots) and 3D Aizerman conjecture counterexample (5 theorems; continuous Brockett takes `BrouwerInwardSurjectivity` as an explicit premise) | `proved` (`standard_only`) |
-| `M2-C1` | `Papers/EventTriggeredControl` | Event-triggered control: uniform MIET, Zeno exclusion, inter-event ISS stability, and zero-threshold Zeno counterexample (3 audited `Prop`s) | `statement_audited` |
-| `M2-C2` | `Papers/ObserverSafetySeparation` | Observer-controller safety separation under measurement noise, uniform quantization, and packet dropouts (3 audited `Prop`s) | `statement_audited` |
-| `M2-C3` | `Papers/SwitchedAverageDwellTime` | Switched systems average-dwell-time stability, fast-switching Hurwitz counterexample, and certified boost converter (3 audited `Prop`s) | `statement_audited` |
-| `M2-C4` | `Papers/RobustTubeMPC` | Discrete-time robust tube MPC: RPI tightening, recursive feasibility, ultimate bound, and rational-certified double integrator (4 audited `Prop`s) | `statement_audited` |
+| `M2-C1` | `Papers/EventTriggeredControl` | Event-triggered control: uniform MIET, Zeno exclusion, inter-event exponential and ISS stability, and a zero-threshold Zeno accumulation counterexample (3 theorems) | `proved` (`standard_only`) |
+| `M2-C2` | `Papers/ObserverSafetySeparation` | Observer-controller safety separation under measurement noise, uniform quantization, and packet dropouts, with a margin-violation counterexample (3 theorems) | `proved` (`standard_only`) |
+| `M2-C3` | `Papers/SwitchedAverageDwellTime` | Switched systems average-dwell-time exponential stability, a fast-switching Hurwitz-pair instability counterexample, and a certified power converter (3 theorems) | `proved` (`standard_only`) |
+| `M2-C4` | `Papers/RobustTubeMPC` | Discrete-time robust tube MPC: RPI tightening with recursive feasibility, nominal Lyapunov descent with an ultimate bound, constraint violation without tightening, and a rational-certified double integrator (4 theorems) | `proved` (`standard_only`) |
 
 ---
 
