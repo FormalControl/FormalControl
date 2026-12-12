@@ -2,22 +2,6 @@ domain: DigitalImplementation
 layer: 4
 layer_name: "Digital Implementation & Cyber-Physical Applications"
 entries:
-  - id: CAT-DIG-001
-    title: "Spectral mapping and non-pathological controllability preservation under ZOH discretization"
-    target_path: "ControlPaperLib/DigitalImplementation/ZOHSpectralControllability.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.DigitalImplementation.Assumptions"
-      - "ControlPaperLib.DigitalImplementation.ExactZOHDiscretization"
-    primary_reference: "Kalman, R.E., Ho, Y.C. and Narendra, K.S., Controllability of linear dynamical systems, Contributions to Differential Equations 1(2), 1963, 189-213."
-    key_theorems:
-      - "Spectral mapping for the matrix exponential: the complex eigenvalues of A_d = exp(T A) are precisely {exp(T lambda) : lambda is a complex eigenvalue of A}"
-      - "Stability preservation: A_d = exp(T A) is Schur stable (all eigenvalues have modulus strictly less than 1) if and only if A is Hurwitz (all eigenvalues have strictly negative real part)"
-      - "Kalman-Ho-Narendra single-input theorem: (A_d, B_d) is controllable if and only if (A, B) is controllable and no two eigenvalues lambda_i, lambda_j of A satisfy Re(lambda_i - lambda_j) = 0 and Im(lambda_i - lambda_j) = 2 pi k / T for a nonzero integer k"
-    scope_notes: "Follow-up to ControlPaperLib.DigitalImplementation.ExactZOHDiscretization (which already proves exact A_d and B_d variation-of-constants formulas, ZOH Lyapunov contraction, and the 2 pi harmonic-oscillator controllability-loss counterexample). Ideal zero-order hold, no delay. Non-claims: no inter-sample output behaviour, no multirate sampling, and multi-input non-pathological sampling is sufficient but not necessary."
-
   - id: CAT-DIG-002
     title: "Stabilization of sampled-data nonlinear systems through approximate discrete-time\
   \ models"
@@ -35,24 +19,6 @@ entries:
       - "If the family of Euler models under a family of controllers is uniformly semiglobally practically asymptotically stable in the sampling period, with a family of Lyapunov functions that is uniformly locally Lipschitz, then the exact sampled-data model under the same controllers is semiglobally practically asymptotically stable"
       - "For emulated linear state feedback u = K x(kT) with A + B K Hurwitz, there is T* > 0 such that the sampled-data closed loop is exponentially stable for every sampling period T < T*"
     scope_notes: "Sampling period as the practical-stability parameter, time-invariant plant, zero-order hold, no delay. Non-claims: no explicit bound on the maximal allowable sampling period, no sampled-data CBF safety (that is a Milestone 1 result), no event-triggered or aperiodic sampling."
-
-  - id: CAT-DIG-004
-    title: "L2-history well-posedness and Hurwitz predictor-feedback stabilization under input\
-  \ delay"
-    target_path: "ControlPaperLib/DigitalImplementation/PredictorL2Feedback.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Foundations.GronwallAndComparison"
-      - "ControlPaperLib.DigitalImplementation.Assumptions"
-      - "ControlPaperLib.DigitalImplementation.PredictorFeedback"
-    primary_reference: "Artstein, Z., Linear systems with delayed controls: a reduction, IEEE Transactions on Automatic Control 27(4), 1982, 869-879."
-    key_theorems:
-      - "For every initial state x0 and every L2 control history on [-h, 0], the closed-loop delayed system x' = A x + B u(t - h) under predictor feedback u(t) = K z(t) admits a unique global solution on [0, infinity)"
-      - "Hurwitz-to-Lyapunov bridge: if A + exp(-A h) B K is Hurwitz, then it admits a positive definite Lyapunov pair (P, Q) yielding delay-independent exponential decay of the Artstein state z(t)"
-      - "The closed-loop state x(t) and control u(t) satisfy a global exponential bound on all of [0, infinity) (including [0, h]) controlled by |x(0)| + |u|_{L2[-h, 0]}"
-    scope_notes: "Follow-up to ControlPaperLib.DigitalImplementation.PredictorFeedback (which already proves the Artstein reduction identity, controllability and stabilizability equivalence, and exponential decay on [h, infinity) for continuous trajectories given a Lyapunov pair). Constant known input delay, LTI plant, full state measurement. Non-claims: no delay mismatch robustness, no state delay, no PDE backstepping."
 
   - id: CAT-DIG-005
     title: "Global stabilization of linear systems with bounded controls"

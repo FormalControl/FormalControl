@@ -1,17 +1,4 @@
 domain: Composition
 layer: 1
 layer_name: "Mathematical & Systems Foundations"
-entries:
-  - id: CAT-COMP-004
-    title: "Input-output stability: Zames small-gain and passivity theorems"
-    target_path: "ControlPaperLib/Composition/InputOutputStability.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-    primary_reference: "Zames, G., On the input-output stability of time-varying nonlinear feedback systems, Part I, IEEE Transactions on Automatic Control 11(2), 1966, 228-238."
-    key_theorems:
-      - "If H1 and H2 are causal operators on the extended space L2e with finite gains gamma1 and gamma2 satisfying gamma1 gamma2 < 1, then the feedback loop e1 = u1 - H2 e2, e2 = u2 + H1 e1 is well posed and finite-gain stable, with e1 bounded in L2 by (|u1| + gamma2 |u2|)/(1 - gamma1 gamma2)"
-      - "The operator I + H2 H1 has a causal bounded inverse given by the Neumann series when gamma1 gamma2 < 1"
-      - "If H1 is passive with finite gain and H2 is input-strictly passive, the negative feedback loop is finite-gain L2 stable"
-    scope_notes: "Causal operators on extended L2 over [0,infinity) with zero initial data. Distinct from the existing ISS small-gain theorem in `PassivityAndSmallGain`, which composes comparison functions on states. Non-claims: no L_p for p other than 2 in the passivity theorem, no conic-sector theorem, no well-posedness for state-space realizations."
+entries: []

@@ -6,7 +6,7 @@ Its core reusable library is **`ControlPaperLib`**.
 
 <sub>中文版：[`README.zh-CN.md`](README.zh-CN.md) · Roadmap: [`ROADMAP.md`](ROADMAP.md) · Foundation Catalog: [`catalog/README.md`](catalog/README.md) · Documentation: [`docs/README.md`](docs/README.md)</sub>
 
-> **Status (`v0.5` — 57-Module Core Library + Milestone 1 Proved + Milestone 2 Audited + Foundation Catalog Batch 4):** **755 kernel-verified theorems** across **61 `proved` entries** in [`formalization.yaml`](formalization.yaml) (**57** `core_library` modules `CORE-01`–`CORE-57` spanning **10/10** scientific domains + `Meta`, `20,501` lines, **739** public theorems; plus **4** Milestone 1 paper suites `M1-C1`–`M1-C4`, **16** headline theorems), all compiling cleanly under Lean `v4.36.0` with **zero `sorry`** and `standard_only` transitive axioms. In addition, **16 `statement_audited` entries** (**4** Milestone 2 statement suites `M2-C1`–`M2-C4` with **13** cross-model-audited `Prop`s, **4** open conjectures `CONJ-01`–`CONJ-04` with **8** declarations, and **8** standalone `ComparatorChallenges/` with **21** declarations) bring the registry to **77 total entries** with **20** statement files SHA-256 locked in [`scripts/statement_hashes.json`](scripts/statement_hashes.json), backed by a **28-case** fault-injection CI. From the initial 52-entry Foundation Catalog ([`catalog/`](catalog/README.md)), **31** entries have fully graduated into `formalization.yaml` and **4** have completed first-stage foundation modules with remaining follow-up targets retained, leaving **21** open catalog modules (**63** target theorems) across all 10 domains.
+> **Status (`v0.6` — 65-Module Core Library + Milestone 1 Proved + Milestone 2 Audited + Foundation Catalog Batch 6):** **938 kernel-verified theorems** across **69 `proved` entries** in [`formalization.yaml`](formalization.yaml) (**65** `core_library` modules `CORE-01`–`CORE-65` spanning **10/10** scientific domains + `Meta`, `27,299` lines, **922** public theorems; plus **4** Milestone 1 paper suites `M1-C1`–`M1-C4`, **16** headline theorems), all compiling cleanly under Lean `v4.36.0` with **zero `sorry`** and `standard_only` transitive axioms. In addition, **16 `statement_audited` entries** (**4** Milestone 2 statement suites `M2-C1`–`M2-C4` with **13** cross-model-audited `Prop`s, **4** open conjectures `CONJ-01`–`CONJ-04` with **8** declarations, and **8** standalone `ComparatorChallenges/` with **21** declarations) bring the registry to **85 total entries** with **20** statement files SHA-256 locked in [`scripts/statement_hashes.json`](scripts/statement_hashes.json), backed by a **28-case** fault-injection CI. From the initial 52-entry Foundation Catalog ([`catalog/`](catalog/README.md)), **39** entries have fully graduated into `formalization.yaml` (`CertificateCheckers`, `Composition` and `RobustAndAdaptive` are 100% graduated) and **1** (`CAT-APP-003`) has completed its first-stage foundation module with remaining follow-up targets retained, leaving **13** open catalog modules (**39** target theorems) across 7 domains.
 
 ---
 
@@ -32,19 +32,19 @@ FormalControl/
 ├── CITATION.cff
 ├── AI-POLICY.md                     # Standards for AI-assisted formalization & semantic auditing
 ├── CONTRIBUTING.md
-├── formalization.yaml               # Machine-readable verified/audited registry (77 entries, schema 0.4)
+├── formalization.yaml               # Machine-readable verified/audited registry (85 entries, schema 0.4)
 ├── STATEMENTS.md                    # Index of audited formal statements, conjectures & comparators
-├── PROOFS.md                        # Index of kernel-verified (zero-sorry) proofs (755 theorems)
-├── ControlPaperLib/                 # Core reusable Lean 4 control library (57 modules, 20,501 lines, 739 theorems)
-│   ├── Foundations/                 # ODE flows, discrete RPI, Gronwall, LTI/Gramians, Nagumo, Routh-Hurwitz, pole assignment, continuous dependence, multi-input Wonham, Ho-Kalman minimal realization (10)
-│   ├── Composition/                 # Passivity & small-gain, Willems dissipativity, L2-gain HJI/BRL, IDA-PBC, network cyclic small gain (5)
+├── PROOFS.md                        # Index of kernel-verified (zero-sorry) proofs (938 theorems)
+├── ControlPaperLib/                 # Core reusable Lean 4 control library (65 modules, 27,299 lines, 922 theorems)
+│   ├── Foundations/                 # ODE flows, discrete RPI, Gronwall, LTI/Gramians, Nagumo, Routh-Hurwitz, pole assignment, continuous dependence, multi-input Wonham, Ho-Kalman minimal realization, arbitrary-degree Routh-Hurwitz and Liénard-Chipart criteria (11)
+│   ├── Composition/                 # Passivity & small-gain, Willems dissipativity, L2-gain HJI/BRL, IDA-PBC, network cyclic small gain, Zames L2e input-output stability (6)
 │   ├── Stability/                   # Lyapunov/ISS/ADT, Barbalat's lemma, CLF & Sontag formula, finite/fixed-time stability (4)
 │   ├── Safety/                      # Control-affine CBFs, maximal output admissible sets, controlled-invariant kernels, HOCBF, supermartingale barrier certificates (5)
-│   ├── OptimalControl/              # Finite-horizon Bellman/MPC/LQR, discounted DP (VI/PI), LQR margins & inverse optimality, economic MPC (4)
-│   ├── RobustAndAdaptive/           # S-procedure/polytopic LMI/circle criterion, sliding mode control, MRAC adaptive control, regular-form sliding-surface pole placement, Kharitonov interval stability, persistent-excitation converse (6)
-│   ├── Estimation/                  # Luenberger observers & separation, Thau/Rajamani Lipschitz & circle-criterion observers, moving horizon estimation (3)
+│   ├── OptimalControl/              # Finite-horizon Bellman/MPC/LQR, discounted DP (VI/PI), LQR margins & inverse optimality, economic MPC, explicit MPC via parametric QP (5)
+│   ├── RobustAndAdaptive/           # S-procedure/polytopic LMI/circle criterion, sliding mode control, MRAC adaptive control, regular-form sliding-surface pole placement, Kharitonov interval stability, persistent-excitation converse, structured singular value, Youla parametrization (8)
+│   ├── Estimation/                  # Luenberger observers & separation, Thau/Rajamani Lipschitz & circle-criterion observers, moving horizon estimation, intermittent-observation Kalman filter (4)
 │   ├── CertificateCheckers/         # Rational LDL^T/interval/SOS core, matrix LMI checkers, Gram SOS, rational & spectral Gram-subspace projection, polynomial SOS Lyapunov/barrier certificates, Krawczyk enclosures (7)
-│   ├── DigitalImplementation/       # Typed ZOH/delay/sat/error, event/quantization/dropout, exact ZOH, Artstein predictor, data-rate theorem, time-delay stability (6)
+│   ├── DigitalImplementation/       # Typed ZOH/delay/sat/error, event/quantization/dropout, exact ZOH, Artstein predictor, data-rate theorem, time-delay stability, ZOH spectral controllability, L2 predictor feedback (8)
 │   ├── Applications/                # CSTR/microgrid/Brockett/boost benchmarks, manipulator PD, platoon, consensus, swing equation, spectral-gap consensus (6)
 │   ├── Megatheorems/                # Audited upstream textbook axioms (registry.yaml currently has 0 active axioms)
 │   └── Meta/                        # Typed domain, entry kind, proof status, and axiom profile contracts (1)
@@ -53,7 +53,7 @@ FormalControl/
 ├── Conjectures/                     # Open problems in control theory (SOF, JSR, Lyapunov degree, CLF-CBF)
 ├── ComparatorChallenges/            # Self-contained verification targets for headline theorems (8 files)
 ├── annotations/                     # Per-entry assumptions, premise gaps, references & overlap sidecars
-├── catalog/                         # Foundation Catalog: 21 remaining open modules / 63 targets (31 graduated, 4 first-stage)
+├── catalog/                         # Foundation Catalog: 13 remaining open modules / 39 targets (39 graduated, 1 first-stage)
 ├── docs/                            # Architecture, verification model, and per-domain catalogue
 └── scripts/                         # CI: build, hash lock (20 files), #print axioms & 28-case fault injection
 ```
@@ -66,25 +66,25 @@ The 10 scientific domains (plus infrastructure namespaces `Megatheorems` and `Me
 
 | Layer | Domain | Core Modules | Proved Entries | Audited Entries | Verified Theorems | Catalog Open |
 |---|---|---:|---:|---:|---:|---:|
-| **1. Mathematical & Systems Foundations** | `Foundations` | 10 | 10 | 0 | 105 | 2 |
-| | `Composition` | 5 | 6 | 1 | 86 | 1 |
+| **1. Mathematical & Systems Foundations** | `Foundations` | 11 | 11 | 0 | 121 | 1 |
+| | `Composition` | 6 | 7 | 1 | 111 | 0 |
 | | `Megatheorems` *(infra)* | 0 | 0 | 0 | 0 | — |
 | | `Meta` *(infra)* | 1 | 1 | 0 | 2 | — |
 | **2. Core Control Theory** | `Stability` | 4 | 5 | 6 | 51 | 3 |
 | | `Safety` | 5 | 6 | 2 | 65 | 1 |
-| | `OptimalControl` | 4 | 4 | 2 | 79 | 2 |
-| **3. Uncertainty, Estimation & Verification** | `RobustAndAdaptive` | 6 | 6 | 0 | 60 | 2 |
-| | `Estimation` | 3 | 3 | 2 | 22 | 3 |
+| | `OptimalControl` | 5 | 5 | 2 | 124 | 1 |
+| **3. Uncertainty, Estimation & Verification** | `RobustAndAdaptive` | 8 | 8 | 0 | 119 | 0 |
+| | `Estimation` | 4 | 4 | 2 | 43 | 2 |
 | | `CertificateCheckers` | 7 | 8 | 1 | 120 | 0 |
-| **4. Digital Implementation & Cyber-Physical Applications** | `DigitalImplementation` | 6 | 6 | 2 | 79 | 4 |
+| **4. Digital Implementation & Cyber-Physical Applications** | `DigitalImplementation` | 8 | 8 | 2 | 96 | 2 |
 | | `Applications` | 6 | 6 | 0 | 86 | 3 |
-| **Total** | **10 scientific + 2 infra** | **57** | **61** | **16** | **755** | **21** |
+| **Total** | **10 scientific + 2 infra** | **65** | **69** | **16** | **938** | **13** |
 
 ---
 
 ## Paper Suites (Milestone 1 Proved & Milestone 2 Audited)
 
-See [`PROOFS.md`](PROOFS.md) for all 755 kernel-verified theorems and [`STATEMENTS.md`](STATEMENTS.md) for all audited statements, conjectures, and comparator challenges.
+See [`PROOFS.md`](PROOFS.md) for all 938 kernel-verified theorems and [`STATEMENTS.md`](STATEMENTS.md) for all audited statements, conjectures, and comparator challenges.
 
 | ID | Suite | Scope | Status |
 |---|---|---|---|
@@ -116,7 +116,7 @@ python3 -B scripts/self_test_ci.py      # 28-case fault-injection CI self-test
 - [`docs/architecture.md`](docs/architecture.md): Layer boundaries, signature pillars, registry & Foundation Catalog, axiom control
 - [`docs/domains.md`](docs/domains.md): Per-domain modules, verified theorems, audited statements, and explicit assumptions
 - [`docs/verification.md`](docs/verification.md): Reproducing every check locally and what the audit does and does not establish
-- [`catalog/README.md`](catalog/README.md): Foundation Catalog of 21 remaining open control modules (63 key theorem targets) across 10 domains, after 31 full graduations and 4 first-stage foundation modules from the initial 52-entry launch
+- [`catalog/README.md`](catalog/README.md): Foundation Catalog of 13 remaining open control modules (39 key theorem targets) across 7 domains, after 39 full graduations and 1 first-stage foundation module from the initial 52-entry launch
 - [`ROADMAP.md`](ROADMAP.md): Project status, planned work, and upstream evaluation / license policy
 
 ---

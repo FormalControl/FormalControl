@@ -1,31 +1,4 @@
 domain: RobustAndAdaptive
 layer: 3
 layer_name: "Uncertainty, Estimation & Verification"
-entries:
-  - id: CAT-ROBUST-002
-    title: "Structured singular value: robust stability test and upper bound"
-    target_path: "ControlPaperLib/RobustAndAdaptive/StructuredSingularValue.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-    primary_reference: "Packard, A. and Doyle, J., The complex structured singular value, Automatica 29(1), 1993, 71-109."
-    key_theorems:
-      - "For a complex matrix M and a block structure with admissible set B of uncertainty matrices with largest singular value at most 1, det(I - M Delta) is nonzero for every Delta in B if and only if the structured singular value mu(M) is less than 1, where mu(M) = 1 / min{sigma_max(Delta) : Delta structured, det(I - M Delta) = 0}"
-      - "The bounds spectral_radius(M) <= mu(M) <= inf over scalings D in the commutant set of sigma_max(D M D^(-1)) <= sigma_max(M) hold, with mu = sigma_max for a single full block and mu = spectral radius for a single repeated scalar block"
-      - "If the structure has S repeated scalar blocks and F full blocks with 2S + F <= 3, then mu(M) equals the scaling upper bound inf_D sigma_max(D M D^(-1))"
-    scope_notes: "Complex constant matrices with complex block structure, pointwise in frequency. Non-claims: no frequency-sweep or H-infinity small-gain wrapper (the M-Delta loop theorem for transfer functions needs a separate module), no real or mixed uncertainty, no D-K synthesis. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996, chapter on mu analysis."
-
-  - id: CAT-ROBUST-005
-    title: "Youla-Kucera parametrization of all stabilizing controllers"
-    target_path: "ControlPaperLib/RobustAndAdaptive/YoulaParametrization.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-    primary_reference: "Youla, D.C., Jabr, H.A. and Bongiorno, J.J., Modern Wiener-Hopf design of optimal controllers, Part II: The multivariable case, IEEE Transactions on Automatic Control 21(3), 1976, 319-338."
-    key_theorems:
-      - "If A + B F and A + L C are Hurwitz, the state-space formulas for N, M, N~, M~, X, Y, X~, Y~ in terms of F and L give stable proper rational matrices that form a doubly coprime factorization of P(s) = C (sI - A)^(-1) B + D, meaning the Bezout identity holds"
-      - "Given a doubly coprime factorization, the set of all controllers that internally stabilize P is {(Y - M Q)(X - N Q)^(-1) : Q stable proper rational, det(X - N Q) not identically zero at infinity}"
-      - "The closed-loop maps from exogenous inputs to the plant input and output are affine in the free parameter Q"
-    scope_notes: "Finite-dimensional linear time-invariant plants with proper rational transfer matrices over the ring of stable proper rational functions, internal stability in the Hurwitz sense. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996 (controller parametrization). Non-claims: no H-infinity or H2 optimization over Q, no infinite-dimensional or delay plants, no nonlinear parametrization."
+entries: []

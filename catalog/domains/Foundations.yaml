@@ -2,21 +2,6 @@ domain: Foundations
 layer: 1
 layer_name: "Mathematical & Systems Foundations"
 entries:
-  - id: CAT-FOUND-001
-    title: "Arbitrary-degree Routh-Hurwitz and Lienard-Chipart determinant criteria"
-    target_path: "ControlPaperLib/Foundations/RouthHurwitzGeneral.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Foundations.RouthHurwitz"
-    primary_reference: "Gantmacher, F.R., The Theory of Matrices, Vol. 2, Chelsea, 1959, Ch. XV (The Problem of Routh-Hurwitz and Related Questions)."
-    key_theorems:
-      - "For any degree n, a real monic polynomial has all roots in the open left half-plane if and only if all n leading principal minors of its Hurwitz matrix are strictly positive"
-      - "General Lienard-Chipart criterion: a real polynomial of arbitrary degree n with positive leading coefficient is Hurwitz if and only if all coefficients are positive and every second leading principal minor of the Hurwitz matrix (of one fixed parity) is strictly positive"
-      - "Specialization of the arbitrary-degree Hurwitz principal-minor criterion recovers the verified degree 1 to 4 criteria in ControlPaperLib.Foundations.RouthHurwitz"
-    scope_notes: "Follow-up to ControlPaperLib.Foundations.RouthHurwitz (which already proves arbitrary-degree Stodola necessity, exact degree 1 to 4 iff criteria, and Lyapunov-to-Hurwitz). Real coefficients, continuous-time open left half-plane stability. Non-claims: no Routh-table algorithm or complexity statement, no Schur-Cohn or Jury discrete-time analogue, no singular zero-pivot root count."
-
   - id: CAT-FOUND-005
     title: "Lie-algebra rank conditions for nonlinear controllability and observability"
     target_path: "ControlPaperLib/Foundations/LieAlgebraRankCondition.lean"

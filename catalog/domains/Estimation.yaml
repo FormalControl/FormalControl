@@ -2,22 +2,6 @@ domain: Estimation
 layer: 3
 layer_name: "Uncertainty, Estimation & Verification"
 entries:
-  - id: CAT-EST-001
-    title: "Kalman filtering with intermittent observations: critical arrival probability"
-    target_path: "ControlPaperLib/Estimation/IntermittentKalmanFilter.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.DigitalImplementation.EventAndQuantization"
-      - "ControlPaperLib.Estimation.ObserversAndSeparation"
-    primary_reference: "Sinopoli, B., Schenato, L., Franceschetti, M., Poolla, K., Jordan, M.I. and Sastry, S.S., Kalman filtering with intermittent observations, IEEE Transactions on Automatic Control 49(9), 2004, 1453-1464."
-    key_theorems:
-      - "For x+ = A x + w, y = C x + v with (A, Q^(1/2)) controllable, (A, C) observable and i.i.d. Bernoulli arrival of each measurement with probability lambda, there is a critical probability lambda_c in [0,1) such that the expected error covariance E[P_k] stays bounded for every initial covariance when lambda > lambda_c, and diverges for some initial covariance when lambda < lambda_c"
-      - "The critical probability satisfies lambda_c >= 1 - 1/rho(A)^2, where rho(A) is the spectral radius of A"
-      - "For a scalar system with A = a and C = c nonzero, lambda_c = 1 - 1/a^2 when |a| > 1, and E[P_k] is bounded for every lambda > 0 when |a| < 1"
-    scope_notes: "Time-invariant linear Gaussian model, optimal filter that knows which measurements arrived, expected (not almost-sure) covariance. Non-claims: no upper-bound LMI characterization of lambda_c for general systems, no correlated or Markovian packet loss, no control-input channel losses, no suboptimal estimators."
-
   - id: CAT-EST-002
     title: "High-gain observers: exponential error decay and the peaking phenomenon"
     target_path: "ControlPaperLib/Estimation/HighGainObserver.lean"

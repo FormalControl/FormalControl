@@ -18,15 +18,15 @@
 
 ## 当前状态
 
-**`v0.5` — 57 模块核心库覆盖 10/10 科学域、Milestone 1 已验证、Milestone 2 陈述已审查、Foundation Catalog 第四批毕业。** 全部数字取自 [`formalization.yaml`](formalization.yaml) 与 [`catalog/domains/`](catalog/README.md)，并由 [`scripts/check_repo.py`](scripts/check_repo.py) 与 [`PROOFS.md`](PROOFS.md)、[`STATEMENTS.md`](STATEMENTS.md) 逐项核对。
+**`v0.6` — 65 模块核心库覆盖 10/10 科学域、Milestone 1 已验证、Milestone 2 陈述已审查、Foundation Catalog 第六批毕业。** 全部数字取自 [`formalization.yaml`](formalization.yaml) 与 [`catalog/domains/`](catalog/README.md)，并由 [`scripts/check_repo.py`](scripts/check_repo.py) 与 [`PROOFS.md`](PROOFS.md)、[`STATEMENTS.md`](STATEMENTS.md) 逐项核对。
 
-- **755 条内核验证定理**，分属 **61 个 `proved` 条目**，全部处于 `standard_only` 公理配置（`propext`、`Classical.choice`、`Quot.sound`），零 `sorry`：
-  - **核心库 `ControlPaperLib/`**：**57 个 `core_library` 模块**（`CORE-01` 至 `CORE-57`，共 `20,501` 行，**739 条**显式公开定理），覆盖全部 **10/10 科学域**加 `Meta`，全部单独登记在 `formalization.yaml` 并逐条通过内核公理审计。`Megatheorems/registry.yaml` 当前含 **0** 条公理。
+- **938 条内核验证定理**，分属 **69 个 `proved` 条目**，全部处于 `standard_only` 公理配置（`propext`、`Classical.choice`、`Quot.sound`），零 `sorry`：
+  - **核心库 `ControlPaperLib/`**：**65 个 `core_library` 模块**（`CORE-01` 至 `CORE-65`，共 `27,299` 行，**922 条**显式公开定理），覆盖全部 **10/10 科学域**加 `Meta`，全部单独登记在 `formalization.yaml` 并逐条通过内核公理审计。`Megatheorems/registry.yaml` 当前含 **0** 条公理。
   - **Milestone 1 论文套件**：**4 个 `paper` 条目**（`M1-C1` 至 `M1-C4`），共 **16 条**主定理。
-- **16 个 `statement_audited` 条目**（共 **42 个**已审声明），加上上述 61 个已证条目，`formalization.yaml` 共计 **77 个条目**；**20 个陈述文件**（8 个 `Papers/*/Statement.lean`、4 个 `Conjectures/*.lean`、8 个 `ComparatorChallenges/*.lean`）由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定：
+- **16 个 `statement_audited` 条目**（共 **42 个**已审声明），加上上述 69 个已证条目，`formalization.yaml` 共计 **85 个条目**；**20 个陈述文件**（8 个 `Papers/*/Statement.lean`、4 个 `Conjectures/*.lean`、8 个 `ComparatorChallenges/*.lean`）由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定：
   - **Milestone 2 论文套件**（`M2-C1` 至 `M2-C4`）：4 个经跨模型语义审查的陈述套件，共 **13 条**主命题 `Prop`（待补 `Proof.lean`）。
   - **4 个开放猜想**（`Conjectures/`，`CONJ-01` 至 `CONJ-04`，8 个已审声明）与 **8 个 comparator 挑战**（`ComparatorChallenges/`，`COMP-C1` 至 `COMP-C4` 与 `COMP-M2-C1` 至 `COMP-M2-C4`，21 个已审声明）。
-- **Foundation Catalog（[`catalog/`](catalog/README.md)）**：初始 **52 个**待形式化条目中已有 **31 条完整毕业**移入 `formalization.yaml`，另有 **4 条**已完成首阶段基础模块并如实保留后续未证子项；当前目录覆盖全部 **10 个科学域**，剩余 **21 个**待形式化经典控制模块（**63 条**目标定理，0 Foundational、0 Intermediate、21 Hard），与现有 `ControlPaperLib/` 零冲突。
+- **Foundation Catalog（[`catalog/`](catalog/README.md)）**：初始 **52 个**待形式化条目中已有 **39 条完整毕业**移入 `formalization.yaml`，其中 `CertificateCheckers`、`Composition` 与 `RobustAndAdaptive` 三个域已 100% 毕业；另有 **1 条**（`CAT-APP-003`）已完成首阶段基础模块并如实保留后续未证子项。当前目录剩余 **13 个**待形式化经典控制模块（**39 条**目标定理，0 Foundational、0 Intermediate、13 Hard），分布在 7 个科学域，与现有 `ControlPaperLib/` 零冲突。
 - **28 个故障注入用例**（20 个静态、8 个内核）验证检查脚本确实会拒绝各类缺陷，由 [`scripts/self_test_ci.py`](scripts/self_test_ci.py) 运行。
 
 ## 设计约定
@@ -47,19 +47,19 @@ FormalControl/
 ├── CITATION.cff
 ├── AI-POLICY.md                     AI 辅助形式化与语义审查的标准
 ├── CONTRIBUTING.md
-├── formalization.yaml               机器可读的已验证/已审登记表（77 条目，schema 0.4）
+├── formalization.yaml               机器可读的已验证/已审登记表（85 条目，schema 0.4）
 ├── STATEMENTS.md                    已审陈述、开放猜想与 comparator 的索引
-├── PROOFS.md                        内核验证（零 sorry）证明的索引（755 条定理）
-├── ControlPaperLib/                 可复用的核心库（57 个模块，20,501 行，739 条定理）
-│   ├── Foundations/                 前向解、离散 RPI、Gronwall、LTI/Gramian、Nagumo、Routh-Hurwitz、极点配置、连续依赖性、多输入 Wonham、Ho-Kalman 最小实现（10 模块）
-│   ├── Composition/                 无源性与小增益、Willems 耗散性、L2 增益 HJI/BRL、IDA-PBC、网络循环小增益（5 模块）
+├── PROOFS.md                        内核验证（零 sorry）证明的索引（938 条定理）
+├── ControlPaperLib/                 可复用的核心库（65 个模块，27,299 行，922 条定理）
+│   ├── Foundations/                 前向解、离散 RPI、Gronwall、LTI/Gramian、Nagumo、Routh-Hurwitz、极点配置、连续依赖性、多输入 Wonham、Ho-Kalman 最小实现、任意阶 Routh-Hurwitz 与 Liénard-Chipart 判据（11 模块）
+│   ├── Composition/                 无源性与小增益、Willems 耗散性、L2 增益 HJI/BRL、IDA-PBC、网络循环小增益、Zames L2e 输入输出稳定性（6 模块）
 │   ├── Stability/                   Lyapunov/ISS/ADT、Barbalat 引理、CLF 与 Sontag 公式、有限/固定时间稳定（4 模块）
 │   ├── Safety/                      控制仿射 CBF、最大输出容许集、受控不变核、高阶 CBF、上鞅屏障证书（5 模块）
-│   ├── OptimalControl/              有限时域 Bellman/MPC/LQR、折扣动态规划（VI/PI）、LQR 裕度与逆最优性、经济 MPC（4 模块）
-│   ├── RobustAndAdaptive/           S-procedure/多胞 LMI/圆判据、滑模控制、模型参考自适应控制 MRAC、正则形滑模面极点配置、Kharitonov 区间稳定性、持续激励逆命题（6 模块）
-│   ├── Estimation/                  Luenberger 观测器与分离原理、Thau/Rajamani Lipschitz 与圆判据观测器、移动时域估计（3 模块）
+│   ├── OptimalControl/              有限时域 Bellman/MPC/LQR、折扣动态规划（VI/PI）、LQR 裕度与逆最优性、经济 MPC、基于参数化 QP 的显式 MPC（5 模块）
+│   ├── RobustAndAdaptive/           S-procedure/多胞 LMI/圆判据、滑模控制、模型参考自适应控制 MRAC、正则形滑模面极点配置、Kharitonov 区间稳定性、持续激励逆命题、结构奇异值、Youla 参数化（8 模块）
+│   ├── Estimation/                  Luenberger 观测器与分离原理、Thau/Rajamani Lipschitz 与圆判据观测器、移动时域估计、间歇观测 Kalman 滤波（4 模块）
 │   ├── CertificateCheckers/         有理 LDL^T/区间/SOS 核心、矩阵 LMI 检查器、Gram SOS、有理与谱范数 Gram 子空间投影、多项式 SOS Lyapunov/屏障证书、Krawczyk 包围（7 模块）
-│   ├── DigitalImplementation/       ZOH/延迟/饱和/误差、事件/量化/丢包、精确 ZOH 离散化、Artstein 预测反馈、数据率定理、时滞稳定性（6 模块）
+│   ├── DigitalImplementation/       ZOH/延迟/饱和/误差、事件/量化/丢包、精确 ZOH 离散化、Artstein 预测反馈、数据率定理、时滞稳定性、ZOH 谱可控性、L2 预测反馈（8 模块）
 │   ├── Applications/                CSTR/微电网/Brockett/升压基准、机械臂 PD、车队弦稳定、网络共识、摇摆方程、谱间隙共识（6 模块）
 │   ├── Megatheorems/                已登记的上游公理（registry.yaml 当前含 0 条公理）
 │   └── Meta/                        域、条目类型、状态与公理配置的类型化枚举（1 模块）
@@ -68,7 +68,7 @@ FormalControl/
 ├── Conjectures/                     控制理论中的开放问题陈述（4 文件）
 ├── ComparatorChallenges/            供独立重证的自包含陈述（8 文件）
 ├── annotations/                     每个论文条目的假设、前提缺口、文献与重叠说明
-├── catalog/                         Foundation Catalog：剩余 21 个待形式化模块 / 63 目标定理（初始 52 条中 31 条已毕业、4 条完成首阶段）
+├── catalog/                         Foundation Catalog：剩余 13 个待形式化模块 / 39 目标定理（初始 52 条中 39 条已毕业、1 条完成首阶段）
 ├── docs/                            架构、验证模型与分域目录文档
 └── scripts/                         构建、哈希锁（20 文件）、公理审计与 28 用例故障注入自测
 ```
@@ -79,19 +79,19 @@ FormalControl/
 
 | 层 | 域 | 核心模块 | 已证条目 | 已审条目 | 已验证定理 | 目录待形式化模块 |
 |---|---|---:|---:|---:|---:|---:|
-| **1. 数学与系统基础** | `Foundations` | 10 | 10 | 0 | 105 | 2 |
-| | `Composition` | 5 | 6 | 1 | 86 | 1 |
+| **1. 数学与系统基础** | `Foundations` | 11 | 11 | 0 | 121 | 1 |
+| | `Composition` | 6 | 7 | 1 | 111 | 0 |
 | | `Megatheorems`（基础设施） | 0 | 0 | 0 | 0 | — |
 | | `Meta`（基础设施） | 1 | 1 | 0 | 2 | — |
 | **2. 核心控制理论** | `Stability` | 4 | 5 | 6 | 51 | 3 |
 | | `Safety` | 5 | 6 | 2 | 65 | 1 |
-| | `OptimalControl` | 4 | 4 | 2 | 79 | 2 |
-| **3. 不确定性、估计与验证** | `RobustAndAdaptive` | 6 | 6 | 0 | 60 | 2 |
-| | `Estimation` | 3 | 3 | 2 | 22 | 3 |
+| | `OptimalControl` | 5 | 5 | 2 | 124 | 1 |
+| **3. 不确定性、估计与验证** | `RobustAndAdaptive` | 8 | 8 | 0 | 119 | 0 |
+| | `Estimation` | 4 | 4 | 2 | 43 | 2 |
 | | `CertificateCheckers` | 7 | 8 | 1 | 120 | 0 |
-| **4. 数字实现与信息物理应用** | `DigitalImplementation` | 6 | 6 | 2 | 79 | 4 |
+| **4. 数字实现与信息物理应用** | `DigitalImplementation` | 8 | 8 | 2 | 96 | 2 |
 | | `Applications` | 6 | 6 | 0 | 86 | 3 |
-| **合计** | **10 科学域 + 2 基础设施** | **57** | **61** | **16** | **755** | **21** |
+| **合计** | **10 科学域 + 2 基础设施** | **65** | **69** | **16** | **938** | **13** |
 
 ## 验证模型
 
@@ -99,7 +99,7 @@ FormalControl/
 
 | 层级 | 位置 | 检查内容 |
 |---|---|---|
-| **1. 核心库** | `ControlPaperLib/` | `lake build`；源码策略检查（无 `sorry`、`admit`、`axiom`、`unsafe`、`native_decide`）；导入边界；全部 57 个 `core_library` 模块单独登记在 `formalization.yaml`（`status: proved`），739 条显式公开定理逐条通过 `standard_only` 传递公理审计 |
+| **1. 核心库** | `ControlPaperLib/` | `lake build`；源码策略检查（无 `sorry`、`admit`、`axiom`、`unsafe`、`native_decide`）；导入边界；全部 65 个 `core_library` 模块单独登记在 `formalization.yaml`（`status: proved`），922 条显式公开定理逐条通过 `standard_only` 传递公理审计 |
 | **2. 论文套件与 comparator** | `Papers/<Slug>/`、`ComparatorChallenges/` | 陈述文件的 SHA-256 锁（16 文件）；已证套件 `Proof.lean` 中的定理在内核中以 `standard_only` 重新检查；已审 M2 套件与 comparator 声明检查其存在性与归属模块 |
 | **3. 猜想库** | `Conjectures/` | 陈述文件的 SHA-256 锁（4 文件）；声明的存在性与归属模块。没有证明，因此不做公理查询 |
 
@@ -139,7 +139,7 @@ python3 -B scripts/self_test_ci.py      # 故障注入自测
 - [`docs/architecture.md`](docs/architecture.md)：分层、两个支柱、目录模式、公理管理。
 - [`docs/verification.md`](docs/verification.md)：构建与审计命令，以及检查的能力边界。
 - [`docs/domains.md`](docs/domains.md)：12 个域的模块、已登记结果与假设。
-- [`catalog/README.md`](catalog/README.md)：Foundation Catalog（覆盖 10 个科学域的剩余 21 个待形式化经典控制模块、63 条目标定理；初始 52 条中已有 31 条完整毕业、4 条完成首阶段基础模块）。
+- [`catalog/README.md`](catalog/README.md)：Foundation Catalog（覆盖 7 个科学域的剩余 13 个待形式化经典控制模块、39 条目标定理；初始 52 条中已有 39 条完整毕业、1 条完成首阶段基础模块）。
 - [`ROADMAP.zh-CN.md`](ROADMAP.zh-CN.md)：现状、计划，以及采用外部工作的条件。
 - [`AI-POLICY.md`](AI-POLICY.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)：完整性规则与贡献范围。
 
