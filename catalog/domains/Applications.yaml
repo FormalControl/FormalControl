@@ -1,0 +1,95 @@
+domain: Applications
+layer: 4
+layer_name: "Digital Implementation & Cyber-Physical Applications"
+entries:
+  - id: CAT-APP-001
+    title: "Robot manipulator PD control with gravity compensation and steady-state error under uncompensated gravity"
+    target_path: "ControlPaperLib/Applications/ManipulatorPDControl.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Takegaki, M. and Arimoto, S., A new feedback method for dynamic control of manipulators, Journal of Dynamic Systems, Measurement, and Control 103(2), 1981, 119-125."
+    key_theorems:
+      - "For M(q) q'' + C(q,q') q' + g(q) = tau with M symmetric positive definite and M' - 2C skew-symmetric, the control tau = g(q) - K_p (q - q_d) - K_d q' with K_p and K_d positive definite gives V = (1/2) q'^T M q' + (1/2)(q - q_d)^T K_p (q - q_d) with V' = -q'^T K_d q'"
+      - "Under the same control the equilibrium (q_d, 0) is globally asymptotically stable"
+      - "Without gravity compensation, tau = -K_p (q - q_d) - K_d q' with g Lipschitz with constant L_g and lambda_min(K_p) > L_g has a unique equilibrium q*, and |q* - q_d| <= |g(q_d)| / (lambda_min(K_p) - L_g)"
+    scope_notes: "Fully actuated rigid-link manipulators with revolute joints on R^n (no joint-angle wrapping), exact model knowledge. The second statement needs a LaSalle-type convergence argument, which can be supplied by Barbalat's lemma (CAT-STAB-001). Non-claims: no adaptive or robust variants, no task-space control, no actuator saturation, no flexible joints."
+
+  - id: CAT-APP-002
+    title: "Topological obstruction to global attitude stabilization on SO(3) and the unwinding phenomenon"
+    target_path: "ControlPaperLib/Applications/AttitudeObstruction.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+    primary_reference: "Bhat, S.P. and Bernstein, D.S., A topological obstruction to continuous global stabilization of rotational motion and the unwinding phenomenon, Systems & Control Letters 39(1), 2000, 63-70."
+    key_theorems:
+      - "If a locally Lipschitz vector field on a manifold M has a globally asymptotically stable equilibrium, then M is contractible"
+      - "SO(3) is not contractible, so no locally Lipschitz vector field on SO(3), and hence no locally Lipschitz time-invariant attitude feedback, has a globally asymptotically stable equilibrium"
+      - "For the unit-quaternion attitude model on the three-sphere with feedback u = -k_p q_v - k_d omega, the equilibria (q0, q_v, omega) = (1, 0, 0) and (-1, 0, 0) represent the same attitude, the first is asymptotically stable, and the second is unstable, so trajectories started near the second unwind through a full rotation"
+    scope_notes: "Rigid body rotational kinematics and dynamics, continuous time-invariant feedback. The first two statements need topology of manifolds that Mathlib does not provide for SO(3) (non-contractibility); the module may state non-contractibility of SO(3) as an explicit hypothesis. Non-claims: no hybrid or synergistic feedback that circumvents the obstruction, no almost-global stability proof, no attitude tracking."
+
+  - id: CAT-APP-003
+    title: "String stability of vehicle platoons in L2 and L-infinity"
+    target_path: "ControlPaperLib/Applications/PlatoonStringStability.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Swaroop, D. and Hedrick, J.K., String stability of interconnected systems, IEEE Transactions on Automatic Control 41(3), 1996, 349-357."
+    key_theorems:
+      - "If the spacing-error propagation from vehicle i-1 to vehicle i is a stable causal LTI map with transfer function H and sup over w of |H(j w)| <= 1, then |e_i|_L2 <= |e_(i-1)|_L2 for every i, so the chain is L2 string stable uniformly in the number of vehicles"
+      - "If |H(j w0)| > 1 for some w0, then the L2 gain from e_0 to e_N of the chain equals sup |H|^N, which grows without bound in N"
+      - "The L-infinity gain of the propagation map equals the L1 norm of its impulse response h, so L-infinity string stability holds if and only if |h|_L1 <= 1; it implies |H(j w)| <= |h|_L1 <= 1 for all w, hence L2 string stability, and the converse fails"
+    scope_notes: "Identical vehicles in a predecessor-following topology with a scalar error propagation map. The map H is an assumption here; deriving it from vehicle dynamics and a spacing policy is not part of the module. Non-claims: no nonlinear or heterogeneous platoons, no communication delay, no constant-time-headway design conditions."
+
+  - id: CAT-APP-004
+    title: "Laplacian consensus on undirected and balanced digraphs"
+    target_path: "ControlPaperLib/Applications/NetworkConsensus.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+    primary_reference: "Olfati-Saber, R. and Murray, R.M., Consensus problems in networks of agents with switching topology and time-delays, IEEE Transactions on Automatic Control 49(9), 2004, 1520-1533."
+    key_theorems:
+      - "The Laplacian L of a finite undirected graph is symmetric positive semidefinite, and the dimension of its kernel equals the number of connected components"
+      - "For a connected undirected graph, the solution of x' = -L x satisfies |x(t) - mean(x0) 1| <= exp(-lambda_2 t) |x0 - mean(x0) 1|, where lambda_2 is the second smallest eigenvalue of L, so all states converge exponentially to the average of the initial values"
+      - "For a strongly connected balanced digraph, x' = -L x solves the average consensus problem: the average of x is conserved and the state converges to mean(x0) 1, with rate at least the second smallest eigenvalue of (L + L^T)/2"
+    scope_notes: "Fixed topology, scalar agents, continuous time, no delay. Mathlib already has the simple-graph Laplacian and its kernel; the new content is the dynamics. Non-claims: no switching topology, no communication delay (the paper's delay bound is not claimed), no directed graphs that are not balanced, no discrete-time consensus."
+
+  - id: CAT-APP-005
+    title: "Time-varying stabilization of driftless systems and the unicycle"
+    target_path: "ControlPaperLib/Applications/UnicycleTimeVaryingStabilization.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Applications.Benchmarks"
+    primary_reference: "Coron, J.-M., Global asymptotic stabilization for controllable systems without drift, Mathematics of Control, Signals, and Systems 5(3), 1992, 295-312."
+    key_theorems:
+      - "For a smooth driftless system x' = sum of u_i f_i(x) on R^n whose Lie algebra rank condition holds at every point, there is a continuous feedback u(t,x), periodic in t and vanishing at x = 0, that makes the origin globally asymptotically stable"
+      - "The Brockett integrator and the unicycle kinematics satisfy the Lie algebra rank condition at every point, so the time-varying stabilization theorem applies to both"
+      - "No feedback u(t,x) that is C^1 in x with bounded and uniformly continuous Jacobian and satisfies u(t,0) = 0 makes the origin of the Brockett integrator exponentially stable, because the Jacobian linearization of the closed loop has a zero row in the third coordinate"
+    scope_notes: "Complements the Milestone 1 Brockett obstruction for time-invariant continuous feedback, which is already in `Papers/ClassicalObstructions`. The first statement is a general existence theorem; restricting it to an explicit feedback for the Brockett integrator is an acceptable first milestone. Non-claims: no exponential stabilization by homogeneous non-smooth feedback (M'Closkey-Murray), no path following, no input constraints."
+
+  - id: CAT-APP-006
+    title: "Single-machine infinite-bus swing equation: energy function and transient stability region"
+    target_path: "ControlPaperLib/Applications/SwingEquationTransientStability.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.NagumoAndInvariance"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+    primary_reference: "Kundur, P., Power System Stability and Control, McGraw-Hill, 1994 (chapters on small-signal and transient stability)."
+    key_theorems:
+      - "For M delta'' + D delta' + P_max sin(delta) = P_m with M > 0, D >= 0 and P_max > 0, the function V(delta, omega) = (1/2) M omega^2 - P_m delta - P_max cos(delta) with omega = delta' satisfies V' = -D omega^2 along solutions"
+      - "If 0 < P_m < P_max, the equilibria modulo 2 pi are delta_s = arcsin(P_m / P_max) and delta_u = pi - delta_s; for D > 0 the first is locally asymptotically stable and the second is a saddle, and no equilibrium exists when P_m > P_max"
+      - "For D > 0, the connected component of {V < V(delta_u, 0)} containing (delta_s, 0) is bounded, positively invariant, and contained in the region of attraction of (delta_s, 0)"
+    scope_notes: "Classical lossless one-machine model with constant mechanical power and a stiff bus. Complements the existing microgrid droop LMI benchmark. Non-claims: no multimachine energy functions, no transmission-line losses (no exact Lyapunov function exists), no critical clearing time computation, no excitation or governor dynamics."

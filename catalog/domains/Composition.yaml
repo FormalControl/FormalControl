@@ -1,0 +1,80 @@
+domain: Composition
+layer: 1
+layer_name: "Mathematical & Systems Foundations"
+entries:
+  - id: CAT-COMP-001
+    title: "Willems dissipativity: available storage and required supply"
+    target_path: "ControlPaperLib/Composition/Dissipativity.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Willems, J.C., Dissipative dynamical systems Part I: General theory, Archive for Rational Mechanics and Analysis 45(5), 1972, 321-351."
+    key_theorems:
+      - "A system is dissipative with respect to a supply rate s if and only if its available storage V_a(x0) = sup over inputs and T >= 0 of minus the integral of s from 0 to T is finite for every state x0 reachable from a reference state"
+      - "Every storage function V satisfies V_a <= V <= V_r, where V_r is the required supply, and V_a and V_r are themselves storage functions"
+      - "The set of storage functions of a dissipative system is convex"
+    scope_notes: "Abstract state-space systems with locally integrable supply rates and a reference state from which every state is reachable. Non-claims: no differentiable-storage characterisation (see CAT-COMP-002), no discrete-time or hybrid dissipativity, no cyclo-dissipativity."
+
+  - id: CAT-COMP-002
+    title: "Nonlinear L2-gain and the Hamilton-Jacobi inequality"
+    target_path: "ControlPaperLib/Composition/L2GainHJI.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "van der Schaft, A., L2-Gain and Passivity Techniques in Nonlinear Control, 3rd ed., Springer, 2017 (chapters on L2-gain and dissipative systems)."
+    key_theorems:
+      - "For x' = f(x) + g(x)u, y = h(x) with f(0) = 0 and h(0) = 0, if a C^1 function V >= 0 with V(0) = 0 satisfies V_x f + (1/(4 gamma^2)) V_x g g^T V_x^T + h^T h <= 0, then the system has L2-gain at most gamma from the initial state 0"
+      - "The same inequality with the integrated form V(x(T)) - V(x(0)) <= integral of (gamma^2 |u|^2 - |y|^2) is equivalent to dissipativity with the supply rate gamma^2 |u|^2 - |y|^2"
+      - "For a linear system with V = x^T P x, the Hamilton-Jacobi inequality is the Riccati inequality A^T P + P A + (1/gamma^2) P B B^T P + C^T C <= 0"
+    scope_notes: "Control-affine systems with C^1 storage functions and square-integrable inputs. The existence of a solution to the inequality is assumed as a hypothesis, so this module does not claim any CARE or H-infinity existence result. Non-claims: no necessity direction (existence of a storage from finite gain), no output-feedback H-infinity synthesis."
+
+  - id: CAT-COMP-003
+    title: "Interconnection and damping assignment passivity-based control"
+    target_path: "ControlPaperLib/Composition/IDAPassivityBasedControl.lean"
+    difficulty: Intermediate
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Ortega, R., van der Schaft, A.J., Maschke, B. and Escobar, G., Interconnection and damping assignment passivity-based control of port-controlled Hamiltonian systems, Automatica 38(4), 2002, 585-596."
+    key_theorems:
+      - "For x' = (J(x) - R(x)) grad H(x) + g(x)u, if a feedback u and a function Hd satisfy the matching equation (J - R) grad H + g u = (Jd - Rd) grad Hd, then the closed loop is the port-Hamiltonian system with energy Hd"
+      - "If Rd is positive semidefinite and Hd has a strict local minimum at x*, then x* is a stable equilibrium of the closed loop with Lyapunov function Hd, and the derivative of Hd equals minus grad Hd^T Rd grad Hd"
+      - "If in addition the largest invariant set in {grad Hd^T Rd grad Hd = 0} is {x*} and sublevel sets of Hd are compact, then x* is asymptotically stable on the connected sublevel set around x*"
+    scope_notes: "Smooth port-controlled Hamiltonian systems; the matching equation is assumed solved. Non-claims: no solution theory for the matching partial differential equation, no systematic choice of Jd and Rd, no robustness analysis."
+
+  - id: CAT-COMP-004
+    title: "Input-output stability: Zames small-gain and passivity theorems"
+    target_path: "ControlPaperLib/Composition/InputOutputStability.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Zames, G., On the input-output stability of time-varying nonlinear feedback systems, Part I, IEEE Transactions on Automatic Control 11(2), 1966, 228-238."
+    key_theorems:
+      - "If H1 and H2 are causal operators on the extended space L2e with finite gains gamma1 and gamma2 satisfying gamma1 gamma2 < 1, then the feedback loop e1 = u1 - H2 e2, e2 = u2 + H1 e1 is well posed and finite-gain stable, with e1 bounded in L2 by (|u1| + gamma2 |u2|)/(1 - gamma1 gamma2)"
+      - "The operator I + H2 H1 has a causal bounded inverse given by the Neumann series when gamma1 gamma2 < 1"
+      - "If H1 is passive with finite gain and H2 is input-strictly passive, the negative feedback loop is finite-gain L2 stable"
+    scope_notes: "Causal operators on extended L2 over [0,infinity) with zero initial data. Distinct from the existing ISS small-gain theorem in `PassivityAndSmallGain`, which composes comparison functions on states. Non-claims: no L_p for p other than 2 in the passivity theorem, no conic-sector theorem, no well-posedness for state-space realizations."
+
+  - id: CAT-COMP-005
+    title: "ISS small-gain theorem for networks and the Omega-path construction"
+    target_path: "ControlPaperLib/Composition/NetworkSmallGain.lean"
+    difficulty: Hard
+    prerequisites:
+      - "Mathlib"
+      - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.LyapunovAndISS"
+      - "ControlPaperLib.Composition.PassivityAndSmallGain"
+    primary_reference: "Dashkovskiy, S.N., Ruffer, B.S. and Wirth, F.R., Small gain theorems for large scale systems and construction of ISS Lyapunov functions, SIAM Journal on Control and Optimization 48(6), 2010, 4089-4118."
+    key_theorems:
+      - "For a gain matrix Gamma of class K-infinity gains in maximum form, the cyclic small-gain condition (every cycle gamma_{k1 k2} o ... o gamma_{kr k1}(s) < s for s > 0) holds if and only if there is a strictly increasing path sigma with Gamma(sigma(s)) < sigma(s) componentwise for s > 0"
+      - "If each subsystem i has an ISS-Lyapunov function V_i with gains gamma_ij and the gain matrix admits such a path sigma, then V(x) = max_i sigma_i^(-1)(V_i(x_i)) is an ISS-Lyapunov function for the interconnection"
+      - "For linear gains gamma_ij(s) = g_ij s with nonnegative matrix G, the cyclic small-gain condition is equivalent to every simple cycle product g_{k1 k2} ... g_{kr k1} being less than 1, it is implied by the spectral radius of G being less than 1, and the converse fails: G with all entries 0.9 satisfies the cyclic condition but has spectral radius 1.8"
+    scope_notes: "Finite interconnections with maximum-type gains on a finite index set. Catalog dependency: uses ISS-Lyapunov functions from CAT-STAB-002. Non-claims: no summation-type gains beyond the linear case, no infinite networks, no time-delay or hybrid networks."

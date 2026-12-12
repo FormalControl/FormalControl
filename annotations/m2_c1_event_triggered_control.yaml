@@ -1,0 +1,24 @@
+entry_id: M2-C1
+background: >-
+  A relative sampling-error threshold gives a positive minimum inter-event time.
+  A quadratic ISS-Lyapunov inequality bounds the state at every real time.
+  A scalar example with thresholds tending to zero has infinitely many events before time one.
+physical_assumptions:
+  - The state is continuous and solves the held ODE on each closed inter-event interval, with one-sided derivatives at the endpoints.
+  - The dwell-time estimate assumes a global linear growth bound in the state and sampling error and a nonzero state at every event.
+  - The stability estimate assumes a continuously differentiable Lyapunov function with positive quadratic lower and upper bounds, quadratic dissipation, and a bounded disturbance.
+digital_assumptions:
+  - The schedule starts at zero and has strictly increasing event times. Each update resets the sampling error to zero.
+  - For the dwell-time estimate, the error immediately before each update reaches or exceeds a fixed positive fraction of the current state norm.
+  - For the stability estimate, event times tend to infinity and the error contribution obeys its relative bound plus a nonnegative allowance throughout each hold.
+premise_gaps:
+  - The logarithmic dwell-time bound comes from a comparison estimate for the error norm. It is sufficient and can be conservative.
+  - The stability estimate assumes a trajectory and a schedule satisfying the inter-event inequality. Existence under a specific scheduling algorithm requires a separate argument.
+  - The counterexample uses strictly positive thresholds tending to zero. It exhibits finite accumulation for this trigger sequence.
+references:
+  - "P. Tabuada, Event-Triggered Real-Time Scheduling of Stabilizing Control Tasks, IEEE Transactions on Automatic Control 52(9), 1680–1685, 2007. https://doi.org/10.1109/TAC.2007.904277"
+overlap_notes: >-
+  EventTriggerSchedule supplies the event ordering, the uniform spacing predicate,
+  and its implication for Zeno exclusion. Here the spacing follows from the vector
+  field and the trigger inequality. The scalar example specifies the held solution
+  and the first threshold crossing on each interval.

@@ -1,0 +1,265 @@
+# FormalControl Foundation Catalog -- metadata schema
+#
+# Machine-readable contract for the files under `catalog/domains/<Domain>.yaml`.
+# It describes the on-disk format the catalog ships with. It follows the
+# schema of the sister project FormalChem's Foundation Catalog.
+#
+# Every file under `catalog/domains/` is a YAML document with exactly four
+# top-level keys: `domain`, `layer`, `layer_name`, `entries`. Every entry is a
+# YAML mapping with exactly the eight per-record keys listed under
+# `entry_schema`. The record's `domain` is a ninth, file-level logical field.
+#
+# Validation is plain YAML parsing plus the structural checks below.
+
+catalog_version: "1.0"
+schema_version: 1
+
+description: >
+  The FormalControl Foundation Catalog is the machine-readable roadmap of
+  classic control-theory modules that have not yet been formalized in Lean 4.
+  It is the task board from which contributors and AI coding agents claim
+  work. Each entry names a self-contained mathematical result, its intended
+  Lean module path, the existing Lean modules it builds on, three target
+  theorem statements, a difficulty grade and one primary reference. The
+  catalog states intent, not proof: nothing in it is claimed to be verified.
+  Verified code is registered in `formalization.yaml`.
+
+repository_layout:
+  catalog_directory: "catalog/"
+  domain_directory: "catalog/domains/"
+  domain_file_pattern: "catalog/domains/<Domain>.yaml"
+  one_file_per_domain: true
+  note: >
+    One file per domain keeps contributions conflict-free: two contributors
+    claiming modules in different domains never touch the same file.
+
+layers:
+  - id: 1
+    name: "Mathematical & Systems Foundations"
+    summary: >
+      Mathematical and systems-level foundations: linear-systems algebra,
+      differential-equation facts, nonlinear controllability, and the
+      interconnection interface (dissipativity, input-output stability,
+      networks of ISS systems).
+    domains:
+      - Foundations
+      - Composition
+
+  - id: 2
+    name: "Core Control Theory"
+    summary: >
+      Stability theory for nonlinear systems, set-theoretic safety and
+      invariance, and optimal control beyond the finite-horizon LQR and the
+      nominal MPC shift argument.
+    domains:
+      - Stability
+      - Safety
+      - OptimalControl
+
+  - id: 3
+    name: "Uncertainty, Estimation & Verification"
+    summary: >
+      Robustness to uncertainty and adaptation, state estimation, and
+      exact-arithmetic certificate checkers that turn untrusted numerical
+      solver output into kernel-checked facts.
+    domains:
+      - RobustAndAdaptive
+      - Estimation
+      - CertificateCheckers
+
+  - id: 4
+    name: "Digital Implementation & Cyber-Physical Applications"
+    summary: >
+      Sampled-data, delay, saturation and communication-rate theory, and
+      classic cyber-physical benchmark systems.
+    domains:
+      - DigitalImplementation
+      - Applications
+
+domain_enum:
+  - Foundations
+  - Stability
+  - Composition
+  - Safety
+  - OptimalControl
+  - RobustAndAdaptive
+  - Estimation
+  - CertificateCheckers
+  - DigitalImplementation
+  - Applications
+
+domain_enum_notes: >
+  The ten legal domain values are the ten science domains of
+  `ControlPaperLib/`. `Megatheorems` and `Meta` appear in `formalization.yaml`
+  as Lean namespaces but are library bookkeeping, not catalog domains.
+  Adding or renaming a catalog domain requires a schema version bump.
+
+id_prefixes:
+  Foundations: FOUND
+  Stability: STAB
+  Composition: COMP
+  Safety: SAFE
+  OptimalControl: OPT
+  RobustAndAdaptive: ROBUST
+  Estimation: EST
+  CertificateCheckers: CERT
+  DigitalImplementation: DIG
+  Applications: APP
+
+domain_file_schema:
+  format: yaml
+  required_keys:
+    - key: domain
+      type: string
+      description: >
+        Must equal one value of `domain_enum` and the file stem
+        (`catalog/domains/Stability.yaml` carries `domain: Stability`).
+    - key: layer
+      type: integer
+      allowed_values: [1, 2, 3, 4]
+      description: Presentation layer, as defined under `layers`.
+    - key: layer_name
+      type: string
+      description: Must equal the `name` of the layer whose `id` matches `layer`.
+    - key: entries
+      type: list
+      min_items: 1
+      description: List of module records, each conforming to `entry_schema`.
+  uniqueness: >
+    Entry `id` values and `target_path` values are unique across the whole
+    catalog, not only within a domain file.
+
+entry_schema:
+  required_entry_key_count: 8
+  logical_field_count_with_domain: 9
+  file_level_fields:
+    - domain
+  ordering_note: >
+    Field order within a record is presentational. The order used across the
+    catalog is `id`, `title`, `target_path`, `difficulty`, `prerequisites`,
+    `primary_reference`, `key_theorems`, `scope_notes`.
+  fields:
+    - name: id
+      required: true
+      type: string
+      pattern: "^CAT-[A-Z0-9]+-[0-9]{3}$"
+      description: >
+        Stable identifier. The middle segment is the domain prefix from
+        `id_prefixes`; the trailing segment is a zero-padded sequence number
+        within the domain. Identifiers are never reused or renumbered.
+      example: "CAT-STAB-001"
+
+    - name: domain
+      required: true
+      type: string
+      level: file
+      description: Supplied by the containing file header, never repeated in a record.
+
+    - name: title
+      required: true
+      type: string
+      description: One-line statement of the mathematical content. Names a result, not a task.
+
+    - name: target_path
+      required: true
+      type: string
+      pattern: "^ControlPaperLib/[A-Za-z0-9]+/[A-Za-z0-9]+\\.lean$"
+      description: >
+        Intended Lean 4 module path. The directory segment equals the record's
+        `domain`. The path must not collide with an existing file under
+        `ControlPaperLib/`: the catalog lists only modules that do not exist yet.
+      example: "ControlPaperLib/Stability/FiniteTimeStability.lean"
+
+    - name: difficulty
+      required: true
+      type: string
+      allowed_values: [Foundational, Intermediate, Hard]
+      description: Coarse effort grade, defined under `difficulty_levels`.
+
+    - name: prerequisites
+      required: true
+      type: list
+      item_type: string
+      min_items: 1
+      description: >
+        Lean-level dependencies. Every item is either the literal string
+        `Mathlib` or the dotted module name of a module that already exists
+        under `ControlPaperLib/`. Dependencies on other catalog entries are not
+        listed here; they are named by `id` in `scope_notes`.
+      item_format: "^Mathlib$|^ControlPaperLib(\\.[A-Za-z0-9]+)+$"
+      example:
+        - "Mathlib"
+        - "ControlPaperLib.Stability.LyapunovAndISS"
+
+    - name: primary_reference
+      required: true
+      type: string
+      description: >
+        One authoritative, verifiable source: textbook or primary paper, with
+        author, title, edition or journal, year, and pages or chapter where
+        known. Textbooks and peer-reviewed literature only.
+
+    - name: key_theorems
+      required: true
+      type: list
+      item_type: string
+      item_count: 3
+      description: >
+        Exactly three target statements in plain mathematical English, each
+        self-contained and falsifiable. A module graduates when these
+        statements, or faithful Lean restatements, are proved with no `sorry`
+        and only standard axioms.
+
+    - name: scope_notes
+      required: true
+      type: string
+      description: >
+        Modelling assumptions and explicit non-claims. May name catalog
+        dependencies by `id` and supplementary references.
+
+difficulty_levels:
+  - value: Foundational
+    description: >
+      Direct consequences of definitions and standard Mathlib analysis, algebra
+      or linear algebra. Suitable as a first contribution.
+  - value: Intermediate
+    description: >
+      Requires a nontrivial construction or a multi-step argument, typically
+      building on one or two existing modules.
+  - value: Hard
+    description: >
+      Research-level formalization: substantial measure theory, topology,
+      functional analysis, or a long chain of dependencies.
+
+storage_separation:
+  verified_registry:
+    path: "formalization.yaml"
+    role: >
+      Authoritative registry of proved or audited code. No module may appear in
+      the catalog and the registry at the same time.
+  foundation_catalog:
+    path: "catalog/domains/<Domain>.yaml"
+    role: >
+      Roadmap of known, textbook-level or published control-theory results that
+      are not yet formalized in `ControlPaperLib/`. Entries are claims about
+      what should be proved, never claims about what has been proved.
+  open_conjectures:
+    path: "Conjectures/"
+    role: Genuinely unresolved problems. They never belong in the catalog.
+
+graduation_rule: >
+  A module graduating out of the catalog enters `formalization.yaml` with
+  `kind: core_library`, `status: proved`, `axioms: standard_only`, is imported
+  from `ControlPaperLib.lean`, and its entry is deleted from the domain file in
+  the same pull request.
+
+overlap_policy: >
+  Entries deliberately avoid results already formalized in
+  `ControlPaperLib/` (see `formalization.yaml`) and results announced in the
+  public Lean repositories google-deepmind/formal-papers (continuous control
+  barrier functions, nominal nonlinear MPC, SISO KYP lemma, CARE/DARE,
+  Pontryagin maximum principle, LQG) and AnandGokhale/LeanForControl (basic
+  linear systems, Hautus tests, Kalman decomposition, LaSalle, converse
+  Lyapunov theorems, contraction theory, Lur'e multiplier certificates).
+  Formalizations must be written from the cited primary sources. No code from
+  any GPL-3.0 project may be copied or translated.

@@ -1,0 +1,28 @@
+entry_id: M2-C2
+background: >-
+  A quadratic Lyapunov certificate for the forced Luenberger error equation gives
+  an explicit estimation radius. A sampled controller can use this radius to
+  tighten the barrier residual at each received estimate. A scalar trajectory
+  shows that safety can fail immediately even when the estimation error decays.
+physical_assumptions:
+  - The plant and observer share their applied input. Their difference follows the linear error equation with drift A - L C and forcing equal to minus L times the output corruption.
+  - A symmetric quadratic form bounds the squared state norm above and below and satisfies the stated dissipation inequality for every error vector and output disturbance.
+  - The barrier has a Fréchet derivative. The feedback is Lipschitz, the residual is jointly Lipschitz for admissible commands, and the plant speed is bounded by M on each hold.
+  - The initial true state is safe. The state is continuous across samples, with one-sided plant derivatives at the endpoints of each closed hold interval.
+digital_assumptions:
+  - Bounded additive sensor noise enters before componentwise uniform rounding. The output uses the finite-product supremum norm, yielding a rounding error of at most half a step independently of output dimension.
+  - The observer processes the corrupted output in continuous time. The packet channel transmits estimates to the controller at multiples of a positive sampling period. The initial packet arrives and at most maxConsecutive successive packets are lost.
+  - The actuator holds the clamped command from the last received estimate. Its maximum sample age is (maxConsecutive + 1) times the period.
+  - At each received estimate, the residual under the clamped command covers Lx times the sum of the uniform estimation radius and M times the maximum sample age. Both residual evaluations use that same command.
+premise_gaps:
+  - The observer bound assumes a classical forward error trajectory. Existence for arbitrary discontinuous quantized signals or an almost-everywhere solution model requires additional analysis.
+  - Application requires a valid observer certificate, an initial-error bound and feasibility of the tightened residual under the actuator limits at each received estimate.
+references:
+  - ControlPaperLib/Foundations/Dynamics.lean (IsControlledSolutionIci)
+  - ControlPaperLib/DigitalImplementation/EventAndQuantization.lean (norm_quantizeVec_sub_le and sampleTime_dropout_age_le)
+  - Papers/SampledDataCBF/Statement.lean (sampled barrier and saturated control semantics)
+overlap_notes: >-
+  M1-C1 bounds measurement mismatch against nominal true-state feedback. M2-C2
+  evaluates the barrier residual at the received estimate under the applied input.
+  Its tightening accounts for estimation error and motion during packet losses.
+  The scalar counterexample isolates estimation error under continuous feedback.
