@@ -2017,6 +2017,198 @@ entries:
   - ControlPaperLib.Applications.linkResponse_pow_le_l2_bound
   - ControlPaperLib.Applications.linkResponse_sup_le_l1
   - ControlPaperLib.Applications.linkResponse_unit_of_l1
+- id: CORE-73
+  title: 'Lie-Algebra Rank Conditions: Hermann-Krener Accessibility, Chow-Rashevskii Short-Time Controllability, Linear Kalman
+    Reduction, and Brockett Integrator STLC'
+  domain: Foundations
+  kind: core_library
+  path: ControlPaperLib/Foundations/LieAlgebraRankCondition.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-FOUND-005 (100% key theorems proved, completing 100% of the Foundations Foundation Catalog;
+    proves Hermann-Krener accessibility for C^infty and real-analytic control-affine systems on an open set via Banach-space
+    implicit-function local flows and maximal-dimension patch extension, proves Chow-Rashevskii short-time local controllability
+    via piecewise-constant time reversal, proves LARC at the origin <-> Kalman rank n for LTI systems alongside arbitrary-point
+    control-ideal equivalence linear_idealValues, and proves [g1, g2] = (0, 0, 2), LARC everywhere, and STLC for the Brockett
+    integrator).
+  verified_declarations:
+  - ControlPaperLib.Foundations.LieRank.ControlIdeal.generated
+  - ControlPaperLib.Foundations.LieRank.LARC.eventually
+  - ControlPaperLib.Foundations.LieRank.Travels.reverse
+  - ControlPaperLib.Foundations.LieRank.Travels.trans
+  - ControlPaperLib.Foundations.LieRank.accessibility_in_time
+  - ControlPaperLib.Foundations.LieRank.brockett_bracket
+  - ControlPaperLib.Foundations.LieRank.brockett_larc
+  - ControlPaperLib.Foundations.LieRank.brockett_larc_origin
+  - ControlPaperLib.Foundations.LieRank.brockett_stlc
+  - ControlPaperLib.Foundations.LieRank.chow_rashevskii
+  - ControlPaperLib.Foundations.LieRank.chow_rashevskii_analytic
+  - ControlPaperLib.Foundations.LieRank.field_brockett
+  - ControlPaperLib.Foundations.LieRank.field_linear
+  - ControlPaperLib.Foundations.LieRank.hermann_krener
+  - ControlPaperLib.Foundations.LieRank.hermann_krener_analytic
+  - ControlPaperLib.Foundations.LieRank.iteratedAd_linear
+  - ControlPaperLib.Foundations.LieRank.linear_idealValues
+  - ControlPaperLib.Foundations.LieRank.linear_ideal_iff_kalman
+  - ControlPaperLib.Foundations.LieRank.linear_larc_iff_controllable
+  - ControlPaperLib.Foundations.LieRank.linear_larc_iff_kalman
+  - ControlPaperLib.Foundations.LieRank.linear_lieValues_zero
+- id: CORE-74
+  title: 'Viability Theory: Nagumo Contingent-Cone Invariance, Haddad Differential-Inclusion Viability, and Closed Greatest
+    Viability Kernel'
+  domain: Safety
+  kind: core_library
+  path: ControlPaperLib/Safety/ViabilityTheorem.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-SAFE-003 (100% key theorems proved, completing 100% of the Safety Foundation Catalog;
+    formalizes Nagumo as segment-level iff plus global-invariance corollary and global iff under global existence or linear
+    growth, proves Haddad's bidirectional viability theorem for Marchaud maps via polygonal approximation, Tychonoff compactness,
+    Rademacher a.e. differentiability, and Hahn-Banach separation, and proves the viability kernel is closed, viable, and greatest
+    among all viable subsets).
+  verified_declarations:
+  - ControlPaperLib.Safety.haddad_iff
+  - ControlPaperLib.Safety.nagumo_global
+  - ControlPaperLib.Safety.nagumo_global_iff
+  - ControlPaperLib.Safety.nagumo_global_iff_of_linear_growth
+  - ControlPaperLib.Safety.nagumo_iff
+  - ControlPaperLib.Safety.viabilityKernel_isClosed
+  - ControlPaperLib.Safety.viabilityKernel_isGreatest
+  - ControlPaperLib.Safety.viabilityKernel_isViable
+  - ControlPaperLib.Safety.viabilityKernel_theorem
+- id: CORE-75
+  title: 'Input-to-State Stability Characterizations: Sontag-Wang C-Infinity Converse ISS-Lyapunov Theorem, 0-GAS + Asymptotic-Gain
+    Equivalence, and ISS-GAS Cascade'
+  domain: Stability
+  kind: core_library
+  path: ControlPaperLib/Stability/ISSCharacterizations.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-STAB-002 (100% key theorems proved for Caratheodory solutions with locally essentially
+    bounded measurable inputs; isISS_iff_smoothLyapunov proves equivalence with a ContDiff R infinity ISS-Lyapunov function
+    and derives forward completeness from the Lyapunov function without assuming it; isISS_iff_zero_gas_and_gain assumes forward
+    completeness and bounded trajectories in AsymptoticGain, deriving UniformGlobalStability and UniformAsymptoticGain before
+    constructing KL estimates; cascade_gas proves global existence, Lyapunov stability, and global attraction).
+  verified_declarations:
+  - ControlPaperLib.Stability.ISS.IsISS.equilibrium
+  - ControlPaperLib.Stability.ISS.IsISS.exists_smoothLyapunov
+  - ControlPaperLib.Stability.ISS.IsISS.zero_gas_and_gain
+  - ControlPaperLib.Stability.ISS.SmoothLyapunov.estimate
+  - ControlPaperLib.Stability.ISS.SmoothLyapunov.forwardComplete
+  - ControlPaperLib.Stability.ISS.SmoothLyapunov.isISS
+  - ControlPaperLib.Stability.ISS.cascade_gas
+  - ControlPaperLib.Stability.ISS.isISS_iff_smoothLyapunov
+  - ControlPaperLib.Stability.ISS.isISS_iff_smoothLyapunov_of_forwardComplete
+  - ControlPaperLib.Stability.ISS.isISS_iff_zero_gas_and_gain
+  - ControlPaperLib.Stability.ISS.isISS_of_uniform_bounds
+  - ControlPaperLib.Stability.ISS.solution_iff_ac
+- id: CORE-76
+  title: 'Filippov Systems: Set-Valued Regularization, Local Existence, Clarke Regular Nonsmooth Lyapunov Stability, and Unique
+    Finite-Time Sign Solution'
+  domain: Stability
+  kind: core_library
+  path: ControlPaperLib/Stability/FilippovSystems.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-STAB-005 (100% key theorems proved; defines filippovMap verbatim as the intersection over
+    delta > 0 and volume-null sets of closed convex hulls, proves nonempty compact convex values, pointwise open-neighbourhood
+    upper semicontinuity, and local Filippov solution existence from local essential boundedness, proves the Clarke regular
+    chain rule and Cortes Theorem 2 nonsmooth Lyapunov stability, and proves exact Filippov map, uniqueness, and exact hitting
+    time |x0| for x' = -sign(x)).
+  verified_declarations:
+  - ControlPaperLib.Stability.exists_local_filippovSolution
+  - ControlPaperLib.Stability.filippovMap_compact
+  - ControlPaperLib.Stability.filippovMap_convex
+  - ControlPaperLib.Stability.filippovMap_neg_sign_neg
+  - ControlPaperLib.Stability.filippovMap_neg_sign_pos
+  - ControlPaperLib.Stability.filippovMap_neg_sign_zero
+  - ControlPaperLib.Stability.filippovMap_nonempty
+  - ControlPaperLib.Stability.filippovMap_upperSemicontinuous
+  - ControlPaperLib.Stability.filippov_chain_rule
+  - ControlPaperLib.Stability.filippov_energy_le_initial
+  - ControlPaperLib.Stability.filippov_lyapunov_stability
+  - ControlPaperLib.Stability.mem_filippovMap_iff
+  - ControlPaperLib.Stability.negSignTrajectory_eq_zero
+  - ControlPaperLib.Stability.negSignTrajectory_hitting_time
+  - ControlPaperLib.Stability.negSignTrajectory_solution
+  - ControlPaperLib.Stability.negSignTrajectory_unique
+  - ControlPaperLib.Stability.negSignTrajectory_unique_on
+- id: CORE-77
+  title: 'Zubov Theorem and Region of Attraction: Topology, Boundary Invariance, Compact Sublevel Estimates, and Bidirectional
+    C1 Converse Characterization'
+  domain: Stability
+  kind: core_library
+  path: ControlPaperLib/Stability/ZubovRegionOfAttraction.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-STAB-006 (100% key theorems proved, completing 100% of the Stability Foundation Catalog;
+    proves the region of attraction of a locally Lipschitz autonomous system is open, connected, path-connected, and forward/full-time
+    invariant with two-sided invariant frontier, proves compact sublevel invariance and basin containment, and proves Zubov's
+    exact iff theorem with independent sufficiency and a from-scratch C1 converse Lyapunov construction V = 1 - exp(-W), h
+    = -d where d is globally continuous).
+  verified_declarations:
+  - ControlPaperLib.Stability.IsZubovPair.alongSolution
+  - ControlPaperLib.Stability.IsZubovPair.compact
+  - ControlPaperLib.Stability.IsZubovPair.eq_regionOfAttraction
+  - ControlPaperLib.Stability.compact_sublevel_regionOfAttraction
+  - ControlPaperLib.Stability.compact_sublevel_subset_regionOfAttraction
+  - ControlPaperLib.Stability.exists_proper_strict_lyapunov
+  - ControlPaperLib.Stability.exists_zubovPair
+  - ControlPaperLib.Stability.frontier_regionOfAttraction_invariant
+  - ControlPaperLib.Stability.isConnected_regionOfAttraction
+  - ControlPaperLib.Stability.isOpen_regionOfAttraction
+  - ControlPaperLib.Stability.isPathConnected_regionOfAttraction
+  - ControlPaperLib.Stability.regionOfAttraction_forwardInvariant
+  - ControlPaperLib.Stability.regionOfAttraction_invariant
+  - ControlPaperLib.Stability.zubov_iff
+- id: CORE-78
+  title: 'Time-Varying Periodic Stabilization of 3D Chained, Brockett, and Unicycle Systems, Everywhere LARC, and Non-Exponential
+    Obstruction'
+  domain: Applications
+  kind: core_library
+  path: ControlPaperLib/Applications/UnicycleTimeVaryingStabilization.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 code P1, PARTIAL milestone with general R^n Coron existence tracked in catalog CAT-APP-005)'
+  notes: 'Milestone implementation for CAT-APP-005 covering the 3D chained system a'' = u, b'' = v, z'' = b u and its smooth coordinate/input
+    images including the Brockett integrator and the unicycle (on a real heading R^3): proves explicit smooth 2*pi-periodic
+    feedback with uniform-in-phase global asymptotic stability and global solution existence/uniqueness, proves everywhere
+    LARC for both benchmarks, and proves the obstruction against C1 or locally Lipschitz time-varying exponential stabilization
+    of the Brockett integrator. Coron''s general arbitrary-dimension R^n existence theorem from LARC remains tracked in catalog
+    CAT-APP-005 (CoronDriftlessStabilization.lean).'
+  verified_declarations:
+  - ControlPaperLib.Applications.TimeVarying.benchmark_rank_and_stabilization
+  - ControlPaperLib.Applications.TimeVarying.brockettFeedback_not_exponential
+  - ControlPaperLib.Applications.TimeVarying.brockett_larc
+  - ControlPaperLib.Applications.TimeVarying.brockett_lieBracket
+  - ControlPaperLib.Applications.TimeVarying.brockett_no_exponential
+  - ControlPaperLib.Applications.TimeVarying.brockett_no_exponential_of_growth
+  - ControlPaperLib.Applications.TimeVarying.brockett_no_exponential_of_locallyLipschitz
+  - ControlPaperLib.Applications.TimeVarying.brockett_periodicStabilizer
+  - ControlPaperLib.Applications.TimeVarying.brockett_thirdRow_zero
+  - ControlPaperLib.Applications.TimeVarying.chainedFeedback_eq
+  - ControlPaperLib.Applications.TimeVarying.chained_periodicStabilizer
+  - ControlPaperLib.Applications.TimeVarying.periodicStabilizer_of_chained
+  - ControlPaperLib.Applications.TimeVarying.unicycle_larc
+  - ControlPaperLib.Applications.TimeVarying.unicycle_lieBracket
+  - ControlPaperLib.Applications.TimeVarying.unicycle_periodicStabilizer
 - id: M1-C1
   title: Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation
   domain: Safety

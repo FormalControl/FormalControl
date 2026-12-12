@@ -1,18 +1,4 @@
 domain: Safety
 layer: 2
 layer_name: "Core Control Theory"
-entries:
-  - id: CAT-SAFE-003
-    title: "Viability theorem and Nagumo invariance with contingent cones"
-    target_path: "ControlPaperLib/Safety/ViabilityTheorem.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.NagumoAndInvariance"
-    primary_reference: "Aubin, J.-P., Viability Theory, Birkhauser, Boston, 1991."
-    key_theorems:
-      - "Nagumo: for a locally Lipschitz vector field f and a closed set K, K is forward invariant if and only if f(x) lies in the Bouligand contingent cone T_K(x) for every x in K"
-      - "Haddad: for an upper semicontinuous set-valued map F with nonempty compact convex values and linear growth, a closed set K is viable for x' in F(x) if and only if F(x) meets T_K(x) for every x in K"
-      - "The viability kernel of a closed set K, the set of initial states with at least one solution that stays in K, is the largest closed viable subset of K when F has the properties above"
-    scope_notes: "Finite-dimensional differential inclusions, closed constraint sets, forward-in-time solutions. Non-claims: no control-barrier-function formulation (continuous CBFs are covered elsewhere), no discrete-time viability, no computational kernel algorithms, no Hamilton-Jacobi characterisation."
+entries: []
