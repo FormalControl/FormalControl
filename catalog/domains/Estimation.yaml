@@ -1,35 +1,4 @@
 domain: Estimation
 layer: 3
 layer_name: "Uncertainty, Estimation & Verification"
-entries:
-  - id: CAT-EST-002
-    title: "High-gain observers: exponential error decay and the peaking phenomenon"
-    target_path: "ControlPaperLib/Estimation/HighGainObserver.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Estimation.ObserversAndSeparation"
-    primary_reference: "Khalil, H.K. and Praly, L., High-gain observers in nonlinear feedback control, International Journal of Robust and Nonlinear Control 24(6), 2014, 993-1015."
-    key_theorems:
-      - "For x' = A x + B phi(x,u), y = C x with (A,B,C) the n-integrator chain and phi globally Lipschitz in x uniformly in u, the observer x^' = A x^ + B phi(x^,u) + H_eps (y - C x^) with H_eps = (a1/eps, a2/eps^2, ..., an/eps^n)^T and s^n + a1 s^(n-1) + ... + an Hurwitz makes the estimation error exponentially stable for every sufficiently small eps > 0"
-      - "In the linear case phi = 0 with n >= 2 and x~_1(0) not zero, the last error component satisfies sup over t of |x~_n(t)| >= c eps^(-(n-1)) |x~_1(0)| for some c > 0 independent of eps (peaking)"
-      - "Semiglobal output feedback (Khalil-Esfandiari 1993): if a state-feedback law stabilizes the origin with region of attraction R, then for every compact subset of R the output-feedback law using the high-gain observer and a control saturated outside a compact set recovers asymptotic stability for all sufficiently small eps"
-    scope_notes: "Systems already in the integrator-chain (observability canonical) form with known Lipschitz nonlinearity. Non-claims: no coordinate transformation to that form, no measurement-noise amplification bounds, no multi-output or extended high-gain (disturbance estimating) observers. Supplementary reading: Gauthier, Hammouri and Othman, IEEE TAC 37(6), 1992, 875-880."
-
-  - id: CAT-EST-005
-    title: "Extended Kalman filter: exponentially bounded error and covariance bounds"
-    target_path: "ControlPaperLib/Estimation/ExtendedKalmanFilter.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.DiscreteDynamics"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Estimation.ObserversAndSeparation"
-    primary_reference: "Reif, K., Gunther, S., Yaz, E. and Unbehauen, R., Stochastic stability of the discrete-time extended Kalman filter, IEEE Transactions on Automatic Control 44(4), 1999, 714-728."
-    key_theorems:
-      - "For a discrete-time nonlinear system with bounded Jacobians, covariance matrices of the filter bounded above and below by positive multiples of the identity, and small enough initial error and noise bounds, the estimation error of the extended Kalman filter is exponentially bounded in mean square"
-      - "In the deterministic noise-free case under the same covariance bounds, the estimation error converges exponentially to 0 for every sufficiently small initial error (Reif-Unbehauen, IEEE Trans. Signal Processing 47(8), 1999, 2324-2328)"
-      - "The Riccati covariance recursion of a linear time-varying system that is uniformly completely observable and uniformly completely controllable satisfies p_min I <= P_k <= p_max I for all k, with constants depending only on the observability and controllability bounds"
-    scope_notes: "Local convergence only; the theorems restrict the size of the initial error and of the noise. Non-claims: no global convergence, no unscented, particle or ensemble filter, no continuous-time EKF, no correlation between process and measurement noise. The third statement is the linear Kalman covariance bound of Deyst-Price and Jazwinski, which is a prerequisite for the first two."
+entries: []

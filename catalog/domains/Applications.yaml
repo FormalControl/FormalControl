@@ -2,38 +2,6 @@ domain: Applications
 layer: 4
 layer_name: "Digital Implementation & Cyber-Physical Applications"
 entries:
-  - id: CAT-APP-002
-    title: "Topological obstruction to global attitude stabilization on SO(3) and the unwinding\
-  \ phenomenon"
-    target_path: "ControlPaperLib/Applications/AttitudeObstruction.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-    primary_reference: "Bhat, S.P. and Bernstein, D.S., A topological obstruction to continuous global stabilization of rotational motion and the unwinding phenomenon, Systems & Control Letters 39(1), 2000, 63-70."
-    key_theorems:
-      - "If a locally Lipschitz vector field on a manifold M has a globally asymptotically stable equilibrium, then M is contractible"
-      - "SO(3) is not contractible, so no locally Lipschitz vector field on SO(3), and hence no locally Lipschitz time-invariant attitude feedback, has a globally asymptotically stable equilibrium"
-      - "For the unit-quaternion attitude model on the three-sphere with feedback u = -k_p q_v - k_d omega, the equilibria (q0, q_v, omega) = (1, 0, 0) and (-1, 0, 0) represent the same attitude, the first is asymptotically stable, and the second is unstable, so trajectories started near the second unwind through a full rotation"
-    scope_notes: "Rigid body rotational kinematics and dynamics, continuous time-invariant feedback. The first two statements need topology of manifolds that Mathlib does not provide for SO(3) (non-contractibility); the module may state non-contractibility of SO(3) as an explicit hypothesis. Non-claims: no hybrid or synergistic feedback that circumvents the obstruction, no almost-global stability proof, no attitude tracking."
-
-  - id: CAT-APP-003
-    title: "Frequency-domain H-infinity to L2 bridge and general L1 convolution string stability"
-    target_path: "ControlPaperLib/Applications/PlatoonL1FrequencyStringStability.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Composition.PassivityAndSmallGain"
-      - "ControlPaperLib.Composition.L2GainHJI"
-      - "ControlPaperLib.Applications.PlatoonStringStability"
-    primary_reference: "Swaroop, D. and Hedrick, J.K., String stability of interconnected systems, IEEE Transactions on Automatic Control 41(3), 1996, 349-357."
-    key_theorems:
-      - "Plancherel H-infinity to L2 bridge: if the spacing-error propagation from vehicle i-1 to vehicle i is a stable causal LTI operator with transfer function H satisfying sup_w |H(j w)| <= 1, then |e_i|_L2 <= |e_(i-1)|_L2 for every i, giving uniform L2 string stability"
-      - "Exact N-vehicle L2 amplification: if |H(j w0)| > 1 for some w0, then the induced L2 gain from e_0 to e_N of the N-link cascade equals (sup_w |H(j w)|)^N and grows without bound in N"
-      - "General L1 impulse-response characterization: for a causal convolution operator with impulse response h in L1, its L-infinity induced gain equals |h|_L1, so L-infinity string stability holds if and only if |h|_L1 <= 1, implying |H(j w)| <= |h|_L1 <= 1 while the converse fails for an explicit underdamped second-order counterexample"
-    scope_notes: "Follow-up to ControlPaperLib.Applications.PlatoonStringStability (which already proves time-domain L2 cascade attenuation from HasFiniteL2Gain, first-order-lag L-infinity peak bounds, PD predecessor-following constant-spacing resonance amplification, and positive constant-time-headway frequency attenuation). Identical vehicles in a predecessor-following topology. Non-claims: no nonlinear or heterogeneous platoons, no communication delay."
-
   - id: CAT-APP-005
     title: "Time-varying stabilization of driftless systems and the unicycle"
     target_path: "ControlPaperLib/Applications/UnicycleTimeVaryingStabilization.lean"

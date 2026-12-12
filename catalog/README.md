@@ -27,18 +27,25 @@ LMI/S-procedure/circle criterion, rational LDL^T certificates) appear in
 
 ## Coverage
 
-From an initial launch of 52 entries across **10 domains** in four layers, **39**
+From an initial launch of 52 entries across **10 domains** in four layers, **46**
 entries have fully graduated into [`formalization.yaml`](../formalization.yaml).
-One further entry, `CAT-APP-003`, has completed its first-stage foundation
-module and retains its remaining unformalized follow-up targets here. The latest
-batch graduated eight entries (`CAT-FOUND-001`, `CAT-COMP-004`, `CAT-OPT-001`,
-`CAT-ROBUST-002`, `CAT-ROBUST-005`, `CAT-EST-001`, `CAT-DIG-001`,
-`CAT-DIG-004`). Three domains, `CertificateCheckers`, `Composition` and
-`RobustAndAdaptive`, are now **100% graduated** and list no entries. The catalog
-currently tracks **13 remaining open modules** and **39 key theorem targets**
-(0 Foundational, 0 Intermediate, 13 Hard). The layers group domains for readers;
-they do not merge Lean namespaces, and each domain keeps its own directory under
-`ControlPaperLib/`.
+The latest batch (Batch 7) graduated seven entries (`CAT-DIG-002`, `CAT-DIG-005`,
+`CAT-EST-002`, `CAT-EST-005`, `CAT-OPT-003`, `CAT-APP-002`, `CAT-APP-003`).
+`CAT-APP-003` had earlier been graduated only in part, through
+`PlatoonStringStability.lean`; its remaining targets are now proved, so no entry
+is left partially graduated.
+`CAT-DIG-002` graduated in corrected form: the informal wording of its second key
+theorem omitted a uniform bound on the controller family over compact state sets,
+which the registered counterexample `euler_spas_counterexample` refutes, and
+`sampled_spas_of_euler` proves the corrected transfer theorem. Six domains,
+`CertificateCheckers`, `Composition`, `DigitalImplementation`, `Estimation`,
+`OptimalControl` and `RobustAndAdaptive`, are now **100% graduated** and list no
+entries. The catalog currently tracks **6 remaining open modules** and **18 key
+theorem targets** (0 Foundational, 0 Intermediate, 6 Hard) in four domains:
+`CAT-FOUND-005` (Foundations), `CAT-STAB-002`, `CAT-STAB-005` and `CAT-STAB-006`
+(Stability), `CAT-SAFE-003` (Safety) and `CAT-APP-005` (Applications). The layers
+group domains for readers; they do not merge Lean namespaces, and each domain
+keeps its own directory under `ControlPaperLib/`.
 
 | Layer | Name | Domains |
 |---|---|---|
@@ -53,13 +60,13 @@ they do not merge Lean namespaces, and each domain keeps its own directory under
 | Composition | 1 | 0 | 0 | 0 | 0 | 0 |
 | Stability | 2 | 3 | 0 | 0 | 3 | 9 |
 | Safety | 2 | 1 | 0 | 0 | 1 | 3 |
-| OptimalControl | 2 | 1 | 0 | 0 | 1 | 3 |
+| OptimalControl | 2 | 0 | 0 | 0 | 0 | 0 |
 | RobustAndAdaptive | 3 | 0 | 0 | 0 | 0 | 0 |
-| Estimation | 3 | 2 | 0 | 0 | 2 | 6 |
+| Estimation | 3 | 0 | 0 | 0 | 0 | 0 |
 | CertificateCheckers | 3 | 0 | 0 | 0 | 0 | 0 |
-| DigitalImplementation | 4 | 2 | 0 | 0 | 2 | 6 |
-| Applications | 4 | 3 | 0 | 0 | 3 | 9 |
-| **Total** | | **13** | **0** | **0** | **13** | **39** |
+| DigitalImplementation | 4 | 0 | 0 | 0 | 0 | 0 |
+| Applications | 4 | 1 | 0 | 0 | 1 | 3 |
+| **Total** | | **6** | **0** | **0** | **6** | **18** |
 
 Every number is computed from `catalog/domains/*.yaml`; each module carries
 exactly three `key_theorems`.
