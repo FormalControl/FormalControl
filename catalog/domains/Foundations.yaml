@@ -17,20 +17,6 @@ entries:
       - "Specialization of the arbitrary-degree Hurwitz principal-minor criterion recovers the verified degree 1 to 4 criteria in ControlPaperLib.Foundations.RouthHurwitz"
     scope_notes: "Follow-up to ControlPaperLib.Foundations.RouthHurwitz (which already proves arbitrary-degree Stodola necessity, exact degree 1 to 4 iff criteria, and Lyapunov-to-Hurwitz). Real coefficients, continuous-time open left half-plane stability. Non-claims: no Routh-table algorithm or complexity statement, no Schur-Cohn or Jury discrete-time analogue, no singular zero-pivot root count."
 
-  - id: CAT-FOUND-003
-    title: "Ho-Kalman realization: minimal realizations from Markov parameters"
-    target_path: "ControlPaperLib/Foundations/MinimalRealization.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-    primary_reference: "Ho, B.L. and Kalman, R.E., Effective construction of linear state-variable models from input/output functions, Regelungstechnik 14(12), 1966, 545-548."
-    key_theorems:
-      - "A realization (A,B,C) of a Markov sequence H_k = C A^(k-1) B is minimal if and only if it is controllable and observable"
-      - "Any two minimal realizations of the same Markov sequence are related by a unique invertible state-space similarity transformation"
-      - "If the block Hankel matrix of a Markov sequence has finite rank r, the Ho-Kalman factorization of the Hankel matrix produces a realization of order r that reproduces the sequence"
-    scope_notes: "Discrete-time, finite-dimensional, time-invariant, real-valued sequences with finite Hankel rank. Non-claims: no partial realization from finite data, no stochastic or noisy Hankel approximation (subspace identification), no continuous-time transfer-function realization beyond the Markov-sequence form."
-
   - id: CAT-FOUND-005
     title: "Lie-algebra rank conditions for nonlinear controllability and observability"
     target_path: "ControlPaperLib/Foundations/LieAlgebraRankCondition.lean"

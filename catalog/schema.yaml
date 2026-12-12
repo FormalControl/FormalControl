@@ -123,8 +123,11 @@ domain_file_schema:
       description: Must equal the `name` of the layer whose `id` matches `layer`.
     - key: entries
       type: list
-      min_items: 1
-      description: List of module records, each conforming to `entry_schema`.
+      min_items: 0
+      description: >
+        List of remaining unformalized module records, each conforming to
+        `entry_schema`. May be empty (`[]`) once every catalog entry in the
+        domain has graduated into `formalization.yaml`.
   uniqueness: >
     Entry `id` values and `target_path` values are unique across the whole
     catalog, not only within a domain file.

@@ -2,20 +2,6 @@ domain: RobustAndAdaptive
 layer: 3
 layer_name: "Uncertainty, Estimation & Verification"
 entries:
-  - id: CAT-ROBUST-001
-    title: "Kharitonov's theorem for interval polynomials and the Hermite-Biehler interlacing\
-  \ theorem"
-    target_path: "ControlPaperLib/RobustAndAdaptive/KharitonovTheorem.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-    primary_reference: "Kharitonov, V.L., Asymptotic stability of an equilibrium position of a family of systems of linear differential equations, Differentsial'nye Uravneniya 14(11), 1978, 2086-2088."
-    key_theorems:
-      - "Hermite-Biehler: a real polynomial p(s) = h(s^2) + s g(s^2) of degree n with positive leading coefficient is Hurwitz if and only if h(-w^2) and w g(-w^2) have only real simple roots that strictly interlace and the leading coefficients of h and g have the same sign"
-      - "Kharitonov: the interval family of polynomials with coefficients a_i in [l_i, u_i], with 0 not in [l_n, u_n], consists only of Hurwitz polynomials if and only if its four Kharitonov vertex polynomials are Hurwitz"
-      - "For degree 3 a single specific Kharitonov polynomial is sufficient, for degree 4 two specific polynomials suffice, and for degree 5 three specific polynomials suffice (Anderson-Jury-Mansour reductions)"
-    scope_notes: "Real interval polynomials with independent coefficient uncertainty and continuous-time stability. Catalog dependency: shares the Hurwitz notion with CAT-FOUND-001 but needs no result from it. Supplementary reading: Bhattacharyya, Chapellat and Keel, Robust Control: The Parametric Approach, Prentice Hall, 1995. Non-claims: no dependent (affine) coefficient uncertainty (edge theorem), no complex coefficients, no discrete-time Schur version."
-
   - id: CAT-ROBUST-002
     title: "Structured singular value: robust stability test and upper bound"
     target_path: "ControlPaperLib/RobustAndAdaptive/StructuredSingularValue.lean"
@@ -29,41 +15,6 @@ entries:
       - "The bounds spectral_radius(M) <= mu(M) <= inf over scalings D in the commutant set of sigma_max(D M D^(-1)) <= sigma_max(M) hold, with mu = sigma_max for a single full block and mu = spectral radius for a single repeated scalar block"
       - "If the structure has S repeated scalar blocks and F full blocks with 2S + F <= 3, then mu(M) equals the scaling upper bound inf_D sigma_max(D M D^(-1))"
     scope_notes: "Complex constant matrices with complex block structure, pointwise in frequency. Non-claims: no frequency-sweep or H-infinity small-gain wrapper (the M-Delta loop theorem for transfer functions needs a separate module), no real or mixed uncertainty, no D-K synthesis. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996, chapter on mu analysis."
-
-  - id: CAT-ROBUST-003
-    title: "Multi-input regular-form sliding-surface pole placement and full-horizon reaching\
-  \ invariance"
-    target_path: "ControlPaperLib/RobustAndAdaptive/SlidingModePolePlacement.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Foundations.PoleAssignment"
-      - "ControlPaperLib.RobustAndAdaptive.SlidingModeControl"
-      - "ControlPaperLib.Foundations.WonhamMultiInput"
-    primary_reference: "Utkin, V.I., Variable structure systems with sliding modes, IEEE Transactions on Automatic Control 22(2), 1977, 212-222."
-    key_theorems:
-      - "For a linear system in regular form z1' = A11 z1 + A12 z2, z2' = A21 z1 + A22 z2 + u with sliding surface z2 = -K z1, the reduced-order eigenvalues of A11 - A12 K can be assigned arbitrarily if and only if (A11, A12) is controllable"
-      - "Under the scalar reaching condition s s' <= -eta |s| with eta > 0, the sliding variable satisfies s(t) = 0 for every t >= |s(0)| / eta (strengthening finite-time hitting to persistent invariance on the sliding surface)"
-      - "Any linear plant x' = A x + B u with B of full column rank transforms via an invertible coordinate change to regular form in which matched disturbances enter only the z2 subsystem"
-    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.SlidingModeControl (which already proves finite-time reaching, sliding invariance, equivalent-control matched-disturbance rejection, regular-form reduced dynamics, and boundary-layer ultimate bounds). Builds on ControlPaperLib.Foundations.WonhamMultiInput for multi-input eigenvalue assignment. Non-claims: no Filippov existence theory (see CAT-STAB-005), no higher-order sliding modes, no unmatched disturbances."
-
-  - id: CAT-ROBUST-004
-    title: "Persistent-excitation converse theorem and scalar MRAC instantiation"
-    target_path: "ControlPaperLib/RobustAndAdaptive/AdaptivePEConverse.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Stability.BarbalatLemma"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.RobustAndAdaptive.AdaptiveControl"
-    primary_reference: "Narendra, K.S. and Annaswamy, A.M., Stable Adaptive Systems, Prentice Hall, 1989 (Dover reprint, 2005)."
-    key_theorems:
-      - "Converse persistent-excitation theorem: for a bounded regressor phi, if the gradient parameter-error system theta_tilde' = -gamma phi phi^T theta_tilde is uniformly exponentially stable, then phi is persistently exciting (Anderson 1977; Morgan-Narendra 1977)"
-      - "Scalar MRAC instantiation: for x' = a x + b u with unknown a and known sign(b), reference model x_m' = -a_m x_m + b_m r with a_m > 0, and bounded reference r, the matching condition reduces the plant to the matched error form, e and parameter estimates remain bounded, x is bounded, and e(t) tends to 0"
-      - "Explicit L2 tracking-error bound: along any MRAC solution with Lyapunov function V = e^T P e + (1/gamma) |theta_tilde|^2, the integral of e^T Q e over [0, T] is bounded by V(0) uniformly in T >= 0"
-    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.AdaptiveControl (which already proves general matched-form MRAC Lyapunov cancellation, Barbalat tracking convergence under a bounded regressor, PE-implies-UES for gradient identifiers, and MRAC parameter convergence under PE). Non-claims: no relative degree greater than one, no robust adaptive modifications (sigma-modification, projection, dead zone), no output-feedback adaptive control."
 
   - id: CAT-ROBUST-005
     title: "Youla-Kucera parametrization of all stabilizing controllers"

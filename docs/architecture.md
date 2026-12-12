@@ -19,7 +19,7 @@ ControlPaperLib/                  Domain-oriented core library (default Lake tar
       └── ComparatorChallenges/    Statement targets with small imports, for independent re-proving
 
 ControlPaperLibAlpha/             Incubator namespace; the core must not import it
-catalog/                          Foundation Catalog (29 remaining open modules / 87 targets; YAML only, no Lean proofs)
+catalog/                          Foundation Catalog (21 remaining open modules / 63 targets; YAML only, no Lean proofs)
 ```
 
 **Core must not depend on the leaves.** `scripts/check_repo.py` rejects any `import` of `ControlPaperLibAlpha`, `Papers`, `Conjectures` or `ComparatorChallenges` from `ControlPaperLib/` or `ControlPaperLib.lean` (tag `[import-boundary]`). A result that a paper needs belongs in the core library; a paper may not become load-bearing for the library.
@@ -28,13 +28,13 @@ catalog/                          Foundation Catalog (29 remaining open modules 
 
 | Layer | Guarantee |
 |---|---|
-| `ControlPaperLib/` | Reusable definitions and theorems (49 modules, 14,916 lines, 617 verified public theorems). No `sorry` or `admit`, no `axiom` outside `Megatheorems/`, no `unsafe`, `native_decide` or `implemented_by`, no import of the leaf layers. Built via the `ControlPaperLib.+` glob in `lakefile.toml` (`ControlPaperLib.lean` stays a minimal root anchor); every module is individually registered in `formalization.yaml` (`status: proved`) and kernel-audited under `standard_only` |
+| `ControlPaperLib/` | Reusable definitions and theorems (57 modules, 20,501 lines, 739 verified public theorems). No `sorry` or `admit`, no `axiom` outside `Megatheorems/`, no `unsafe`, `native_decide` or `implemented_by`, no import of the leaf layers. Built via the `ControlPaperLib.+` glob in `lakefile.toml` (`ControlPaperLib.lean` stays a minimal root anchor); every module is individually registered in `formalization.yaml` (`status: proved`) and kernel-audited under `standard_only` |
 | `Papers/<Slug>/` | `Statement.lean` defines each headline claim as a `Prop` and is hash-locked (8 files). `Proof.lean` proves each claim as `<claim>_proved`. Registered `proved` declarations (M1: 16 theorems) are kernel-audited under `standard_only`; `statement_audited` suites (M2: 13 `Prop`s) are checked for declaration existence and defining module |
 | `Conjectures/` | Open statements only (4 files), hash-locked, registered as `statement_audited` with `pending_proof`. The kernel audit checks that each declaration exists in its own module, not that it is true |
 | `ComparatorChallenges/` | The M1 and M2 headline claims restated in self-contained files (8 files) for independent re-proving. Hash-locked and registered the same way as conjectures |
 | `ControlPaperLib/Megatheorems/` | The only place an `axiom` may appear. Registered and audited. The registry is empty (`0` active axioms) |
 | `ControlPaperLibAlpha/` | Experimental namespace. Currently holds only a README. `scripts/build_all.sh` builds it only when it contains `.lean` files |
-| `catalog/` | Machine-readable roadmap of 29 remaining unformalized classic control modules (87 key theorem targets across all 10 scientific domains, after 23 full graduations and 6 first-stage foundation modules from the initial 52-entry launch; zero collisions with `ControlPaperLib/`). States intent, never proof |
+| `catalog/` | Machine-readable roadmap of 21 remaining unformalized classic control modules (63 key theorem targets across all 10 scientific domains, after 31 full graduations and 4 first-stage foundation modules from the initial 52-entry launch; zero collisions with `ControlPaperLib/`). States intent, never proof |
 
 ## Domains and layers
 
@@ -61,13 +61,14 @@ Two domains encode the repository's central claim: a control result is only as g
 - `InputSaturationSpec` and `clampSat` for actuator limits, `ActuationDelaySpec` for delay, `MeasurementErrorSpec` for bounded measurement error;
 - `DigitalImplementationAssumptions`, which bundles sampling, delay, saturation and measurement error, and `zohDelayedSaturatedControl`, the control signal that results;
 - `EventTriggerSchedule` with `HasUniformMIET` and `IsZenoFree`, `UniformQuantizerSpec` with `quantizeVec`, and `PacketDropoutSpec` with `HasBoundedDropouts`;
-- `ExactZOHDiscretization` for exact matrix-exponential ZOH sampling, Lyapunov contraction preservation and pathological harmonic-oscillator sampling, and `PredictorFeedback` for Artstein input-delay reduction and continuous-history predictor feedback.
+- `ExactZOHDiscretization` for exact matrix-exponential ZOH sampling, Lyapunov contraction preservation and pathological harmonic-oscillator sampling, `PredictorFeedback` for Artstein input-delay reduction and continuous-history predictor feedback, and `TimeDelayStability` for Lyapunov–Krasovskii and Razumikhin stability over a bounded history plus a delay-independent linear LMI criterion.
 
 **`CertificateCheckers`: untrusted search, trusted checking.** Lyapunov matrices, barrier certificates and LMI witnesses are found by numerical solvers outside Lean. The solvers are not trusted. The checker takes the solver's answer as exact rational data, and the Lean kernel evaluates a decidable test whose soundness is a proved theorem:
 
 - `RatLDLT` records `A = L D Lᵀ` with unit lower-triangular `L` and positive `d`. `RatLDLT.verify` returns `true` only if all three hold, and `RatLDLT.quadForm_nonneg` and `RatLDLT.realMatrix_posDef` turn that into positive semidefiniteness and definiteness over the reals;
 - `RatContinuousLyapunovCert`, `RatDiscreteContractionCert`, `RatRayleighCert` and `RatSchurComplementCert` package Lyapunov, contraction, eigenvalue-bound and Schur-complement tests, each with a `sound` theorem;
-- `RatInterval` and `RatBox` give interval arithmetic with membership-soundness lemmas (`mem_add`, `mem_mul`, `mem_sq` and others), `RatSOSCert` and `SOSCertificates` provide exact rational PSD `LDLᵀ` Gram SOS certificates, semialgebraic multipliers and polynomial Lie-derivative sublevel certificates, and `RationalProjection` certifies rational orthogonal projection and rounding of numerical Gram matrices.
+- `RatInterval` and `RatBox` give interval arithmetic with membership-soundness lemmas (`mem_add`, `mem_mul`, `mem_sq` and others), `RatSOSCert` and `SOSCertificates` provide exact rational PSD `LDLᵀ` Gram SOS certificates, semialgebraic multipliers and polynomial Lie-derivative sublevel certificates, and `RationalProjection` certifies rational orthogonal projection and rounding of numerical Gram matrices;
+- `SOSLyapunovBarrier` turns polynomial SOS certificates into global asymptotic Lyapunov stability and semialgebraic barrier safety, with exact rational checkers whose soundness is proved (`RatSOSLyapunovCert.sound`, `RatSOSBarrierCert.sound`, `RatRegionSOSCert.sound`), and `KrawczykEquilibrium` checks a rational Krawczyk inclusion that proves existence and uniqueness of an equilibrium together with local in-box exponential stability, using a common Lyapunov matrix checked at all `2^(n²)` vertices of an interval matrix box.
 
 A concrete certificate is discharged by evaluating `verify = true` in the kernel (`decide +kernel`). That is kernel evaluation and adds no axiom. `native_decide`, which trusts compiled code, is rejected by the source scan. No solver code lives in this repository, so the trusted base is the Lean kernel plus the statement of each `sound` theorem.
 
@@ -107,7 +108,7 @@ For a directory `path`, the checker reads `Proof.lean` of a `proved` entry (or t
 | `status` | `planned`, `in_progress`, `statement_audited`, `proved` |
 | `axioms` | `standard_only`, `megatheorems`, `pending_proof` |
 
-The registry currently holds **69 entries** across four kinds: **49 `core_library`** entries (`CORE-01`–`CORE-49`, all `proved` under `standard_only`, **617** verified public theorems), **8 `paper`** entries (**4** proved Milestone 1 suites `M1-C1`–`M1-C4` with **16** theorems, plus **4** `statement_audited` Milestone 2 suites `M2-C1`–`M2-C4` with **13** `Prop`s), **4 `conjecture`** entries (`CONJ-01`–`CONJ-04`), and **8 `comparator`** entries (`COMP-C1`–`COMP-C4`, `COMP-M2-C1`–`COMP-M2-C4`) — totaling **633** kernel-verified theorems across **53** `proved` entries, **42** audited declarations across **16** `statement_audited` entries, and **20** SHA-256 locked statement files in [`scripts/statement_hashes.json`](../scripts/statement_hashes.json).
+The registry currently holds **77 entries** across four kinds: **57 `core_library`** entries (`CORE-01`–`CORE-57`, all `proved` under `standard_only`, **739** verified public theorems), **8 `paper`** entries (**4** proved Milestone 1 suites `M1-C1`–`M1-C4` with **16** theorems, plus **4** `statement_audited` Milestone 2 suites `M2-C1`–`M2-C4` with **13** `Prop`s), **4 `conjecture`** entries (`CONJ-01`–`CONJ-04`), and **8 `comparator`** entries (`COMP-C1`–`COMP-C4`, `COMP-M2-C1`–`COMP-M2-C4`) — totaling **755** kernel-verified theorems across **61** `proved` entries, **42** audited declarations across **16** `statement_audited` entries, and **20** SHA-256 locked statement files in [`scripts/statement_hashes.json`](../scripts/statement_hashes.json).
 
 [`STATEMENTS.md`](../STATEMENTS.md) lists every `paper`, `conjecture` and `comparator` entry, plus any entry at `statement_audited`. [`PROOFS.md`](../PROOFS.md) lists every `proved` entry (`core_library` and `paper`). Each file holds exactly one table with a fixed header, because the checker parses them structurally.
 
@@ -115,8 +116,8 @@ The registry currently holds **69 entries** across four kinds: **49 `core_librar
 
 The repository enforces a strict separation between verified/audited code and planned work (specified in [`catalog/schema.yaml`](../catalog/schema.yaml) and summarized in [`catalog/README.md`](../catalog/README.md)):
 
-- **`formalization.yaml` (Verified Registry)** — authoritative record of proved or audited Lean code (**69** entries).
-- **`catalog/domains/<Domain>.yaml` (Foundation Catalog)** — **29** remaining unformalized classic control modules (**87** key theorem targets: 0 Foundational, 1 Intermediate, 28 Hard) across all **10** scientific domains, after **23** full graduations into `formalization.yaml` and **6** first-stage foundation modules with retained follow-up targets from the initial 52-entry launch (zero path collisions with `ControlPaperLib/`). A module graduates by building under `ControlPaperLib/` via the `ControlPaperLib.+` glob in `lakefile.toml` (`ControlPaperLib.lean` remains a minimal root anchor), registering in `formalization.yaml` (`kind: core_library`, `status: proved`, `axioms: standard_only`), updating `PROOFS.md`, and being deleted from its catalog file (or narrowed to a non-colliding follow-up path) in the same PR.
+- **`formalization.yaml` (Verified Registry)** — authoritative record of proved or audited Lean code (**77** entries).
+- **`catalog/domains/<Domain>.yaml` (Foundation Catalog)** — **21** remaining unformalized classic control modules (**63** key theorem targets: 0 Foundational, 0 Intermediate, 21 Hard) across all **10** scientific domains, after **31** full graduations into `formalization.yaml` and **4** first-stage foundation modules with retained follow-up targets from the initial 52-entry launch (zero path collisions with `ControlPaperLib/`). A module graduates by building under `ControlPaperLib/` via the `ControlPaperLib.+` glob in `lakefile.toml` (`ControlPaperLib.lean` remains a minimal root anchor), registering in `formalization.yaml` (`kind: core_library`, `status: proved`, `axioms: standard_only`), updating `PROOFS.md`, and being deleted from its catalog file (or narrowed to a non-colliding follow-up path) in the same PR.
 - **`Conjectures/` (Open Problems)** — genuinely unresolved problems; never placed in `catalog/`.
 
 ### Annotation sidecars

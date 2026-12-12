@@ -36,23 +36,6 @@ entries:
       - "For emulated linear state feedback u = K x(kT) with A + B K Hurwitz, there is T* > 0 such that the sampled-data closed loop is exponentially stable for every sampling period T < T*"
     scope_notes: "Sampling period as the practical-stability parameter, time-invariant plant, zero-order hold, no delay. Non-claims: no explicit bound on the maximal allowable sampling period, no sampled-data CBF safety (that is a Milestone 1 result), no event-triggered or aperiodic sampling."
 
-  - id: CAT-DIG-003
-    title: "Lyapunov-Krasovskii and Razumikhin stability theorems for time-delay systems"
-    target_path: "ControlPaperLib/DigitalImplementation/TimeDelayStability.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.DigitalImplementation.Assumptions"
-    primary_reference: "Gu, K., Kharitonov, V.L. and Chen, J., Stability of Time-Delay Systems, Birkhauser, 2003."
-    key_theorems:
-      - "Lyapunov-Krasovskii: if a continuous functional V on C([-h,0], R^n) satisfies u(|phi(0)|) <= V(phi) <= v(|phi|_C) and its derivative along solutions of a retarded equation is at most -w(|phi(0)|) with u, v, w positive definite and u radially unbounded, then the zero solution is uniformly asymptotically stable"
-      - "Razumikhin: if a positive definite function V satisfies V' <= -w(|x(t)|) whenever V(x(t+theta)) <= q V(x(t)) for all theta in [-h,0] and some q > 1, then the zero solution is uniformly asymptotically stable"
-      - "Delay-independent criterion: if there are positive definite P and Q with [[A^T P + P A + Q, P A_d], [A_d^T P, -Q]] negative definite, then x' = A x + A_d x(t - h) is asymptotically stable for every h >= 0, using V = x^T P x + integral from t-h to t of x^T Q x"
-    scope_notes: "Retarded functional differential equations with a single discrete delay for the third statement and bounded delay in general. The input delay in `ActuationDelaySpec` is treated as the delay parameter. Non-claims: no neutral equations, no delay-dependent (Jensen or free-weighting) criteria, no time-varying delay, no frequency-domain stability test."
-
   - id: CAT-DIG-004
     title: "L2-history well-posedness and Hurwitz predictor-feedback stabilization under input\
   \ delay"

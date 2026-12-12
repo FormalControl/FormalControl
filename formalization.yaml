@@ -409,8 +409,8 @@ entries:
   semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): mathematical soundness, anti-cheat,
     isolation, and privacy verified (0 P0)'
   notes: Proves single-input Ackermann formula, single-input controllable iff arbitrary pole placement, and single-input PBH
-    uncontrollable eigenvalue invariance over any field; multi-input Wonham cyclic reduction and multi-input uncontrollable
-    spectrum invariance remain tracked in catalog CAT-FOUND-002 (WonhamMultiInput.lean).
+    uncontrollable eigenvalue invariance over any field; multi-input Wonham cyclic reduction and uncontrollable spectrum invariance
+    are completed in ControlPaperLib/Foundations/WonhamMultiInput.lean (CORE-43).
   verified_declarations:
   - ControlPaperLib.Foundations.ackermann_charpoly_eq
   - ControlPaperLib.Foundations.ackermann_pole_assignment
@@ -739,8 +739,8 @@ entries:
   semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): mathematical soundness, anti-cheat,
     isolation, and privacy verified (0 P0)'
   notes: Proves finite-time reaching, sliding invariance, equivalent-control disturbance rejection, regular-form reduced dynamics,
-    and saturation boundary-layer bounds; multi-input regular-form eigenvalue assignment and persistent post-hitting invariance
-    remain tracked in catalog CAT-ROBUST-003 (SlidingModePolePlacement.lean).
+    and saturation boundary-layer bounds; multi-input regular-form eigenvalue assignment, full-horizon invariance, and regular-form
+    transformation are completed in ControlPaperLib/RobustAndAdaptive/SlidingModePolePlacement.lean (CORE-51).
   verified_declarations:
   - ControlPaperLib.RobustAndAdaptive.boundaryLayer_sliding_ultimate_bound
   - ControlPaperLib.RobustAndAdaptive.equivalentControl_affine_projection
@@ -763,7 +763,7 @@ entries:
     isolation, and privacy verified (0 P0)'
   notes: Proves matched-form MRAC Lyapunov cancellation, bounded-regressor Barbalat tracking convergence, PE-implies-UES for
     gradient identifiers, and MRAC PE parameter convergence; the UES-implies-PE converse, scalar MRAC instantiation, and explicit
-    L2 error bound remain tracked in catalog CAT-ROBUST-004 (AdaptivePEConverse.lean).
+    L2 error bounds are completed in ControlPaperLib/RobustAndAdaptive/AdaptivePEConverse.lean (CORE-53).
   verified_declarations:
   - ControlPaperLib.RobustAndAdaptive.gradient_identifier_exponential_decay_under_pe
   - ControlPaperLib.RobustAndAdaptive.mracEnergy_hasDerivWithinAt
@@ -834,7 +834,7 @@ entries:
     isolation, and privacy verified (0 P0)'
   notes: Proves row-sum positive-definiteness perturbation bounds, abstract rational orthogonal projection with pseudoinverse
     residual bounds, and exact-rational LDL^T rounding certificates; spectral-norm Weyl bounds and end-to-end infeasible-solver
-    residual-plus-rounding composition remain tracked in catalog CAT-CERT-004 (SpectralRationalProjection.lean).
+    composition are completed in ControlPaperLib/CertificateCheckers/SpectralRationalProjection.lean (CORE-47).
   verified_declarations:
   - ControlPaperLib.CertificateCheckers.RatDiagDomCert.sound
   - ControlPaperLib.CertificateCheckers.RatLDLT.gramPoly_isSumSq
@@ -963,7 +963,7 @@ entries:
     isolation, and privacy verified (0 P0)'
   notes: Proves Dirichlet identity, kernel dimension equal to connected components, average conservation, complete-graph spectral
     gap, and exponential consensus given a positive Rayleigh spectral gap; general connected-graph existence of lambda_2 >
-    0 remains tracked in catalog CAT-APP-004 (GraphSpectralGapConsensus.lean).
+    0 is completed in ControlPaperLib/Applications/GraphSpectralGapConsensus.lean (CORE-49).
   verified_declarations:
   - ControlPaperLib.Applications.completeGraphWeights_nonneg
   - ControlPaperLib.Applications.completeGraphWeights_symm
@@ -1258,6 +1258,248 @@ entries:
   - ControlPaperLib.Applications.undirected_consensus_fiedler_rate
   - ControlPaperLib.Applications.zeroSumUnitSphere_isCompact
   - ControlPaperLib.Applications.zeroSumUnitSphere_nonempty
+- id: CORE-50
+  title: 'Ho-Kalman Minimal Realization: Controllability/Observability Equivalence, Unique Similarity, and Finite-Rank Hankel
+    Factorization'
+  domain: Foundations
+  kind: core_library
+  path: ControlPaperLib/Foundations/MinimalRealization.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-FOUND-003 (100% key theorems proved; uses 0-indexed Markov sequence H k = C A^k B corresponding
+    to classical H_{k+1} = C A^k B, with finite Hankel rank characterized by bounded rank attained on a finite block).
+  verified_declarations:
+  - ControlPaperLib.Foundations.HasHankelRank.exists_minimal_realization
+  - ControlPaperLib.Foundations.IsMinimalRealization.existsUnique_similarity
+  - ControlPaperLib.Foundations.IsMinimalRealization.hasHankelRank
+  - ControlPaperLib.Foundations.IsMinimalRealization.unique_similarity
+  - ControlPaperLib.Foundations.IsRealization.blockHankel_eq
+  - ControlPaperLib.Foundations.IsRealization.rank_le
+  - ControlPaperLib.Foundations.hoKalman_of_factorization
+  - ControlPaperLib.Foundations.hoKalman_realization
+  - ControlPaperLib.Foundations.isMinimalRealization_iff
+- id: CORE-51
+  title: Multi-Input Regular-Form Sliding-Surface Pole Placement, Full-Horizon Reaching Invariance, and Regular-Form Coordinate
+    Transformation
+  domain: RobustAndAdaptive
+  kind: core_library
+  path: ControlPaperLib/RobustAndAdaptive/SlidingModePolePlacement.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-ROBUST-003 (100% key theorems proved, completing SlidingModeControl.lean via WonhamMultiInput.lean
+    for arbitrary multi-input eigenvalue placement, zero-derivative-free full-horizon invariance, and invertible transformation
+    to T B = [0; I]).
+  verified_declarations:
+  - ControlPaperLib.RobustAndAdaptive.exists_regularForm_of_injective
+  - ControlPaperLib.RobustAndAdaptive.regularForm_sliding_pole_assignment_iff
+  - ControlPaperLib.RobustAndAdaptive.sliding_reaching_full_horizon
+- id: CORE-52
+  title: Arbitrary-Degree Hermite-Biehler Interlacing, Kharitonov Four-Vertex Interval Stability, and Anderson-Jury-Mansour
+    Degree 3-5 Reductions
+  domain: RobustAndAdaptive
+  kind: core_library
+  path: ControlPaperLib/RobustAndAdaptive/KharitonovTheorem.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-ROBUST-001 (100% key theorems proved for arbitrary degree and both positive and negative
+    leading-coefficient boxes; exact degree 3 and 4 reductions include the necessary l_0 > 0 positivity condition explicitly
+    via andersonJuryMansour_deg3_iff and deg4_iff).
+  verified_declarations:
+  - ControlPaperLib.RobustAndAdaptive.andersonJuryMansour_deg3
+  - ControlPaperLib.RobustAndAdaptive.andersonJuryMansour_deg3_iff
+  - ControlPaperLib.RobustAndAdaptive.andersonJuryMansour_deg4
+  - ControlPaperLib.RobustAndAdaptive.andersonJuryMansour_deg4_iff
+  - ControlPaperLib.RobustAndAdaptive.andersonJuryMansour_deg5
+  - ControlPaperLib.RobustAndAdaptive.hermiteBiehler
+  - ControlPaperLib.RobustAndAdaptive.hermiteBiehler_constant
+  - ControlPaperLib.RobustAndAdaptive.hermiteBiehler_even
+  - ControlPaperLib.RobustAndAdaptive.hermiteBiehler_odd
+  - ControlPaperLib.RobustAndAdaptive.hermiteBiehler_of_positive
+  - ControlPaperLib.RobustAndAdaptive.intervalPolynomial_coeff
+  - ControlPaperLib.RobustAndAdaptive.kharitonov
+  - ControlPaperLib.RobustAndAdaptive.kharitonovVertex_eq
+  - ControlPaperLib.RobustAndAdaptive.kharitonov_bounds
+  - ControlPaperLib.RobustAndAdaptive.parityPolynomial_decomposition
+  - ControlPaperLib.RobustAndAdaptive.parityPolynomial_eval_imaginary
+- id: CORE-53
+  title: Persistent-Excitation UES Equivalence (Anderson / Morgan-Narendra Converse), Scalar MRAC Boundedness and Tracking,
+    and L2 Error Energy Bounds
+  domain: RobustAndAdaptive
+  kind: core_library
+  path: ControlPaperLib/RobustAndAdaptive/AdaptivePEConverse.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-ROBUST-004 (100% key theorems proved, completing AdaptiveControl.lean with global gradient-identifier
+    solution existence, UES <-> PE equivalence, scalar MRAC tracking deriving state boundedness from bounded reference r alone,
+    and explicit MemLp e 2 energy bounds).
+  verified_declarations:
+  - ControlPaperLib.RobustAndAdaptive.exists_gradient_identifier
+  - ControlPaperLib.RobustAndAdaptive.gradient_identifier_extension
+  - ControlPaperLib.RobustAndAdaptive.gradient_identifier_ues_iff_persistentlyExciting
+  - ControlPaperLib.RobustAndAdaptive.mrac_tracking_energy_bound
+  - ControlPaperLib.RobustAndAdaptive.mrac_tracking_energy_identity
+  - ControlPaperLib.RobustAndAdaptive.mrac_tracking_memLp_two
+  - ControlPaperLib.RobustAndAdaptive.persistentlyExciting_of_gradient_identifier_ues
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_energy_hasDerivWithinAt
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_error_equation
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_errors_bounded
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_matched
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_matching
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_tracking
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_tracking_energy_bound
+  - ControlPaperLib.RobustAndAdaptive.scalar_mrac_tracking_memLp_two
+  - ControlPaperLib.RobustAndAdaptive.scalar_reference_model_bound
+- id: CORE-54
+  title: 'Moving Horizon Estimation (MHE): Linear i-IOSS <-> Detectability, Full-Information and Finite-Horizon Convergence,
+    and Regularity Counterexamples'
+  domain: Estimation
+  kind: core_library
+  path: ControlPaperLib/Estimation/MovingHorizonEstimation.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: 'Graduated from catalog CAT-EST-004 (100% key theorems proved with two necessary regularity conditions identified
+    and certified via formal counterexamples: flat_prior_counterexample showing FIE requires BoundedCostSublevel/positive-definite
+    prior, and discontinuous_output_counterexample showing MHE requires UniformContinuous h or augmented i-IOSS under IsArrivalCost
+    one-step dissipation).'
+  verified_declarations:
+  - ControlPaperLib.Estimation.Detectable.isIIOSS
+  - ControlPaperLib.Estimation.IsArrivalCost.le_fullInformation
+  - ControlPaperLib.Estimation.IsIIOSS.detectable
+  - ControlPaperLib.Estimation.boundedCostSublevel_of_classKInf
+  - ControlPaperLib.Estimation.discontinuous_output_counterexample
+  - ControlPaperLib.Estimation.flat_prior_counterexample
+  - ControlPaperLib.Estimation.fullInformation_bounds
+  - ControlPaperLib.Estimation.fullInformation_convergence
+  - ControlPaperLib.Estimation.fullInformation_leastSquares
+  - ControlPaperLib.Estimation.linear_isIIOSS_iff_detectable
+  - ControlPaperLib.Estimation.movingHorizon_bounds
+  - ControlPaperLib.Estimation.movingHorizon_convergence
+  - ControlPaperLib.Estimation.movingHorizon_convergence_augmented
+- id: CORE-55
+  title: Sum-of-Squares Polynomial Lyapunov Stability, Semialgebraic Barrier Safety, and Computable Exact-Rational Boolean
+    Certificate Checkers
+  domain: CertificateCheckers
+  kind: core_library
+  path: ControlPaperLib/CertificateCheckers/SOSLyapunovBarrier.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-CERT-002 (100% key theorems proved, including computable sparse-polynomial exact-rational
+    Boolean checkers for SOS Lyapunov and barrier certificates with two kernel-checked decide nonlinear examples; standard_only
+    axioms verified with zero Lean.ofReduceBool).
+  verified_declarations:
+  - ControlPaperLib.CertificateCheckers.RatPolyTerms.lie_hasDerivAt
+  - ControlPaperLib.CertificateCheckers.RatPolyTerms.sameCoeffs_iff
+  - ControlPaperLib.CertificateCheckers.RatPolyTerms.toPoly_lie
+  - ControlPaperLib.CertificateCheckers.RatRegionSOSCert.sound
+  - ControlPaperLib.CertificateCheckers.RatSOSBarrierCert.sound
+  - ControlPaperLib.CertificateCheckers.RatSOSGram.sound
+  - ControlPaperLib.CertificateCheckers.RatSOSLyapunovCert.sound
+  - ControlPaperLib.CertificateCheckers.SOSOnRegion.nonneg
+  - ControlPaperLib.CertificateCheckers.planarBarrierCert_verified
+  - ControlPaperLib.CertificateCheckers.planarLyapunovCert_verified
+  - ControlPaperLib.CertificateCheckers.planar_nonlinear_barrier_safety
+  - ControlPaperLib.CertificateCheckers.planar_nonlinear_global_asymptotic_stability
+  - ControlPaperLib.CertificateCheckers.polynomial_barrier_safety
+  - ControlPaperLib.CertificateCheckers.realPolyLieDerivative_hasFDerivAt
+  - ControlPaperLib.CertificateCheckers.sos_barrier_safety
+  - ControlPaperLib.CertificateCheckers.sos_lyapunov_global_asymptotic_stability
+- id: CORE-56
+  title: Krawczyk Interval Enclosure, Banach Unique-Zero Existence, 2^(n^2) Vertex Convex-Hull Lyapunov Certification, and
+    Local In-Box Exponential Stability
+  domain: CertificateCheckers
+  kind: core_library
+  path: ControlPaperLib/CertificateCheckers/KrawczykEquilibrium.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-CERT-003 (100% key theorems proved, completing 100% of the CertificateCheckers Foundation
+    Catalog; covers arbitrary base points and interval base values, proves local in-box exponential stability IsExponentiallyStableInBox,
+    and includes a kernel-checked decide nonlinear example).
+  verified_declarations:
+  - ControlPaperLib.CertificateCheckers.IntervalLyapunovBounds.energy_decay
+  - ControlPaperLib.CertificateCheckers.IntervalLyapunovBounds.exp_decay
+  - ControlPaperLib.CertificateCheckers.IntervalLyapunovBounds.exponential_stability
+  - ControlPaperLib.CertificateCheckers.IntervalLyapunovBounds.invariant
+  - ControlPaperLib.CertificateCheckers.IntervalLyapunovBounds.sublevel
+  - ControlPaperLib.CertificateCheckers.IsExponentiallyStableInBox.forward
+  - ControlPaperLib.CertificateCheckers.IsJacobianEnclosure.fderivWithin_lyapunov
+  - ControlPaperLib.CertificateCheckers.IsJacobianEnclosure.lyapunov
+  - ControlPaperLib.CertificateCheckers.IsJacobianEnclosure.of_contDiffOn
+  - ControlPaperLib.CertificateCheckers.IsJacobianEnclosure.secant
+  - ControlPaperLib.CertificateCheckers.RatBox.mem_interior_iff
+  - ControlPaperLib.CertificateCheckers.RatBox.strictlyContains_sound
+  - ControlPaperLib.CertificateCheckers.RatIntervalMatrix.mem_convexHull_vertices
+  - ControlPaperLib.CertificateCheckers.intervalLyapunovBounds_of_vertices
+  - ControlPaperLib.CertificateCheckers.krawczykBox_existsUnique
+  - ControlPaperLib.CertificateCheckers.krawczykBox_exponential_stability
+  - ControlPaperLib.CertificateCheckers.krawczykBox_sound
+  - ControlPaperLib.CertificateCheckers.krawczyk_contraction
+  - ControlPaperLib.CertificateCheckers.krawczyk_existsUnique
+  - ControlPaperLib.CertificateCheckers.krawczyk_exponential_stability
+  - ControlPaperLib.CertificateCheckers.krawczyk_isUnit
+  - ControlPaperLib.CertificateCheckers.krawczyk_row_bound
+  - ControlPaperLib.CertificateCheckers.lyapunov_bound_of_vertices
+  - ControlPaperLib.CertificateCheckers.newton_mem_krawczykSet
+  - ControlPaperLib.CertificateCheckers.uniform_lyapunov_of_vertices
+  - ControlPaperLib.CertificateCheckers.verifyLyapunovVertices_sound
+  - ControlPaperLib.CertificateCheckers.zero_mem_krawczykBox
+  - ControlPaperLib.CertificateCheckers.zero_mem_krawczykSet
+- id: CORE-57
+  title: Lyapunov-Krasovskii Functional Stability, Razumikhin Window-Contraction Stability, and Delay-Independent Linear LMI
+    Stability
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/TimeDelayStability.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 mathematical defects, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-DIG-003 (100% key theorems proved; abstract Lyapunov-Krasovskii uniform attraction includes
+    the necessary VelocityBound hypothesis, which is discharged automatically by linear_velocity_bound in the delay-independent
+    linear LMI stability and exponential-decay theorems).
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.KrasovskiiAlong.antitone
+  - ControlPaperLib.DigitalImplementation.delayBlock_dissipation
+  - ControlPaperLib.DigitalImplementation.delayFunctional_dissipation
+  - ControlPaperLib.DigitalImplementation.delayFunctional_hasDerivWithinAt
+  - ControlPaperLib.DigitalImplementation.delayFunctional_historySeg
+  - ControlPaperLib.DigitalImplementation.delay_independent_exponential_decay
+  - ControlPaperLib.DigitalImplementation.delay_independent_stability
+  - ControlPaperLib.DigitalImplementation.delay_lmi_krasovskii
+  - ControlPaperLib.DigitalImplementation.historyNorm_eq_iSup
+  - ControlPaperLib.DigitalImplementation.krasovskii_tendsto
+  - ControlPaperLib.DigitalImplementation.krasovskii_uniform_attraction
+  - ControlPaperLib.DigitalImplementation.krasovskii_uniform_boundedness
+  - ControlPaperLib.DigitalImplementation.krasovskii_uniform_stability
+  - ControlPaperLib.DigitalImplementation.le_windowMax
+  - ControlPaperLib.DigitalImplementation.norm_le_historyNorm
+  - ControlPaperLib.DigitalImplementation.razumikhin_energy_attraction
+  - ControlPaperLib.DigitalImplementation.razumikhin_tendsto
+  - ControlPaperLib.DigitalImplementation.razumikhin_uniform_attraction
+  - ControlPaperLib.DigitalImplementation.razumikhin_uniform_stability
+  - ControlPaperLib.DigitalImplementation.razumikhin_window_antitone
+  - ControlPaperLib.DigitalImplementation.windowMax_le
 - id: M1-C1
   title: Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation
   domain: Safety
