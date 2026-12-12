@@ -34,22 +34,6 @@ entries:
       - "Semiglobal output feedback (Khalil-Esfandiari 1993): if a state-feedback law stabilizes the origin with region of attraction R, then for every compact subset of R the output-feedback law using the high-gain observer and a control saturated outside a compact set recovers asymptotic stability for all sufficiently small eps"
     scope_notes: "Systems already in the integrator-chain (observability canonical) form with known Lipschitz nonlinearity. Non-claims: no coordinate transformation to that form, no measurement-noise amplification bounds, no multi-output or extended high-gain (disturbance estimating) observers. Supplementary reading: Gauthier, Hammouri and Othman, IEEE TAC 37(6), 1992, 875-880."
 
-  - id: CAT-EST-003
-    title: "Lipschitz and circle-criterion observers for nonlinear systems"
-    target_path: "ControlPaperLib/Estimation/LipschitzCircleObservers.lean"
-    difficulty: Intermediate
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Estimation.ObserversAndSeparation"
-    primary_reference: "Rajamani, R., Observers for Lipschitz nonlinear systems, IEEE Transactions on Automatic Control 43(3), 1998, 397-401."
-    key_theorems:
-      - "For x' = A x + phi(x,u), y = C x with |phi(x,u) - phi(z,u)| <= gamma |x - z|, if A - L C is Hurwitz with (A - L C)^T P + P (A - L C) = -Q for P, Q positive definite and gamma < lambda_min(Q) / (2 lambda_max(P)), then the observer error of x^' = A x^ + phi(x^,u) + L (y - C x^) converges to 0 exponentially"
-      - "The same conclusion holds if there are P positive definite and epsilon > 0 with the block matrix [[(A - L C)^T P + P (A - L C) + epsilon gamma^2 I, P], [P, -epsilon I]] negative definite, which is equivalent by a Schur complement to (A - L C)^T P + P (A - L C) + P^2 / epsilon + epsilon gamma^2 I < 0"
-      - "Arcak-Kokotovic circle-criterion observer: for x' = A x + G psi(H x) + phi(y,u) with psi monotone nondecreasing, if there are L, K, P positive definite with (A - L C)^T P + P (A - L C) negative definite and P G = (H - K C)^T, then the observer x^' = A x^ + G psi(H x^ + K (y - C x^)) + phi(y,u) + L (y - C x^) has globally asymptotically stable error dynamics"
-    scope_notes: "Continuous time, full-order observers, globally Lipschitz or monotone nonlinearities, noise-free measurements. The Lipschitz bound is sufficient and conservative. Non-claims: no LMI solver or gain-design algorithm, no differential-mean-value (non-global Lipschitz) extension, no robustness to measurement noise. Supplementary reading: Arcak, M. and Kokotovic, P., Automatica 37(12), 2001, 1923-1930."
-
   - id: CAT-EST-004
     title: "Moving horizon estimation: convergence under incremental input/output-to-state stability"
     target_path: "ControlPaperLib/Estimation/MovingHorizonEstimation.lean"

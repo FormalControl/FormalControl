@@ -3,32 +3,34 @@ layer: 1
 layer_name: "Mathematical & Systems Foundations"
 entries:
   - id: CAT-FOUND-001
-    title: "Routh-Hurwitz and Lienard-Chipart stability criteria for real polynomials"
-    target_path: "ControlPaperLib/Foundations/RouthHurwitz.lean"
-    difficulty: Intermediate
+    title: "Arbitrary-degree Routh-Hurwitz and Lienard-Chipart determinant criteria"
+    target_path: "ControlPaperLib/Foundations/RouthHurwitzGeneral.lean"
+    difficulty: Hard
     prerequisites:
       - "Mathlib"
       - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Foundations.RouthHurwitz"
     primary_reference: "Gantmacher, F.R., The Theory of Matrices, Vol. 2, Chelsea, 1959, Ch. XV (The Problem of Routh-Hurwitz and Related Questions)."
     key_theorems:
-      - "A real monic polynomial of degree n has all roots in the open left half-plane if and only if all n leading principal minors of its Hurwitz matrix are positive"
-      - "Lienard-Chipart: a real polynomial with positive leading coefficient is Hurwitz if and only if all its coefficients are positive and every second leading principal minor of the Hurwitz matrix (those of one fixed parity) is positive"
-      - "For degree 2 the polynomial s^2 + a1 s + a0 is Hurwitz if and only if a1 > 0 and a0 > 0, and for degree 3 the polynomial s^3 + a2 s^2 + a1 s + a0 is Hurwitz if and only if a2, a1, a0 > 0 and a2 a1 > a0"
-    scope_notes: "Real coefficients, continuous-time (open left half-plane) stability. Non-claims: no Routh-table algorithm or complexity statement, no Schur-Cohn or Jury discrete-time analogue, no count of right-half-plane roots in the singular (zero-pivot) case."
+      - "For any degree n, a real monic polynomial has all roots in the open left half-plane if and only if all n leading principal minors of its Hurwitz matrix are strictly positive"
+      - "General Lienard-Chipart criterion: a real polynomial of arbitrary degree n with positive leading coefficient is Hurwitz if and only if all coefficients are positive and every second leading principal minor of the Hurwitz matrix (of one fixed parity) is strictly positive"
+      - "Specialization of the arbitrary-degree Hurwitz principal-minor criterion recovers the verified degree 1 to 4 criteria in ControlPaperLib.Foundations.RouthHurwitz"
+    scope_notes: "Follow-up to ControlPaperLib.Foundations.RouthHurwitz (which already proves arbitrary-degree Stodola necessity, exact degree 1 to 4 iff criteria, and Lyapunov-to-Hurwitz). Real coefficients, continuous-time open left half-plane stability. Non-claims: no Routh-table algorithm or complexity statement, no Schur-Cohn or Jury discrete-time analogue, no singular zero-pivot root count."
 
   - id: CAT-FOUND-002
-    title: "Wonham pole assignment and Ackermann's formula"
-    target_path: "ControlPaperLib/Foundations/PoleAssignment.lean"
-    difficulty: Intermediate
+    title: "Multi-input Wonham pole assignment and uncontrollable-spectrum invariance"
+    target_path: "ControlPaperLib/Foundations/WonhamMultiInput.lean"
+    difficulty: Hard
     prerequisites:
       - "Mathlib"
       - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Foundations.PoleAssignment"
     primary_reference: "Wonham, W.M., On pole assignment in multi-input controllable linear systems, IEEE Transactions on Automatic Control 12(6), 1967, 660-665."
     key_theorems:
-      - "For a single-input pair (A,b) with nonsingular controllability matrix and any monic real polynomial p of degree n, the state feedback K = -e_n^T C^{-1} p(A) makes the characteristic polynomial of A + bK equal to p (Ackermann's formula, up to the stated sign convention)"
-      - "The pair (A,B) is controllable if and only if for every monic real polynomial p of degree n there exists a real matrix K such that A + BK has characteristic polynomial p"
-      - "State feedback does not change the uncontrollable spectrum: every eigenvalue of A that is not controllable remains an eigenvalue of A + BK for every K"
-    scope_notes: "Real matrices, state feedback only. Catalog dependency: none. Non-claims: no output-feedback pole placement (Kimura-Davison conditions), no numerically robust pole placement, no eigenstructure or minimum-gain assignment."
+      - "Heymann cyclic reduction: for a controllable multi-input real pair (A, B) with B nonzero, there exist a state feedback K0 and a vector v such that the single-input pair (A + B K0, B v) is controllable"
+      - "Multi-input Wonham theorem: a real pair (A, B) is controllable if and only if for every monic real polynomial p of degree n there exists a real matrix K such that A + B K has characteristic polynomial p"
+      - "Multi-input uncontrollable spectrum invariance: every eigenvalue of A with a left eigenvector orthogonal to the columns of B remains an eigenvalue of A + B K for every state feedback matrix K"
+    scope_notes: "Follow-up to ControlPaperLib.Foundations.PoleAssignment (which already proves single-input Ackermann formula, single-input arbitrary pole placement iff, and single-input PBH eigenvalue invariance). Real matrices, state feedback only. Non-claims: no output-feedback pole placement (Kimura-Davison), no numerically robust or minimum-gain pole placement."
 
   - id: CAT-FOUND-003
     title: "Ho-Kalman realization: minimal realizations from Markov parameters"

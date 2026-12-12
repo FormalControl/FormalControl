@@ -3,7 +3,8 @@ layer: 3
 layer_name: "Uncertainty, Estimation & Verification"
 entries:
   - id: CAT-ROBUST-001
-    title: "Kharitonov's theorem for interval polynomials and the Hermite-Biehler interlacing theorem"
+    title: "Kharitonov's theorem for interval polynomials and the Hermite-Biehler interlacing\
+  \ theorem"
     target_path: "ControlPaperLib/RobustAndAdaptive/KharitonovTheorem.lean"
     difficulty: Hard
     prerequisites:
@@ -30,36 +31,38 @@ entries:
     scope_notes: "Complex constant matrices with complex block structure, pointwise in frequency. Non-claims: no frequency-sweep or H-infinity small-gain wrapper (the M-Delta loop theorem for transfer functions needs a separate module), no real or mixed uncertainty, no D-K synthesis. Supplementary reading: Zhou, Doyle and Glover, Robust and Optimal Control, Prentice Hall, 1996, chapter on mu analysis."
 
   - id: CAT-ROBUST-003
-    title: "Sliding-mode control: reaching condition, equivalent dynamics and matched-disturbance invariance"
-    target_path: "ControlPaperLib/RobustAndAdaptive/SlidingModeControl.lean"
+    title: "Multi-input regular-form sliding-surface pole placement and full-horizon reaching\
+  \ invariance"
+    target_path: "ControlPaperLib/RobustAndAdaptive/SlidingModePolePlacement.lean"
     difficulty: Intermediate
     prerequisites:
       - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.GronwallAndComparison"
       - "ControlPaperLib.Foundations.LinearControl"
+      - "ControlPaperLib.Foundations.PoleAssignment"
+      - "ControlPaperLib.RobustAndAdaptive.SlidingModeControl"
     primary_reference: "Utkin, V.I., Variable structure systems with sliding modes, IEEE Transactions on Automatic Control 22(2), 1977, 212-222."
     key_theorems:
-      - "If a scalar sliding variable satisfies s s' <= -eta |s| with eta > 0 along a solution, then s reaches 0 no later than |s(0)|/eta and stays at 0 afterwards"
-      - "For x' = f(x) + B(u + d) with sliding function s = S x and S B invertible, on the surface s = 0 the equivalent control u_eq = -(S B)^(-1) S f - d yields the reduced dynamics x' = (I - B (S B)^(-1) S) f(x), which does not depend on the matched disturbance d"
-      - "For the linear system in regular form z1' = A11 z1 + A12 z2, z2' = A21 z1 + A22 z2 + u with sliding surface z2 = -K z1, the sliding dynamics are z1' = (A11 - A12 K) z1, and the eigenvalues of A11 - A12 K can be assigned arbitrarily if and only if (A11, A12) is controllable"
-    scope_notes: "The first statement is a scalar comparison argument and does not need the existence theory of Filippov solutions; that theory is catalogued as CAT-STAB-005. Non-claims: no chattering analysis or boundary-layer approximation, no higher-order sliding modes, no unmatched disturbances, no discrete-time sliding mode."
+      - "For a linear system in regular form z1' = A11 z1 + A12 z2, z2' = A21 z1 + A22 z2 + u with sliding surface z2 = -K z1, the reduced-order eigenvalues of A11 - A12 K can be assigned arbitrarily if and only if (A11, A12) is controllable"
+      - "Under the scalar reaching condition s s' <= -eta |s| with eta > 0, the sliding variable satisfies s(t) = 0 for every t >= |s(0)| / eta (strengthening finite-time hitting to persistent invariance on the sliding surface)"
+      - "Any linear plant x' = A x + B u with B of full column rank transforms via an invertible coordinate change to regular form in which matched disturbances enter only the z2 subsystem"
+    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.SlidingModeControl (which already proves finite-time reaching, sliding invariance, equivalent-control matched-disturbance rejection, regular-form reduced dynamics, and boundary-layer ultimate bounds). Catalog dependency: multi-input eigenvalue assignment depends on CAT-FOUND-002. Non-claims: no Filippov existence theory (see CAT-STAB-005), no higher-order sliding modes, no unmatched disturbances."
 
   - id: CAT-ROBUST-004
-    title: "Lyapunov-based model-reference adaptive control and parameter convergence under persistent excitation"
-    target_path: "ControlPaperLib/RobustAndAdaptive/AdaptiveControl.lean"
-    difficulty: Intermediate
+    title: "Persistent-excitation converse theorem and scalar MRAC instantiation"
+    target_path: "ControlPaperLib/RobustAndAdaptive/AdaptivePEConverse.lean"
+    difficulty: Hard
     prerequisites:
       - "Mathlib"
       - "ControlPaperLib.Foundations.Dynamics"
+      - "ControlPaperLib.Stability.BarbalatLemma"
       - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.Foundations.GronwallAndComparison"
+      - "ControlPaperLib.RobustAndAdaptive.AdaptiveControl"
     primary_reference: "Narendra, K.S. and Annaswamy, A.M., Stable Adaptive Systems, Prentice Hall, 1989 (Dover reprint, 2005)."
     key_theorems:
-      - "For the scalar plant x' = a x + b u with unknown a and b of known sign, reference model x_m' = -a_m x_m + b_m r with a_m > 0, control u = theta_x x + theta_r r and adaptation theta_x' = -sign(b) gamma e x, theta_r' = -sign(b) gamma e r with e = x - x_m, the function V = e^2/2 + (|b|/(2 gamma))(theta_x_tilde^2 + theta_r_tilde^2) has derivative -a_m e^2, so e and the parameters are bounded and e is in L2"
-      - "In the same setting with bounded r, the tracking error e tends to 0 (via Barbalat's lemma)"
-      - "For a bounded regressor phi, the parameter-error system theta_tilde' = -gamma phi phi^T theta_tilde is uniformly exponentially stable if and only if phi is persistently exciting, meaning integral over [t, t+T] of phi phi^T >= c I for some T, c > 0 and all t (Anderson 1977; Morgan-Narendra 1977)"
-    scope_notes: "Scalar plant and matched parametrisation for the first two statements; the third statement is for a general bounded regressor. Catalog dependency: the second statement needs Barbalat's lemma (CAT-STAB-001). Non-claims: no relative degree greater than one, no robust modifications (sigma-modification, projection, dead zone), no output-feedback adaptive control."
+      - "Converse persistent-excitation theorem: for a bounded regressor phi, if the gradient parameter-error system theta_tilde' = -gamma phi phi^T theta_tilde is uniformly exponentially stable, then phi is persistently exciting (Anderson 1977; Morgan-Narendra 1977)"
+      - "Scalar MRAC instantiation: for x' = a x + b u with unknown a and known sign(b), reference model x_m' = -a_m x_m + b_m r with a_m > 0, and bounded reference r, the matching condition reduces the plant to the matched error form, e and parameter estimates remain bounded, x is bounded, and e(t) tends to 0"
+      - "Explicit L2 tracking-error bound: along any MRAC solution with Lyapunov function V = e^T P e + (1/gamma) |theta_tilde|^2, the integral of e^T Q e over [0, T] is bounded by V(0) uniformly in T >= 0"
+    scope_notes: "Follow-up to ControlPaperLib.RobustAndAdaptive.AdaptiveControl (which already proves general matched-form MRAC Lyapunov cancellation, Barbalat tracking convergence under a bounded regressor, PE-implies-UES for gradient identifiers, and MRAC parameter convergence under PE). Non-claims: no relative degree greater than one, no robust adaptive modifications (sigma-modification, projection, dead zone), no output-feedback adaptive control."
 
   - id: CAT-ROBUST-005
     title: "Youla-Kucera parametrization of all stabilizing controllers"

@@ -27,10 +27,14 @@ LMI/S-procedure/circle criterion, rational LDL^T certificates) appear in
 
 ## Coverage
 
-The catalog launches with **52 modules** and **156 key theorem targets**
-across **10 domains** in four layers. The layers group domains for readers;
-they do not merge Lean namespaces, and each domain keeps its own directory
-under `ControlPaperLib/`.
+From an initial launch of 52 entries across **10 domains** in four layers, **15**
+entries have fully graduated into [`formalization.yaml`](../formalization.yaml)
+and **9** have completed first-stage foundation modules while retaining their
+remaining unformalized follow-up targets here. The catalog currently tracks
+**37 remaining open modules** and **111 key theorem targets** (0 Foundational,
+4 Intermediate, 33 Hard). The layers group domains for readers; they do not
+merge Lean namespaces, and each domain keeps its own directory under
+`ControlPaperLib/`.
 
 | Layer | Name | Domains |
 |---|---|---|
@@ -40,18 +44,18 @@ under `ControlPaperLib/`.
 | 4 | Digital Implementation & Cyber-Physical Applications | DigitalImplementation, Applications |
 
 | Domain | Layer | Modules | Foundational | Intermediate | Hard | Key theorem targets |
-|---|---|---|---|---|---|---|
-| Foundations | 1 | 5 | 0 | 3 | 2 | 15 |
-| Composition | 1 | 5 | 0 | 3 | 2 | 15 |
-| Stability | 2 | 6 | 1 | 2 | 3 | 18 |
-| Safety | 2 | 5 | 0 | 3 | 2 | 15 |
-| OptimalControl | 2 | 5 | 0 | 2 | 3 | 15 |
-| RobustAndAdaptive | 3 | 5 | 0 | 2 | 3 | 15 |
-| Estimation | 3 | 5 | 0 | 1 | 4 | 15 |
-| CertificateCheckers | 3 | 4 | 0 | 2 | 2 | 12 |
-| DigitalImplementation | 4 | 6 | 0 | 2 | 4 | 18 |
-| Applications | 4 | 6 | 0 | 4 | 2 | 18 |
-| **Total** | | **52** | **1** | **24** | **27** | **156** |
+|---|---:|---:|---:|---:|---:|---:|
+| Foundations | 1 | 5 | 0 | 1 | 4 | 15 |
+| Composition | 1 | 2 | 0 | 0 | 2 | 6 |
+| Stability | 2 | 3 | 0 | 0 | 3 | 9 |
+| Safety | 2 | 2 | 0 | 0 | 2 | 6 |
+| OptimalControl | 2 | 3 | 0 | 0 | 3 | 9 |
+| RobustAndAdaptive | 3 | 5 | 0 | 1 | 4 | 15 |
+| Estimation | 3 | 4 | 0 | 0 | 4 | 12 |
+| CertificateCheckers | 3 | 3 | 0 | 1 | 2 | 9 |
+| DigitalImplementation | 4 | 6 | 0 | 0 | 6 | 18 |
+| Applications | 4 | 4 | 0 | 1 | 3 | 12 |
+| **Total** | | **37** | **0** | **4** | **33** | **111** |
 
 Every number is computed from `catalog/domains/*.yaml`; each module carries
 exactly three `key_theorems`.
@@ -78,9 +82,12 @@ GPL-3.0 project.
 
 ## How to claim and graduate a module
 
-1. **Pick an entry**, for example `CAT-STAB-004` in
-   `catalog/domains/Stability.yaml`. Open an issue or comment on a tracking
-   issue so the claim is visible. `Foundational` entries are the easiest start.
+1. **Pick an entry**, for example `CAT-APP-004` in
+   `catalog/domains/Applications.yaml` (or `CAT-CERT-004` in
+   `catalog/domains/CertificateCheckers.yaml`). Open an issue or comment on a
+   tracking issue so the claim is visible. `Foundational` entries—or
+   `Intermediate` entries when no `Foundational` entries remain—are the easiest
+   start.
 2. **Check the prerequisites.** Every `ControlPaperLib.*` item in
    `prerequisites` already exists. A list that is exactly `["Mathlib"]` means no
    in-repository dependency. Dependencies on other catalog entries are named by
@@ -88,11 +95,14 @@ GPL-3.0 project.
    starting: the assumptions and non-claims are part of the contract.
 3. **Write the proof** at the entry's `target_path`, with zero `sorry`, zero
    custom axioms, and Mathlib as the only dependency.
-4. **Register the module** in the same pull request: import it from
-   `ControlPaperLib.lean`, add a `formalization.yaml` record (`kind:
-   core_library`, `status: proved`, `axioms: standard_only`, with
-   `verified_declarations`), update `PROOFS.md`, and delete the entry from the
-   domain file.
+4. **Register the module** in the same pull request: place the file under
+   `ControlPaperLib/` so it builds automatically via the `ControlPaperLib.+`
+   library glob in `lakefile.toml` (`ControlPaperLib.lean` remains a minimal
+   root anchor), add a `formalization.yaml` record (`kind: core_library`,
+   `status: proved`, `axioms: standard_only`, with `verified_declarations`),
+   update `PROOFS.md`, and delete the entry from the domain file (or narrow it
+   to a non-colliding follow-up module path if only a subset of the original key
+   theorems was formalized).
 5. **Verify locally** with `bash scripts/build_all.sh` and
    `python3 -B scripts/check_repo.py`.
 

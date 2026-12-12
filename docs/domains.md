@@ -6,37 +6,37 @@ The 12 registered domains, 10 scientific plus the infrastructure namespaces `Meg
 
 For how statuses and axiom profiles are defined, see [`architecture.md`](architecture.md). For the audit that produces them, see [`verification.md`](verification.md).
 
-## Status summary (`v0.2`)
+## Status summary (`v0.3`)
 
-- **Registry.** [`formalization.yaml`](../formalization.yaml) holds **37 entries**:
-  - **21 `proved` entries** with **202 kernel-verified theorems**, all `standard_only`: **17 `core_library` entries** (`CORE-01`–`CORE-17`, `3,623` lines, **186** verified public theorems across **10/10** scientific domains + `Meta`) and **4 Milestone 1 `paper` entries** (`M1-C1`–`M1-C4`, **16** verified theorems).
+- **Registry.** [`formalization.yaml`](../formalization.yaml) holds **61 entries**:
+  - **45 `proved` entries** with **506 kernel-verified theorems**, all `standard_only`: **41 `core_library` entries** (`CORE-01`–`CORE-41`, `11,298` lines, **490** verified public theorems across **10/10** scientific domains + `Meta`) and **4 Milestone 1 `paper` entries** (`M1-C1`–`M1-C4`, **16** verified theorems).
   - **16 `statement_audited` entries** with **42 audited declarations**: **4 Milestone 2 `paper` entries** (`M2-C1`–`M2-C4`, **13** cross-model-audited `Prop`s), **4 `conjecture` entries** (`CONJ-01`–`CONJ-04`, **8** audited declarations), and **8 `comparator` entries** (`COMP-C1`–`COMP-C4` and `COMP-M2-C1`–`COMP-M2-C4`, **21** audited declarations).
 - **Statement locks.** **20** statement files are SHA-256 locked in [`scripts/statement_hashes.json`](../scripts/statement_hashes.json) (`8` `Papers/*/Statement.lean`, `4` `Conjectures/*.lean`, `8` `ComparatorChallenges/*.lean`).
-- **Core library.** `ControlPaperLib/` holds **17 Lean modules** (`3,623` lines) across all 10 scientific domains plus `Meta`, all individually registered as `core_library` entries (`status: proved`, `axioms: standard_only`). The twelfth directory, `Megatheorems/`, holds only `registry.yaml`, which lists **0** active axioms.
+- **Core library.** `ControlPaperLib/` holds **41 Lean modules** (`11,298` lines) across all 10 scientific domains plus `Meta`, all individually registered as `core_library` entries (`status: proved`, `axioms: standard_only`). The twelfth directory, `Megatheorems/`, holds only `registry.yaml`, which lists **0** active axioms.
 - **Axioms.** Every registered `proved` theorem uses the `standard_only` profile: `propext`, `Classical.choice` and `Quot.sound`.
-- **Foundation Catalog.** [`catalog/domains/*.yaml`](../catalog/README.md) tracks **52 planned unformalized classic control modules** (**156** key theorem targets) across all **10** scientific domains with zero collisions with existing `ControlPaperLib/` modules.
+- **Foundation Catalog.** From the initial 52-entry launch, **15** entries have fully graduated into `formalization.yaml` and **9** have completed first-stage foundation modules while retaining follow-up targets; [`catalog/domains/*.yaml`](../catalog/README.md) currently tracks **37 remaining unformalized classic control modules** (**111** key theorem targets: 0 Foundational, 4 Intermediate, 33 Hard) across all **10** scientific domains with zero collisions with existing `ControlPaperLib/` modules.
 
 ## Domain matrix (12 registered namespaces)
 
 Grouped into the four layers defined in [`catalog/schema.yaml`](../catalog/schema.yaml):
 
-| Domain | Layer | Core modules | Proved entries | Audited entries | Verified theorems | Audited decls | Catalog planned |
+| Domain | Layer | Core modules | Proved entries | Audited entries | Verified theorems | Audited decls | Catalog open |
 |---|:---:|---:|---:|---:|---:|---:|---:|
-| `Foundations` | 1 | 5 | 5 | 0 | 62 | 0 | 5 |
-| `Composition` | 1 | 1 | 2 | 1 | 17 | 2 | 5 |
+| `Foundations` | 1 | 7 | 7 | 0 | 76 | 0 | 5 |
+| `Composition` | 1 | 4 | 5 | 1 | 57 | 2 | 2 |
 | `Megatheorems` *(infra)* | 1 | 0 | 0 | 0 | 0 | 0 | — |
 | `Meta` *(infra)* | 1 | 1 | 1 | 0 | 2 | 0 | — |
-| `Stability` | 2 | 1 | 2 | 6 | 13 | 14 | 6 |
-| `Safety` | 2 | 1 | 2 | 2 | 14 | 4 | 5 |
-| `OptimalControl` | 2 | 1 | 1 | 2 | 10 | 8 | 5 |
-| `RobustAndAdaptive` | 3 | 1 | 1 | 0 | 8 | 0 | 5 |
-| `Estimation` | 3 | 1 | 1 | 2 | 5 | 6 | 5 |
-| `CertificateCheckers` | 3 | 2 | 3 | 1 | 33 | 2 | 4 |
-| `DigitalImplementation` | 4 | 2 | 2 | 2 | 25 | 6 | 6 |
-| `Applications` | 4 | 1 | 1 | 0 | 13 | 0 | 6 |
-| **Total** | | **17** | **21** | **16** | **202** | **42** | **52** |
+| `Stability` | 2 | 4 | 5 | 6 | 51 | 14 | 3 |
+| `Safety` | 2 | 4 | 5 | 2 | 56 | 4 | 2 |
+| `OptimalControl` | 2 | 3 | 3 | 2 | 49 | 8 | 3 |
+| `RobustAndAdaptive` | 3 | 3 | 3 | 0 | 25 | 0 | 5 |
+| `Estimation` | 3 | 2 | 2 | 2 | 9 | 6 | 4 |
+| `CertificateCheckers` | 3 | 4 | 5 | 1 | 62 | 2 | 3 |
+| `DigitalImplementation` | 4 | 4 | 4 | 2 | 46 | 6 | 6 |
+| `Applications` | 4 | 5 | 5 | 0 | 73 | 0 | 4 |
+| **Total** | | **41** | **45** | **16** | **506** | **42** | **37** |
 
-Layer names: **1** Mathematical & Systems Foundations, **2** Core Control Theory, **3** Uncertainty, Estimation & Verification, **4** Digital Implementation & Cyber-Physical Applications. Every `core_library` module (`CORE-01`–`CORE-17`) is registered as a `proved` entry in its domain alongside paper suites, conjectures and comparators.
+Layer names: **1** Mathematical & Systems Foundations, **2** Core Control Theory, **3** Uncertainty, Estimation & Verification, **4** Digital Implementation & Cyber-Physical Applications. Every `core_library` module (`CORE-01`–`CORE-41`) is registered as a `proved` entry in its domain alongside paper suites, conjectures and comparators.
 
 ## Registered results (Milestone 1)
 
@@ -94,14 +94,19 @@ Each section lists the modules in the domain, the registered entries, and planne
 - `GronwallAndComparison.lean` (`CORE-03`, 17 theorems): exponential decay on `Icc` and `Ici` with and without a bias term, piecewise decay with jumps (`piecewise_exp_decay_with_jump`), and discrete descent lemmas (`discrete_summable_of_lyapunov_descent`, `discrete_geometric_decay_with_bias`).
 - `LinearControl.lean` (`CORE-04`, 13 theorems): `LTISystem`, state and output feedback, duality, controllability and observability matrices and Gramians (`observabilityGramian_posDef_iff_observable`), continuous and discrete Lyapunov decay, and `schurComplement_psd_iff`.
 - `NagumoAndInvariance.lean` (`CORE-05`, 9 theorems): forward invariance of closed boxes, rational boxes, polytopes and superlevel sets under strict inward conditions, a global linear CBF condition, and nonincreasing Lyapunov sublevel sets.
-- Registered: `CORE-01`–`CORE-05` (62 verified theorems, `standard_only`). Foundation Catalog: 5 planned modules (`catalog/domains/Foundations.yaml`).
+- `RouthHurwitz.lean` (`CORE-18`, 7 theorems): Stodola necessary condition (`isHurwitzPoly_coeff_pos_of_monic`), Hurwitz product closure (`isHurwitzPoly_mul_iff`), exact degree 1–4 Routh–Hurwitz / Liénard–Chipart criteria (`routhHurwitz_deg1`–`routhHurwitz_deg4`), and Lyapunov Hurwitz certification (`isHurwitzPoly_charpoly_of_lyapunov`).
+- `PoleAssignment.lean` (`CORE-19`, 7 theorems): single-input controllable canonical form (`exists_companion_similarity_of_isUnit_ctrb`, `companionMatrix_charpoly`), Ackermann's formula (`ackermann_charpoly_eq`, `ackermann_pole_assignment`), pole-assignment characterization (`isUnit_ctrb_iff_pole_assignment`, `exists_hurwitz_feedback_of_controllable`), and PBH eigenvalue invariance on uncontrollable modes (`charpoly_feedback_invariance_on_uncontrollable`).
+- Registered: `CORE-01`–`CORE-05`, `CORE-18`–`CORE-19` (76 verified theorems, `standard_only`). Foundation Catalog: 5 remaining open modules (`catalog/domains/Foundations.yaml`).
 
 Assumption: solutions are forward in time, with right derivatives at time zero, on real normed spaces or `Fin n → ℝ`.
 
 ### Composition (layer 1)
 
 - `PassivityAndSmallGain.lean` (`CORE-11`, 13 theorems): `SatisfiesDissipation`, `IsPassiveTrajectory`, `IsOutputStrictlyPassive`, parallel and negative-feedback composition (`parallel_composition_passive`, `negative_feedback_composition_outputStrictlyPassive`), skew interconnection (`skew_interconnection_passive`), `PortHamiltonian` with `energy_balance` and `isPassive`, `skewInterconnection_isPassive`, and scalar small-gain lemmas (`small_gain_nonpos_of_le_comp`, `small_gain_le_of_max_comp`).
-- Registered: `CORE-11` (13 theorems), `M1-C2` (4 theorems) and `COMP-C2` (2 audited declarations). Foundation Catalog: 5 planned modules (`catalog/domains/Composition.yaml`).
+- `Dissipativity.lean` (`CORE-23`, 15 theorems): Willems dissipativity, available storage and required supply (`availableStorage_isStorageFunction`, `requiredSupply_isStorageFunction`), storage sandwich inequalities (`storage_sandwich`, `exists_storage_iff_availableStorage_bddAbove`), and convexity of storage functions (`isStorageFunction_convex`).
+- `L2GainHJI.lean` (`CORE-24`, 15 theorems): nonlinear Hamilton–Jacobi $L_2$-gain inequality (`nonlinear_hji_dissipation`, `nonlinear_hji_l2Gain`), linear Bounded Real Lemma Riccati equivalence (`brl_riccati_iff`, `linear_brl_l2Gain_of_riccati`), and $L_2$ small-gain feedback bounds (`l2_small_gain_feedback`).
+- `IDAPassivityBasedControl.lean` (`CORE-25`, 10 theorems): IDA-PBC matching conditions (`idaPBC_matching_iff`), closed-loop port-Hamiltonian structure (`idaPBC_closedLoop_portHamiltonian`), damping injection (`idaPBC_damping_injection_passive`), and Lyapunov/asymptotic/exponential stability (`idaPBC_lyapunov_stability`, `idaPBC_asymptotic_stability`, `idaPBC_exponential_stability`).
+- Registered: `CORE-11`, `CORE-23`–`CORE-25` (53 theorems), `M1-C2` (4 theorems) and `COMP-C2` (2 audited declarations). Foundation Catalog: 2 remaining open modules (`catalog/domains/Composition.yaml`).
 
 Assumption: dissipation is stated along forward solutions with right derivatives, and port-Hamiltonian systems carry their structure matrices as data.
 
@@ -113,39 +118,50 @@ Assumption: dissipation is stated along forward solutions with right derivatives
 ### Stability (layer 2)
 
 - `LyapunovAndISS.lean` (`CORE-10`, 8 theorems): `IsLyapunovStable`, stability from nonincreasing energy, exponential stability from a quadratic Lyapunov function, asymptotic convergence from strict descent, ISS exponential and ultimate bounds (`iss_exp_bound_of_lyapunov`, `iss_ultimate_bound_of_lyapunov`), switched systems under average dwell time (`IsSwitchedTrajectory`, `AverageDwellTimeBound`, `switched_adt_exponential_stability`), and discrete counterparts (`discrete_lyapunov_asymptotic_stability`, `discrete_iss_ultimate_bound`).
-- Registered: `CORE-10` (8 theorems), `M1-C4` (5 theorems), `M2-C3` (3 audited `Prop`s), `CONJ-01`–`CONJ-03` (6), `COMP-C4` (2), and `COMP-M2-C3` (3). Foundation Catalog: 6 planned modules (`catalog/domains/Stability.yaml`).
+- `BarbalatLemma.lean` (`CORE-20`, 9 theorems): Barbalat's lemma (`barbalat_of_tendsto_integral`, `barbalat_of_bounded_deriv_of_tendsto_integral`), uniform continuity from bounded derivative (`uniformContinuousOn_of_bounded_deriv`), Lyapunov-like convergence (`tendsto_zero_of_lyapunov_descent`, `tendsto_deriv_zero_of_lyapunov_descent`), and converse counterexamples (`exists_convergent_integral_without_decay`, `exists_tendsto_zero_with_divergent_integral`).
+- `ControlLyapunovFunctions.lean` (`CORE-21`, 20 theorems): Artstein–Sontag control Lyapunov functions (`isCLF_iff_exists_control`, `isCLF_iff_exists_descent`), Sontag's universal formula (`sontagFeedback_strict_descent`, `sontagFeedback_continuousAt_zero_iff_scp`, `sontagFeedback_locallyLipschitzOn_compl_zero`, `sontagFeedback_closedLoop_asymptotic_stability`), and strict-feedback CLF construction (`isCLF_and_scp_of_strict_feedback`).
+- `FiniteTimeStability.lean` (`CORE-22`, 9 theorems): global Bhat–Bernstein finite-time stability (`finiteTime_settling_of_lyapunov`, `finiteTime_stability_of_lyapunov`), Polyakov fixed-time settling bounds (`fixedTime_settling_of_lyapunov`), locally Lipschitz impossibility (`no_finiteTime_convergence_of_locallyLipschitz`), and signed-power witness (`signedPower_finiteTime_stability`).
+- Registered: `CORE-10`, `CORE-20`–`CORE-22` (46 theorems), `M1-C4` (5 theorems), `M2-C3` (3 audited `Prop`s), `CONJ-01`–`CONJ-03` (6), `COMP-C4` (2), and `COMP-M2-C3` (3). Foundation Catalog: 3 remaining open modules (`catalog/domains/Stability.yaml`).
 
 Assumption: the registered obstruction theorem `brockett_continuous_obstruction_from_degree_principle` is conditional on `BrouwerInwardSurjectivity`, recorded as a premise gap in `M1-C4`.
 
 ### Safety (layer 2)
 
 - `ControlBarrierFunctions.lean` (`CORE-12`, 11 theorems): `ControlAffineSystem`, `cbfResidual`, `cbf_forward_invariance`, zero-order-hold and piecewise-constant invariance (`zoh_cbf_segment_invariance`, `periodic_cbf_invariance`, `cbf_piecewise_invariance` for Zeno-free event schedules), robust variants (`robust_cbf_residual_nonneg_of_lipschitz`, `robust_piecewise_cbf_invariance`), and the half-space safety filter `halfSpaceSafetyFilter` with feasibility, minimal-norm and uniqueness theorems.
-- Registered: `CORE-12` (11 theorems), `M1-C1` (3 theorems), `CONJ-04` (2) and `COMP-C1` (2). Foundation Catalog: 5 planned modules (`catalog/domains/Safety.yaml`).
+- `OutputAdmissibleSets.lean` (`CORE-26`, 16 theorems): maximal output admissible sets (`maximalOutputAdmissibleSet_positivelyInvariant`, `maximalOutputAdmissibleSet_maximal`, `maximalOutputAdmissibleSet_convex`, `maximalOutputAdmissibleSet_compact_of_observable`), finite determination (`finite_determination_iff_subset`, `exists_finite_determination_of_exponential_decay`), and polytopic representation (`maximalOutputAdmissibleSet_eq_polytope_of_finite_determination`).
+- `ControlledInvariantKernel.lean` (`CORE-27`, 16 theorems): discrete-time robust predecessor and controlled-invariant kernel iteration (`robustPre_closed`, `robustPre_convex`, `kernelIter_antitone`, `kernelIter_fixed_point_maximal`), compact viability kernel (`maximalControlledInvariant_isGreatest_of_compact`), and safe feedback existence (`exists_safe_feedback_on_controlledInvariant`).
+- `HighOrderCBF.lean` (`CORE-28`, 10 theorems): high-order CBFs and exponential CBF operators (`ecbfOperator_exp`, `hocbf_chain_eq_ecbfOperator`, `hocbf_chain_nonneg_of_extended_classK`), relative-degree-2 forward invariance and safety filter feasibility (`hocbf_order2_forward_invariance`, `hocbf_order2_safety_filter_feasible`), and double-integrator braking counterexamples (`double_integrator_braking_violation`, `double_integrator_hocbf_counterexample`).
+- Registered: `CORE-12`, `CORE-26`–`CORE-28` (53 theorems), `M1-C1` (3 theorems), `CONJ-04` (2) and `COMP-C1` (2). Foundation Catalog: 2 remaining open modules (`catalog/domains/Safety.yaml`).
 
 Assumption: the barrier is Fréchet differentiable, the residual is Lipschitz where a result needs it, and the speed along the trajectory is bounded. Each registered result states these in its theorem and its sidecar.
 
 ### OptimalControl (layer 2)
 
 - `BellmanAndMPC.lean` (`CORE-13`, 10 theorems): `rollout`, `finiteHorizonCost`, `shiftControl`, `IsFeasiblePlan`, recursive feasibility and cost descent for shifted plans (`mpc_shift_feasible`, `mpc_shift_cost_descent`, `mpc_receding_horizon_convergence`), Bellman verification (`bellman_verification_lower_bound`, `bellman_verification_optimal`), and finite-horizon discrete LQR (`lqrRiccatiUpdate`, `lqr_bellman_minimum`, `lqr_finite_horizon_optimal`).
-- Registered: `CORE-13` (10 theorems), `M2-C4` (4 audited `Prop`s) and `COMP-M2-C4` (4). Foundation Catalog: 5 planned modules (`catalog/domains/OptimalControl.yaml`).
+- `DiscountedDP.lean` (`CORE-29`, 24 theorems): discounted Bellman contraction (`bellmanOp_contractingWith`, `existsUnique_bellman_fixedPoint`, `optimalValue_eq_iInf_discountedCost`), value iteration error bounds and convergence (`valueIteration_error_bound`, `valueIteration_residual_bound`, `valueIteration_tendsto`), and finite-step policy iteration optimality (`policyIteration_monotone_improvement`, `policyIteration_finite_termination`, `policyIteration_optimal_of_eq`).
+- `InverseOptimality.lean` (`CORE-30`, 15 theorems): Kalman return-difference equality (`lqr_return_difference`), LQR `[1/2, ∞)` gain and sector margins (`lqr_gain_margin_half_to_infty`, `lqr_sector_nonlinearity_stability`), and Freeman–Kokotović nonlinear inverse optimality (`nonlinear_inverse_optimality_hjb`, `nonlinear_inverse_optimality_optimal`, `nonlinear_inverse_optimality_gain_margin`).
+- Registered: `CORE-13`, `CORE-29`–`CORE-30` (49 theorems), `M2-C4` (4 audited `Prop`s) and `COMP-M2-C4` (4). Foundation Catalog: 3 remaining open modules (`catalog/domains/OptimalControl.yaml`).
 
 ### RobustAndAdaptive (layer 3)
 
 - `LMIAndDisturbance.lean` (`CORE-14`, 8 theorems): the S-procedure (`s_procedure_sufficient`, `s_procedure_quadratic`), ellipsoid containment (`ellipsoid_subset_of_matrix_le`), polytopic uncertainty (`polytopicMatrix`, `polytopic_continuous_lyapunov_stability`, `polytopic_discrete_contraction`), sector nonlinearities (`InSector`, `circle_criterion_exponential_stability`), and bounded disturbances (`linear_disturbance_ultimate_bound`).
-- Registered: `CORE-14` (8 theorems). Foundation Catalog: 5 planned modules (`catalog/domains/RobustAndAdaptive.yaml`).
-
-The existing module covers the robust part only; adaptive laws and further robust control modules are tracked in the Foundation Catalog.
+- `SlidingModeControl.lean` (`CORE-31`, 8 theorems): finite-time reaching (`sliding_reaching_finite_time`), surface invariance (`sliding_manifold_invariant`), equivalent-control matched-disturbance rejection (`equivalentControl_matched_invariance`, `equivalentDynamics_indep_disturbance`), regular-form sliding dynamics (`regularForm_sliding_dynamics`), and boundary-layer ultimate bounds (`boundaryLayer_sliding_ultimate_bound`).
+- `AdaptiveControl.lean` (`CORE-32`, 9 theorems): matched-form model-reference adaptive control (`mrac_energy_nonincreasing`, `mrac_signals_bounded`), Barbalat tracking convergence (`mrac_tracking_error_tendsto_zero`), and persistent-excitation exponential parameter convergence (`gradient_identifier_exponential_decay_under_pe`, `mrac_parameter_convergence_under_pe`).
+- Registered: `CORE-14`, `CORE-31`–`CORE-32` (25 theorems). Foundation Catalog: 5 remaining open modules (`catalog/domains/RobustAndAdaptive.yaml`).
 
 ### Estimation (layer 3)
 
 - `ObserversAndSeparation.lean` (`CORE-15`, 5 theorems): continuous and discrete Luenberger observers and their error dynamics (`continuous_luenberger_error_dynamics`, `discrete_luenberger_error_dynamics`), the error bound under quantized, noisy measurement (`quantized_noisy_measurement_error_le`), an ISS decay bound for the observer error (`observer_iss_error_decay`), and exponential stability of the observer-controller loop (`compositeObserverEnergy`, `observer_controller_separation_exponential_stability`).
-- Registered: `CORE-15` (5 theorems), `M2-C2` (3 audited `Prop`s) and `COMP-M2-C2` (3). Foundation Catalog: 5 planned modules (`catalog/domains/Estimation.yaml`).
+- `LipschitzCircleObservers.lean` (`CORE-33`, 4 theorems): Thau and Rajamani LMI Lipschitz nonlinear observers (`thau_lipschitz_observer_exp_convergence`, `rajamani_lmi_lipschitz_observer_exp_convergence`), measurement-noise bounds (`lipschitz_observer_measurement_noise_bound`), and Arcak–Kokotović circle-criterion observers (`arcak_kokotovic_circle_observer_exp_convergence`).
+- Registered: `CORE-15`, `CORE-33` (9 theorems), `M2-C2` (3 audited `Prop`s) and `COMP-M2-C2` (3). Foundation Catalog: 4 remaining open modules (`catalog/domains/Estimation.yaml`).
 
 ### CertificateCheckers (layer 3)
 
 - `Core.lean` (`CORE-08`, 20 theorems): `RatLDLT` with `verify`, `quadForm_nonneg`, `quadForm_pos_of_ne_zero` and the Lyapunov-derivative theorems `RatLDLT.lyapunov` and `RatLDLT.lyapunov_hasDerivAt`; `RatInterval` arithmetic with soundness lemmas; `RatBox`; `RatSOSCert` and `RatGramSOS.eval_nonneg`.
 - `MatrixCertificates.lean` (`CORE-09`, 9 theorems): `ratMatEq` and its soundness, `RatLDLT.realMatrix_posDef`, and the certificate records `RatRayleighCert`, `RatContinuousLyapunovCert`, `RatDiscreteContractionCert` and `RatSchurComplementCert`, each with a `verify` function and a `sound` theorem.
-- Registered: `CORE-08` (20 theorems), `CORE-09` (9 theorems), `M1-C3` (4 theorems) and `COMP-C3` (2). Foundation Catalog: 4 planned modules (`catalog/domains/CertificateCheckers.yaml`).
+- `SOSCertificates.lean` (`CORE-34`, 16 theorems): exact rational PSD `LDLᵀ` Gram certificates (`verify_psd`, `posSemidef`, `ratGramSOS_isSumSq`), real SOS-Gram equivalence (`isSumSq_iff_exists_gramPoly`), semialgebraic multiplier soundness (`sos_nonneg_on_semialgebraic_set`), and polynomial Lie-derivative sublevel Lyapunov certificates (`polyLieDerivative_hasDerivAt`, `sos_sublevel_lyapunov_certificate`).
+- `RationalProjection.lean` (`CORE-35`, 13 theorems): row-sum matrix perturbation bounds (`quadForm_abs_le_maxRowSum`, `posDef_add_diagShift_of_perturbation`), rational orthogonal projection with residual bounds (`orthogonalProjection_rat_and_residual_bound`, `affineProjection_distance_bound`), and exact rational `LDLᵀ` SOS rounding certificates (`ratRoundProjectGram_preserves_pd`, `exists_ratLDLT_of_posDef`).
+- Registered: `CORE-08`, `CORE-09`, `CORE-34`–`CORE-35` (58 theorems), `M1-C3` (4 theorems) and `COMP-C3` (2). Foundation Catalog: 3 remaining open modules (`catalog/domains/CertificateCheckers.yaml`).
 
 The trusted content is the statement of each `sound` theorem and the kernel's evaluation of `verify`. The rational data may come from any source.
 
@@ -153,20 +169,26 @@ The trusted content is the statement of each `sound` theorem and the kernel's ev
 
 - `Assumptions.lean` (`CORE-06`, 15 theorems): `SamplingSpec`, `sampleIndex`, `sampleTime`, `zohHold`, `zohSampledFeedback` with the lemmas that the held value is constant on each sampling interval; `InputSaturationSpec` with `clampSat` (idempotent, 1-Lipschitz, equal to the identity inside the limits); `ActuationDelaySpec`, `delayedSignal`; `MeasurementErrorSpec`, `IsBoundedMeasurement`; the bundle `DigitalImplementationAssumptions` with `SingleStepDelay` and `zohDelayedSaturatedControl`.
 - `EventAndQuantization.lean` (`CORE-07`, 10 theorems): `EventTriggerSchedule` with `HasUniformMIET` and `IsZenoFree` (uniform minimum inter-event time implies Zeno-freedom); `UniformQuantizerSpec`, `quantizeScalar`, `quantizeVec` (error at most half a step); `PacketDropoutSpec`, `HasBoundedDropouts`, `lastReceivedIndex` and the bound on the age of the last received sample.
-- Registered: `CORE-06` (15 theorems), `CORE-07` (10 theorems), `M2-C1` (3 audited `Prop`s) and `COMP-M2-C1` (3). Foundation Catalog: 6 planned modules (`catalog/domains/DigitalImplementation.yaml`).
+- `ExactZOHDiscretization.lean` (`CORE-36`, 11 theorems): exact ZOH matrix-exponential discretization (`exact_zoh_step_formula`, `zoh_exact_sample_recurrence`, `zoh_multistep_discrete_equivalence`), Lyapunov contraction preservation (`zoh_preserves_lyapunov_stability`), and harmonic-oscillator pathological sampling (`harmonic_oscillator_controllable`, `harmonic_oscillator_pathological_sampling`).
+- `PredictorFeedback.lean` (`CORE-37`, 10 theorems): Artstein input-delay reduction (`artstein_delay_free_dynamics`, `artstein_controllable_iff`, `artstein_stabilizable_iff`, `artstein_feedback_charpoly`), and continuous-history predictor-feedback decay (`predictor_eq_future_state`, `predictor_feedback_exponential_stability`, `predictor_feedback_input_decay`).
+- Registered: `CORE-06`, `CORE-07`, `CORE-36`–`CORE-37` (46 theorems), `M2-C1` (3 audited `Prop`s) and `COMP-M2-C1` (3). Foundation Catalog: 6 remaining open modules (`catalog/domains/DigitalImplementation.yaml`).
 
 This is the domain in which implementation assumptions are typed. A result for a sampled loop should take these structures as arguments, not restate their content inline.
 
 ### Applications (layer 4)
 
 - `Benchmarks.lean` (`CORE-16`, 13 theorems): `ExothermicCSTR` with its vector field, inward mass balance and Arrhenius rate bound; `MicrogridDroopModel` with a canonical certificate (`canonicalMicrogridCert_verify`) and `canonicalMicrogrid_exp_decay`; `brockettIntegrator` and `unicycleKinematics` with `brockettIntegrator_rank_drop_at_zero`; the discretized double integrator with a positive-definite controllability Gramian; and boost-converter mode matrices with Lyapunov certificates and `boostConverterModeMatrix_hurwitz`.
-- Registered: `CORE-16` (13 theorems). Foundation Catalog: 6 planned modules (`catalog/domains/Applications.yaml`).
+- `ManipulatorPDControl.lean` (`CORE-38`, 8 theorems): rigid-link manipulator skew-symmetric passivity (`manipulator_passive_from_skew_symmetry`), PD gravity-compensated stability and global convergence (`manipulator_pd_gravity_comp_stability`, `manipulator_pd_gravity_comp_convergence`), and uncompensated steady-state gravity droop (`manipulator_pd_uncompensated_gravity_error`, `pendulum_pd_uncompensated_droop`).
+- `PlatoonStringStability.lean` (`CORE-39`, 13 theorems): time-domain `L2` cascade attenuation (`l2_geometric_attenuation`, `l2_string_stability_of_unit_gain`), first-order-lag `L∞` peak string stability (`linf_string_stability_of_first_order_lag`), and PD predecessor-following constant-spacing instability vs. time-headway string stability (`constant_spacing_string_instability`, `time_headway_string_stability`).
+- `NetworkConsensus.lean` (`CORE-40`, 21 theorems): weight-balanced graph Laplacian Dirichlet identity (`graphLaplacian_quadForm_eq_balanced`, `graphLaplacian_posSemidef`), kernel dimension (`graphLaplacian_finrank_ker`), average conservation (`consensus_average_invariant`), complete-graph spectral gap (`completeGraph_spectral_gap`), and exponential consensus (`consensus_exponential_convergence`).
+- `SwingEquationTransientStability.lean` (`CORE-41`, 18 theorems): single-machine infinite-bus swing equation energy dissipation (`swingEnergy_deriv`), equilibrium classification and overload nonexistence (`swing_equilibria`, `swing_no_equilibrium_of_overload`), critical energy basin (`swing_stability_region_compact`, `swing_stability_region_invariant`, `swing_asymptotic_convergence_in_well`), and linearized saddle characterization (`swing_saddle`).
+- Registered: `CORE-16`, `CORE-38`–`CORE-41` (73 theorems). Foundation Catalog: 4 remaining open modules (`catalog/domains/Applications.yaml`).
 
 Benchmark parameters are fixed values, several of them normalized. A theorem about an instance says nothing about other parameters.
 
 ## Counting convention
 
-Verified-theorem counts are the lengths of `verified_declarations` across all `proved` entries in `formalization.yaml` (`186` across `CORE-01`–`CORE-17` plus `16` across `M1-C1`–`M1-C4`, totaling `202`). Private helper lemmas in `Proof.lean` files are not counted. Audited-declaration counts in the domain matrix are the lengths of `audited_declarations` on `statement_audited` entries (`42` across 16 entries).
+Verified-theorem counts are the lengths of `verified_declarations` across all `proved` entries in `formalization.yaml` (`490` across `CORE-01`–`CORE-41` plus `16` across `M1-C1`–`M1-C4`, totaling `506`). Private helper lemmas in `Proof.lean` files are not counted. Audited-declaration counts in the domain matrix are the lengths of `audited_declarations` on `statement_audited` entries (`42` across 16 entries).
 
 
 
