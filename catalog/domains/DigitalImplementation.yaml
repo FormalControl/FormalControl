@@ -36,23 +36,6 @@ entries:
       - "For emulated linear state feedback u = K x(kT) with A + B K Hurwitz, there is T* > 0 such that the sampled-data closed loop is exponentially stable for every sampling period T < T*"
     scope_notes: "Sampling period as the practical-stability parameter, time-invariant plant, zero-order hold, no delay. Non-claims: no explicit bound on the maximal allowable sampling period, no sampled-data CBF safety (that is a Milestone 1 result), no event-triggered or aperiodic sampling."
 
-  - id: CAT-DIG-003
-    title: "Lyapunov-Krasovskii and Razumikhin stability theorems for time-delay systems"
-    target_path: "ControlPaperLib/DigitalImplementation/TimeDelayStability.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.Dynamics"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-      - "ControlPaperLib.DigitalImplementation.Assumptions"
-    primary_reference: "Gu, K., Kharitonov, V.L. and Chen, J., Stability of Time-Delay Systems, Birkhauser, 2003."
-    key_theorems:
-      - "Lyapunov-Krasovskii: if a continuous functional V on C([-h,0], R^n) satisfies u(|phi(0)|) <= V(phi) <= v(|phi|_C) and its derivative along solutions of a retarded equation is at most -w(|phi(0)|) with u, v, w positive definite and u radially unbounded, then the zero solution is uniformly asymptotically stable"
-      - "Razumikhin: if a positive definite function V satisfies V' <= -w(|x(t)|) whenever V(x(t+theta)) <= q V(x(t)) for all theta in [-h,0] and some q > 1, then the zero solution is uniformly asymptotically stable"
-      - "Delay-independent criterion: if there are positive definite P and Q with [[A^T P + P A + Q, P A_d], [A_d^T P, -Q]] negative definite, then x' = A x + A_d x(t - h) is asymptotically stable for every h >= 0, using V = x^T P x + integral from t-h to t of x^T Q x"
-    scope_notes: "Retarded functional differential equations with a single discrete delay for the third statement and bounded delay in general. The input delay in `ActuationDelaySpec` is treated as the delay parameter. Non-claims: no neutral equations, no delay-dependent (Jensen or free-weighting) criteria, no time-varying delay, no frequency-domain stability test."
-
   - id: CAT-DIG-004
     title: "L2-history well-posedness and Hurwitz predictor-feedback stabilization under input\
   \ delay"
@@ -86,19 +69,3 @@ entries:
       - "For the n-integrator chain, a nested-saturation feedback with suitable gains globally asymptotically stabilizes the origin with every control component bounded by a prescribed constant (Teel, Systems & Control Letters 18(3), 1992, 165-171)"
       - "A stabilizable pair (A, B) with all eigenvalues of A in the closed left half-plane admits a bounded feedback u = sigma(x) that globally asymptotically stabilizes the origin"
     scope_notes: "Continuous-time linear systems with an input bound given by the existing `InputSaturationSpec`. Non-claims: no local region-of-attraction (sector-condition) estimates, no anti-windup compensator design, no discrete-time version, and the second and third statements give existence, not explicit gains in general."
-
-  - id: CAT-DIG-006
-    title: "Data-rate theorem: minimum bit rate for stabilization over a finite-capacity channel"
-    target_path: "ControlPaperLib/DigitalImplementation/DataRateTheorem.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.DigitalImplementation.Assumptions"
-      - "ControlPaperLib.DigitalImplementation.EventAndQuantization"
-    primary_reference: "Tatikonda, S. and Mitter, S., Control under communication constraints, IEEE Transactions on Automatic Control 49(7), 2004, 1056-1068."
-    key_theorems:
-      - "Necessity by volume: for x+ = A x + B u with a finite symbol alphabet of size N per step, if log2 N < sum of log2 |lambda_i| over eigenvalues with |lambda_i| >= 1, then no encoder, decoder and controller keep all trajectories from a bounded set of initial states of positive Lebesgue measure inside a common bounded set"
-      - "Scalar case x+ = a x + u with |a| > 1: an alphabet of size N stabilizes the system with a zoom-in zoom-out quantizer if N > |a|, and no scheme asymptotically stabilizes it if N <= |a| (Wong-Brockett, IEEE TAC 44(5), 1999)"
-      - "For real diagonalizable A with all |lambda_i| > 1 and per-coordinate alphabet sizes N_i > |lambda_i|, componentwise zoom-in zoom-out coding stabilizes the system exponentially from every initial state"
-    scope_notes: "Noise-free, deterministic channel with error-free finite alphabet, full state measurement, discrete time. Relates to the existing `UniformQuantizerSpec` but treats the quantizer design, not a fixed quantization-error bound. Non-claims: no noisy channels or Shannon capacity, no stochastic disturbances (Nair-Evans mean-square theory), no packet-drop or delay in the channel, no output-feedback version."

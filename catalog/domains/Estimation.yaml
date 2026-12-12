@@ -34,22 +34,6 @@ entries:
       - "Semiglobal output feedback (Khalil-Esfandiari 1993): if a state-feedback law stabilizes the origin with region of attraction R, then for every compact subset of R the output-feedback law using the high-gain observer and a control saturated outside a compact set recovers asymptotic stability for all sufficiently small eps"
     scope_notes: "Systems already in the integrator-chain (observability canonical) form with known Lipschitz nonlinearity. Non-claims: no coordinate transformation to that form, no measurement-noise amplification bounds, no multi-output or extended high-gain (disturbance estimating) observers. Supplementary reading: Gauthier, Hammouri and Othman, IEEE TAC 37(6), 1992, 875-880."
 
-  - id: CAT-EST-004
-    title: "Moving horizon estimation: convergence under incremental input/output-to-state stability"
-    target_path: "ControlPaperLib/Estimation/MovingHorizonEstimation.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.DiscreteDynamics"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.Stability.LyapunovAndISS"
-    primary_reference: "Rao, C.V., Rawlings, J.B. and Mayne, D.Q., Constrained state estimation for nonlinear discrete-time systems: stability and moving horizon approximations, IEEE Transactions on Automatic Control 48(2), 2003, 246-258."
-    key_theorems:
-      - "A discrete-time linear system is incrementally input/output-to-state stable (the difference of two trajectories is bounded by a KL function of the initial difference plus K-functions of the disturbance and output differences) if and only if the pair (A, C) is detectable"
-      - "For an i-IOSS system without noise, the full-information least-squares estimator started from a finite prior cost has optimal cost bounded uniformly in time, hence summable estimated disturbances and output residuals, and its state estimation error tends to 0"
-      - "The same noise-free convergence holds for moving horizon estimation with a finite horizon when the arrival cost is bounded above by the true arrival cost and below by a positive definite function of the error (the arrival-cost conditions of Rao, Rawlings and Mayne)"
-    scope_notes: "Discrete-time, noise-free convergence; detectability in the incremental sense. Supplementary reading: Rawlings, Mayne and Diehl, Model Predictive Control: Theory, Computation, and Design, 2nd ed., Nob Hill, 2017, chapter on state estimation. Non-claims: no robust stability under bounded noise, no constraint-handling analysis, no computational complexity or real-time iteration results."
-
   - id: CAT-EST-005
     title: "Extended Kalman filter: exponentially bounded error and covariance bounds"
     target_path: "ControlPaperLib/Estimation/ExtendedKalmanFilter.lean"

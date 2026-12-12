@@ -15,7 +15,7 @@ entries:
       - "A system x' = f(x,u) with f locally Lipschitz is ISS if and only if it admits a smooth ISS-Lyapunov function V with alpha1(|x|) <= V(x) <= alpha2(|x|) and a class K-infinity function chi such that |x| >= chi(|u|) implies the derivative of V along trajectories is at most -alpha3(|x|)"
       - "ISS is equivalent to global asymptotic stability of the zero-input system together with the asymptotic gain property limsup |x(t)| <= gamma(sup |u|) (Sontag-Wang, IEEE TAC 41(9), 1996)"
       - "The cascade of an ISS system z' = g(z,x) driven by a globally asymptotically stable system x' = f(x) is globally asymptotically stable (Sontag, IEEE TAC 34(4), 1989)"
-    scope_notes: "Finite-dimensional systems with locally essentially bounded measurable inputs. Statements one and two are the hard converse directions and require comparison-function and converse-Lyapunov machinery. Non-claims: no integral-ISS, no hybrid or discrete-time ISS (see existing discrete ISS bound), no small-gain results (see CAT-COMP-005)."
+    scope_notes: "Finite-dimensional systems with locally essentially bounded measurable inputs. Statements one and two are the hard converse directions and require comparison-function and converse-Lyapunov machinery. Non-claims: no integral-ISS, no hybrid or discrete-time ISS (see existing discrete ISS bound), no small-gain results (already formalized in ControlPaperLib.Composition.NetworkSmallGain)."
 
   - id: CAT-STAB-005
     title: "Filippov solutions and nonsmooth Lyapunov stability for discontinuous systems"
@@ -30,7 +30,7 @@ entries:
       - "For a measurable, locally essentially bounded vector field f, the Filippov set-valued map F[f](x), the intersection over delta > 0 and null sets N of the closed convex hulls of f applied to the delta-ball minus N, has nonempty compact convex values and is upper semicontinuous, so Filippov solutions exist locally"
       - "If V is locally Lipschitz and regular, positive definite and its set-valued Lie derivative along F[f] has maximum at most 0 at every point, then the origin is Lyapunov stable"
       - "The scalar system x' = -sign(x) has the unique Filippov solution x(t) = max(0, |x0| - t) sign(x0), which reaches the origin in finite time"
-    scope_notes: "Time-invariant discontinuous vector fields on R^n with Filippov (not Krasovskii or Carath\xE9odory) solutions. Non-claims: no sliding-mode design (see CAT-ROBUST-003), no uniqueness theory in general (only the one-sided Lipschitz case), no hybrid solutions, no nonsmooth LaSalle principle."
+    scope_notes: "Time-invariant discontinuous vector fields on R^n with Filippov (not Krasovskii or Carath\xE9odory) solutions. Non-claims: no sliding-mode design (already formalized in ControlPaperLib.RobustAndAdaptive.SlidingModeControl and SlidingModePolePlacement), no uniqueness theory in general (only the one-sided Lipschitz case), no hybrid solutions, no nonsmooth LaSalle principle."
 
   - id: CAT-STAB-006
     title: "Zubov's theorem and exact characterisation of the region of attraction"
