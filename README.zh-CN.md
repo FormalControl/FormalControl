@@ -2,7 +2,7 @@
 
 **控制理论、信息物理系统安全与可认证控制工程的数学基础，在 Lean 4 中逐条机器校验。**
 
-[概览](#概览) · [当前状态](#当前状态) · [设计约定](#设计约定) · [仓库结构](#仓库结构) · [验证模型](#验证模型) · [论文套件](#论文套件milestone-1-已验证--milestone-2-已审查) · [快速开始](#快速开始) · [文档入口](#文档入口)
+[概览](#概览) · [当前状态](#当前状态) · [设计约定](#设计约定) · [仓库结构](#仓库结构) · [验证模型](#验证模型) · [论文套件](#论文套件milestone-1-与-milestone-2-已验证) · [快速开始](#快速开始) · [文档入口](#文档入口)
 
 <sub>English：[`README.md`](README.md)。英文页为准，两页在同一次提交内维护。</sub>
 
@@ -18,13 +18,13 @@
 
 ## 当前状态
 
-**`v0.8` — 78 模块核心库覆盖 10/10 科学域、Milestone 1 已验证、Milestone 2 陈述已审查、Foundation Catalog 第八批毕业。** 全部数字取自 [`formalization.yaml`](formalization.yaml) 与 [`catalog/domains/`](catalog/README.md)，并由 [`scripts/check_repo.py`](scripts/check_repo.py) 与 [`PROOFS.md`](PROOFS.md)、[`STATEMENTS.md`](STATEMENTS.md) 逐项核对。
+**`v0.9` — 78 模块核心库覆盖 10/10 科学域、Milestone 1 与 Milestone 2 均已验证、Foundation Catalog 第八批毕业。** 全部数字取自 [`formalization.yaml`](formalization.yaml) 与 [`catalog/domains/`](catalog/README.md)，并由 [`scripts/check_repo.py`](scripts/check_repo.py) 与 [`PROOFS.md`](PROOFS.md)、[`STATEMENTS.md`](STATEMENTS.md) 逐项核对。
 
-- **1,122 条内核验证定理**，分属 **82 个 `proved` 条目**，全部处于 `standard_only` 公理配置（`propext`、`Classical.choice`、`Quot.sound`），零 `sorry`：
+- **1,135 条内核验证定理**，分属 **86 个 `proved` 条目**，全部处于 `standard_only` 公理配置（`propext`、`Classical.choice`、`Quot.sound`），零 `sorry`：
   - **核心库 `ControlPaperLib/`**：**78 个 `core_library` 模块**（`CORE-01` 至 `CORE-78`，共 `40,897` 行，**1,106 条**显式公开定理），覆盖全部 **10/10 科学域**加 `Meta`，全部单独登记在 `formalization.yaml` 并逐条通过内核公理审计。`Megatheorems/registry.yaml` 当前含 **0** 条公理。
-  - **Milestone 1 论文套件**：**4 个 `paper` 条目**（`M1-C1` 至 `M1-C4`），共 **16 条**主定理。
-- **16 个 `statement_audited` 条目**（共 **42 个**已审声明），加上上述 82 个已证条目，`formalization.yaml` 共计 **98 个条目**；**20 个陈述文件**（8 个 `Papers/*/Statement.lean`、4 个 `Conjectures/*.lean`、8 个 `ComparatorChallenges/*.lean`）由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定：
-  - **Milestone 2 论文套件**（`M2-C1` 至 `M2-C4`）：4 个经跨模型语义审查的陈述套件，共 **13 条**主命题 `Prop`（待补 `Proof.lean`）。
+  - **论文套件**：**8 个 `paper` 条目**，共 **29 条**主定理——Milestone 1 的 `M1-C1` 至 `M1-C4`（**16 条**）与 Milestone 2 的 `M2-C1` 至 `M2-C4`（**13 条**）。
+- **12 个 `statement_audited` 条目**（共 **29 个**已审声明），加上上述 86 个已证条目，`formalization.yaml` 共计 **98 个条目**；**20 个陈述文件**（8 个 `Papers/*/Statement.lean`、4 个 `Conjectures/*.lean`、8 个 `ComparatorChallenges/*.lean`）由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定：
+  - **Milestone 2 论文套件**（`M2-C1` 至 `M2-C4`）：四个套件共 **13 条**主命题，均已补 `Proof.lean` 并通过内核验证，登记为 `proved`、`standard_only`；对应 comparator（`COMP-M2-C1` 至 `COMP-M2-C4`）仍为已审待证。
   - **4 个开放猜想**（`Conjectures/`，`CONJ-01` 至 `CONJ-04`，8 个已审声明）与 **8 个 comparator 挑战**（`ComparatorChallenges/`，`COMP-C1` 至 `COMP-C4` 与 `COMP-M2-C1` 至 `COMP-M2-C4`，21 个已审声明）。
 - **Foundation Catalog（[`catalog/`](catalog/README.md)）**：初始 **52 个**待形式化条目中已有 **51 条完整毕业**移入 `formalization.yaml`，其中 `Foundations`、`Stability`、`Composition`、`Safety`、`OptimalControl`、`RobustAndAdaptive`、`Estimation`、`CertificateCheckers` 与 `DigitalImplementation` 九个域已 100% 毕业。第八批新增 6 个模块（`CORE-73` 至 `CORE-78`）：Lie 代数秩条件、Nagumo–Haddad 存活性定理、ISS 刻画、Filippov 系统、Zubov 吸引域，以及链式/Brockett/独轮车系统的时变周期镇定。当前目录仅余 **1 个**收窄后的后续条目（**3 条**目标定理），位于 `Applications` 域：`CAT-APP-005`，跟踪 Coron 1992 年对一般 $\mathbb{R}^n$ 无漂移系统的全局镇定存在性定理；三维链式系统、Brockett 积分器与独轮车的显式 $2\pi$-周期光滑镇定已由 `CORE-78` 完整证明。
 - **28 个故障注入用例**（20 个静态、8 个内核）验证检查脚本确实会拒绝各类缺陷，由 [`scripts/self_test_ci.py`](scripts/self_test_ci.py) 运行。
@@ -49,7 +49,7 @@ FormalControl/
 ├── CONTRIBUTING.md
 ├── formalization.yaml               机器可读的已验证/已审登记表（98 条目，schema 0.4）
 ├── STATEMENTS.md                    已审陈述、开放猜想与 comparator 的索引
-├── PROOFS.md                        内核验证（零 sorry）证明的索引（1,122 条定理）
+├── PROOFS.md                        内核验证（零 sorry）证明的索引（1,135 条定理）
 ├── ControlPaperLib/                 可复用的核心库（78 个模块，40,897 行，1,106 条定理）
 │   ├── Foundations/                 前向解、离散 RPI、Gronwall、LTI/Gramian、Nagumo、Routh-Hurwitz、极点配置、连续依赖性、多输入 Wonham、Ho-Kalman 最小实现、任意阶 Routh-Hurwitz 与 Liénard-Chipart 判据、Lie 代数秩条件（12 模块）
 │   ├── Composition/                 无源性与小增益、Willems 耗散性、L2 增益 HJI/BRL、IDA-PBC、网络循环小增益、Zames L2e 输入输出稳定性（6 模块）
@@ -64,7 +64,7 @@ FormalControl/
 │   ├── Megatheorems/                已登记的上游公理（registry.yaml 当前含 0 条公理）
 │   └── Meta/                        域、条目类型、状态与公理配置的类型化枚举（1 模块）
 ├── ControlPaperLibAlpha/            孵化命名空间，稳定核心不得导入
-├── Papers/                          逐篇论文的 Statement.lean 与 Proof.lean（4 个已证 M1 + 4 个已审 M2）
+├── Papers/                          逐篇论文的 Statement.lean 与 Proof.lean（8 个已证套件：M1-C1 至 M1-C4、M2-C1 至 M2-C4）
 ├── Conjectures/                     控制理论中的开放问题陈述（4 文件）
 ├── ComparatorChallenges/            供独立重证的自包含陈述（8 文件）
 ├── annotations/                     每个论文条目的假设、前提缺口、文献与重叠说明
@@ -83,15 +83,15 @@ FormalControl/
 | | `Composition` | 6 | 7 | 1 | 111 | 0 |
 | | `Megatheorems`（基础设施） | 0 | 0 | 0 | 0 | — |
 | | `Meta`（基础设施） | 1 | 1 | 0 | 2 | — |
-| **2. 核心控制理论** | `Stability` | 7 | 8 | 6 | 94 | 0 |
+| **2. 核心控制理论** | `Stability` | 7 | 9 | 5 | 97 | 0 |
 | | `Safety` | 6 | 7 | 2 | 74 | 0 |
-| | `OptimalControl` | 6 | 6 | 2 | 144 | 0 |
+| | `OptimalControl` | 6 | 7 | 1 | 148 | 0 |
 | **3. 不确定性、估计与验证** | `RobustAndAdaptive` | 8 | 8 | 0 | 119 | 0 |
-| | `Estimation` | 6 | 6 | 2 | 56 | 0 |
+| | `Estimation` | 6 | 7 | 1 | 59 | 0 |
 | | `CertificateCheckers` | 7 | 8 | 1 | 120 | 0 |
-| **4. 数字实现与信息物理应用** | `DigitalImplementation` | 10 | 10 | 2 | 105 | 0 |
+| **4. 数字实现与信息物理应用** | `DigitalImplementation` | 10 | 11 | 1 | 108 | 0 |
 | | `Applications` | 9 | 9 | 0 | 155 | 1 |
-| **合计** | **10 科学域 + 2 基础设施** | **78** | **82** | **16** | **1,122** | **1** |
+| **合计** | **10 科学域 + 2 基础设施** | **78** | **86** | **12** | **1,135** | **1** |
 
 ## 验证模型
 
@@ -105,9 +105,9 @@ FormalControl/
 
 内核检查只说明证明确实构造了该类型，不说明该类型就是想要的控制命题。定义是否退化、假设是否过强，需要独立的语义审查，见 [`AI-POLICY.md`](AI-POLICY.md) 与 [`docs/verification.md`](docs/verification.md)。
 
-## 论文套件（Milestone 1 已验证 / Milestone 2 已审查）
+## 论文套件（Milestone 1 与 Milestone 2 已验证）
 
-Milestone 1 交付四个已证明的互不重叠方向，Milestone 2 四个套件已完成跨模型语义审查与 SHA-256 锁定（待补证明），详见 [`PROOFS.md`](PROOFS.md) 与 [`STATEMENTS.md`](STATEMENTS.md)。
+Milestone 1 交付四个互不重叠的已证方向；Milestone 2 的四个套件先经跨模型语义审查与 SHA-256 锁定，随后补齐 `Proof.lean` 并通过内核验证。每个套件的已验证定理为其主命题名加 `_proved` 后缀，逐条列于 [`PROOFS.md`](PROOFS.md)，全部已登记声明见 [`STATEMENTS.md`](STATEMENTS.md)。
 
 | ID | 套件 | 范围 | 数量 | 状态 |
 |---|---|---|---:|---|
@@ -115,10 +115,10 @@ Milestone 1 交付四个已证明的互不重叠方向，Milestone 2 四个套�
 | `M1-C2` | `Papers/CompositionalStability` | port-Hamiltonian 斜对称互联、负反馈无源性，以及非线性 ISS 小增益定理 | 4 条定理 | `proved`（`standard_only`） |
 | `M1-C3` | `Papers/CertifiedEngineering` | 有理 $LDL^\top$、SOS 与区间证书检查器，应用于放热 CSTR 热失控安全（与 `FormalChem` 的联合基准）、微电网下垂 LMI 稳定性与机器人避障安全滤波器 | 4 条定理 | `proved`（`standard_only`） |
 | `M1-C4` | `Papers/ClassicalObstructions` | 非完整系统的 Brockett 光滑镇定必要条件与三维 Aizerman 反例。连续 Brockett 障碍以 `BrouwerInwardSurjectivity` 为显式前提，C¹ 可逆线性化障碍与 Aizerman 反例无条件成立 | 5 条定理 | `proved`（`standard_only`） |
-| `M2-C1` | `Papers/EventTriggeredControl` | 事件触发控制：一致最小事件间隔（MIET）、Zeno 排除、事件间指数与 ISS 稳定性，以及零阈值 Zeno 累积反例 | 3 条 `Prop` | `statement_audited` |
-| `M2-C2` | `Papers/ObserverSafetySeparation` | 测量噪声、均匀量化与有界丢包下的观测器-控制器安全分离与裕度不足反例 | 3 条 `Prop` | `statement_audited` |
-| `M2-C3` | `Papers/SwitchedAverageDwellTime` | 切换系统平均驻留时间指数稳定性、双 Hurwitz 模态快速切换失稳反例与可认证升压变换器 | 3 条 `Prop` | `statement_audited` |
-| `M2-C4` | `Papers/RobustTubeMPC` | 离散时间鲁棒 tube MPC：RPI 收缩、递归可行性、名义 Lyapunov 下降与终极界，以及有理认证双积分器 | 4 条 `Prop` | `statement_audited` |
+| `M2-C1` | `Papers/EventTriggeredControl` | 事件触发控制：一致最小事件间隔（MIET）与 Zeno 排除、事件间指数与 ISS 稳定性，以及零阈值 Zeno 累积反例 | 3 条定理 | `proved`（`standard_only`） |
+| `M2-C2` | `Papers/ObserverSafetySeparation` | 测量噪声、均匀量化与有界丢包下的观测器-控制器安全分离，以及裕度不足导致的安全违反反例 | 3 条定理 | `proved`（`standard_only`） |
+| `M2-C3` | `Papers/SwitchedAverageDwellTime` | 切换系统平均驻留时间指数稳定性、双 Hurwitz 模态快速切换失稳反例与可认证升压变换器 | 3 条定理 | `proved`（`standard_only`） |
+| `M2-C4` | `Papers/RobustTubeMPC` | 离散时间鲁棒 tube MPC：RPI 收缩与递归可行性、名义 Lyapunov 下降与终极界、不收缩约束下的违反反例，以及有理认证双积分器 | 4 条定理 | `proved`（`standard_only`） |
 
 四个开放猜想为 Blondel–Tsitsiklis 静态输出反馈复杂度、齐次多项式 Lyapunov 次数与 SOS 逆命题、联合谱半径有限性，以及 CLF-CBF 相容性。它们只是被精确陈述的问题，不表明其真假。各域已有内容与假设见 [`docs/domains.md`](docs/domains.md)。
 

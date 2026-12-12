@@ -66,15 +66,15 @@ FormalControl 不是数值求解器、控制器综合工具，也不是对他人
 
 ---
 
-## 当前进展（`v0.8`）
+## 当前进展（`v0.9`）
 
-[`formalization.yaml`](formalization.yaml) 当前登记 **98 个条目**（**82 个 `proved`**，共 **1,122 条内核验证定理**，全部 `standard_only`；**16 个 `statement_audited`**，共 **42 个已审声明**；**20 个陈述文件**由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定）。
+[`formalization.yaml`](formalization.yaml) 当前登记 **98 个条目**（**86 个 `proved`**，共 **1,135 条内核验证定理**，全部 `standard_only`；**12 个 `statement_audited`**，共 **29 个已审声明**；**20 个陈述文件**由 [`scripts/statement_hashes.json`](scripts/statement_hashes.json) 做 SHA-256 锁定）。Milestone 1 与 Milestone 2 均已完成：`M1-C1`–`M1-C4` 与 `M2-C1`–`M2-C4` 八个论文套件全部登记为 `proved`，零 `sorry`。
 
 | 轨道 | 范围 | 状态 |
 |---|---|---|
 | **核心库（`ControlPaperLib/`）** | 78 个 `core_library` 模块（`CORE-01`–`CORE-78`，共 40,897 行，**1,106 条**显式公开定理），覆盖全部 **10/10 科学域**加 `Meta`，含 `CertificateCheckers` 与 `DigitalImplementation` 两个支柱。`Megatheorems/registry.yaml` 当前含 0 条公理 | **`proved`**，`standard_only` |
 | **Milestone 1**（`v0.1`）— 数字安全、组合稳定性、证书检查器、经典障碍 | `M1-C1` 带延迟与饱和的采样数据 CBF（3 条定理）；`M1-C2` port-Hamiltonian 互联、负反馈无源性与 ISS 小增益（4 条）；`M1-C3` 在 CSTR、微电网下垂模型与机器人安全滤波器上的有理证书检查（4 条）；`M1-C4` Brockett 障碍与三维 Aizerman 反例（5 条）。共 **16 条**主定理 | **`proved`**，`standard_only` |
-| **Milestone 2**（`v0.2`）— 事件触发控制、基于观测器的安全、切换系统、tube MPC | `M2-C1` 至 `M2-C4`：四个套件共 **13 条**经跨模型语义审查的主命题 `Prop`，已附带 annotation sidecar 登记并完成 SHA-256 锁定。待补 `Proof.lean` | **`statement_audited`** |
+| **Milestone 2**（`v0.2`，于 `v0.9` 完成）— 事件触发控制、基于观测器的安全、切换系统、tube MPC | `M2-C1` 至 `M2-C4`：四个套件共 **13 条**定理（3 + 3 + 3 + 4）。每个套件先在陈述经跨模型审查并完成 SHA-256 锁定后，于本套件的 `Proof.lean` 中完成证明；证明代码约 800 行，未改动任何已锁定陈述，全部定理在 `standard_only` 下通过内核审计。comparator 文件 `COMP-M2-C1`–`COMP-M2-C4` 重述同一批结论，仍为 `statement_audited` | **`proved`**，`standard_only` |
 | **猜想库** | `CONJ-01` 静态输出反馈复杂度，`CONJ-02` 齐次 Lyapunov 次数与 SOS 逆命题，`CONJ-03` 联合谱半径有限性，`CONJ-04` CLF-CBF 相容性。4 个锁定文件，**8 个**已审声明 | **`statement_audited`** |
 | **Comparator 挑战** | `COMP-C1`–`COMP-C4`（8 个声明）与 `COMP-M2-C1`–`COMP-M2-C4`（13 个声明）：8 个锁定文件，**21 个**已审声明，以最小导入重述 M1 与 M2 的主要结论 | **`statement_audited`** |
 | **Foundation Catalog（`catalog/`）** | 初始 52 个条目中已有 **51 条完整毕业**移入 `formalization.yaml`，`Foundations`、`Stability`、`Composition`、`Safety`、`OptimalControl`、`RobustAndAdaptive`、`Estimation`、`CertificateCheckers` 与 `DigitalImplementation` 九个域已 100% 毕业。当前剩余 **1 个**待形式化经典控制模块（**3 条**目标定理：0 Foundational、0 Intermediate、1 Hard），位于 **1 个**科学域（`Applications`：`CAT-APP-005`，Coron 对一般无漂移系统的整体镇定存在性定理），与 `ControlPaperLib/` 零冲突。见 [`catalog/README.md`](catalog/README.md) | 活跃路线图 |
@@ -85,12 +85,13 @@ FormalControl 不是数值求解器、控制器综合工具，也不是对他人
 
 以下各项是意向，不是承诺，未设日期。尚未进入仓库的内容，在 [`docs/domains.md`](docs/domains.md) 与 [`catalog/README.md`](catalog/README.md) 中如实标明。
 
-1. **证明 Milestone 2。** 全部四个套件（`M2-C1`–`M2-C4`）及其 comparator（`COMP-M2-C1`–`COMP-M2-C4`）均已完成跨模型审查、在 `formalization.yaml` 登记为 `statement_audited`，并在 `scripts/statement_hashes.json` 中完成 SHA-256 锁定。下一步是为每个套件编写 `Proof.lean` 并在 `standard_only` 下通过内核审计。套件只有在证明通过后才进入 `PROOFS.md`。
+1. **确定 Milestone 3 的范围。** Milestone 2 已证明完毕，后续套件从两个有据可查的来源中选取，而不是预先宣布：尚未毕业的 Foundation Catalog 条目，以及各套件 annotation sidecar 中记录的局限。已记录的局限包括事件触发驻留时间的保守比较界、观测器误差轨迹的经典解假设、平均驻留时间估计中以零为锚点的切换计数，以及 tube MPC 结论留给使用方的被控对象层面界限（测量误差、执行延迟、有限精度与采样间扰动）。新套件沿用 Milestone 1 与 Milestone 2 的两阶段流程：先由跨模型审查并哈希锁定 `Statement.lean`，只有通过 `standard_only` 内核审计的 `Proof.lean` 才把条目标为 `proved`，在此之前不进入 `PROOFS.md`。
 2. **完成最后一个 Foundation Catalog 条目。** 现有全部 78 个 `core_library` 模块均已单独登记并在 `formalization.yaml` 中直接通过内核审计。初始 52 个目录条目中已有 51 条完整毕业；[`catalog/domains/Applications.yaml`](catalog/README.md) 当前仅余 **1 个**待形式化经典模块（`CAT-APP-005`，共 **3 条**目标定理）：Coron 对 $\mathbb{R}^n$ 上一般无漂移 LARC 系统的整体镇定存在性定理，已收窄为 `UnicycleTimeVaryingStabilization.lean` 未覆盖的部分。目录条目避免与公开 Lean 仓库重复。每个毕业模块置于 `ControlPaperLib/` 下，由 `lakefile.toml` 中的 `ControlPaperLib.+` glob 构建，并在同一次 PR 中登记至 `formalization.yaml`（`status: proved`、`axioms: standard_only`）、更新 `PROOFS.md`，且从 `catalog/` 移除（或收窄为不冲突的后续模块路径）。
 3. **消除 `M1-C4` 的前提缺口。** 连续 Brockett 障碍把 `BrouwerInwardSurjectivity` 作为显式前提。证明它，或改用库中已有的结果替代，即可删去该 `premise_gaps` 项。`M1-C4` 中的其他结果是无条件的。
 4. **如实维护猜想库。** 四个猜想保持为开放陈述。新增猜想须先经陈述审查；在证明或反证通过内核审计之前，不把任何猜想描述为已解决。
 5. **使用孵化命名空间。** `ControlPaperLibAlpha/` 用于实验性模块。稳定核心不得导入它；模块只有满足 [`docs/architecture.md`](docs/architecture.md) 中的核心保证后，才提升到 `ControlPaperLib/`。
-6. **除非必要，保持 `Megatheorems` 为空。** 上游教科书结果只有在附带出处、理由与审查记录，并有消除计划时，才可登记为公理。
+6. **形式化外部求解器的交接格式。** `FormalControlGen` 在 Lean 之外搜索控制器与证书，其返回值在被某个 `CertificateCheckers` 模块接受之前一律是不可信数据。待做的工作是一套有文档、有版本的交接格式——精确有理证书数据，加上它所要解除的条目标识——使求解器的输出无需为每个项目单独写脚本即可检查。求解器代码不进入本仓库。
+7. **除非必要，保持 `Megatheorems` 为空。** 上游教科书结果只有在附带出处、理由与审查记录，并有消除计划时，才可登记为公理。
 
 ## 参与贡献
 
