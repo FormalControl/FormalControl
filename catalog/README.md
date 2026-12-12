@@ -27,18 +27,18 @@ LMI/S-procedure/circle criterion, rational LDL^T certificates) appear in
 
 ## Coverage
 
-From an initial launch of 52 entries across **10 domains** in four layers, **31**
-entries have fully graduated into [`formalization.yaml`](../formalization.yaml)
-and **4** have completed first-stage foundation modules while retaining their
-remaining unformalized follow-up targets here (`CAT-FOUND-001`, `CAT-DIG-001`,
-`CAT-DIG-004`, `CAT-APP-003`). The latest batch graduated eight entries
-(`CAT-FOUND-003`, `CAT-ROBUST-001`, `CAT-ROBUST-003`, `CAT-ROBUST-004`,
-`CAT-EST-004`, `CAT-CERT-002`, `CAT-CERT-003`, `CAT-DIG-003`) and completed
-`CertificateCheckers`, all four of whose launch entries have now graduated. The
-catalog currently tracks **21 remaining open modules** and **63 key theorem
-targets** (0 Foundational, 0 Intermediate, 21 Hard). The layers group domains for
-readers; they do not merge Lean namespaces, and each domain keeps its own
-directory under `ControlPaperLib/`.
+From an initial launch of 52 entries across **10 domains** in four layers, **39**
+entries have fully graduated into [`formalization.yaml`](../formalization.yaml).
+One further entry, `CAT-APP-003`, has completed its first-stage foundation
+module and retains its remaining unformalized follow-up targets here. The latest
+batch graduated eight entries (`CAT-FOUND-001`, `CAT-COMP-004`, `CAT-OPT-001`,
+`CAT-ROBUST-002`, `CAT-ROBUST-005`, `CAT-EST-001`, `CAT-DIG-001`,
+`CAT-DIG-004`). Three domains, `CertificateCheckers`, `Composition` and
+`RobustAndAdaptive`, are now **100% graduated** and list no entries. The catalog
+currently tracks **13 remaining open modules** and **39 key theorem targets**
+(0 Foundational, 0 Intermediate, 13 Hard). The layers group domains for readers;
+they do not merge Lean namespaces, and each domain keeps its own directory under
+`ControlPaperLib/`.
 
 | Layer | Name | Domains |
 |---|---|---|
@@ -49,17 +49,17 @@ directory under `ControlPaperLib/`.
 
 | Domain | Layer | Modules | Foundational | Intermediate | Hard | Key theorem targets |
 |---|---:|---:|---:|---:|---:|---:|
-| Foundations | 1 | 2 | 0 | 0 | 2 | 6 |
-| Composition | 1 | 1 | 0 | 0 | 1 | 3 |
+| Foundations | 1 | 1 | 0 | 0 | 1 | 3 |
+| Composition | 1 | 0 | 0 | 0 | 0 | 0 |
 | Stability | 2 | 3 | 0 | 0 | 3 | 9 |
 | Safety | 2 | 1 | 0 | 0 | 1 | 3 |
-| OptimalControl | 2 | 2 | 0 | 0 | 2 | 6 |
-| RobustAndAdaptive | 3 | 2 | 0 | 0 | 2 | 6 |
-| Estimation | 3 | 3 | 0 | 0 | 3 | 9 |
+| OptimalControl | 2 | 1 | 0 | 0 | 1 | 3 |
+| RobustAndAdaptive | 3 | 0 | 0 | 0 | 0 | 0 |
+| Estimation | 3 | 2 | 0 | 0 | 2 | 6 |
 | CertificateCheckers | 3 | 0 | 0 | 0 | 0 | 0 |
-| DigitalImplementation | 4 | 4 | 0 | 0 | 4 | 12 |
+| DigitalImplementation | 4 | 2 | 0 | 0 | 2 | 6 |
 | Applications | 4 | 3 | 0 | 0 | 3 | 9 |
-| **Total** | | **21** | **0** | **0** | **21** | **63** |
+| **Total** | | **13** | **0** | **0** | **13** | **39** |
 
 Every number is computed from `catalog/domains/*.yaml`; each module carries
 exactly three `key_theorems`.
@@ -86,9 +86,9 @@ GPL-3.0 project.
 
 ## How to claim and graduate a module
 
-1. **Pick an entry**, for example `CAT-COMP-004` in
-   `catalog/domains/Composition.yaml` (or `CAT-ROBUST-002` in
-   `catalog/domains/RobustAndAdaptive.yaml`). Open an issue or comment on a
+1. **Pick an entry**, for example `CAT-FOUND-005` in
+   `catalog/domains/Foundations.yaml` (or `CAT-STAB-002` in
+   `catalog/domains/Stability.yaml`). Open an issue or comment on a
    tracking issue so the claim is visible. Every remaining entry is graded
    `Hard`, so start with one whose `prerequisites` you already control.
 2. **Check the prerequisites.** Every `ControlPaperLib.*` item in

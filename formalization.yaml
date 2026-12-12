@@ -389,7 +389,8 @@ entries:
   semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): mathematical soundness, anti-cheat,
     isolation, and privacy verified (0 P0)'
   notes: Proves arbitrary-degree monic Stodola necessity, exact degree 1-4 iff criteria, and Lyapunov-to-Hurwitz; arbitrary-degree
-    Hurwitz leading principal minors and general Lienard-Chipart remain tracked in catalog CAT-FOUND-001 (RouthHurwitzGeneral.lean).
+    Hurwitz leading principal minors and general Lienard-Chipart criteria are completed in ControlPaperLib/Foundations/RouthHurwitzGeneral.lean
+    (CORE-58).
   verified_declarations:
   - ControlPaperLib.Foundations.isHurwitzPoly_charpoly_of_lyapunov
   - ControlPaperLib.Foundations.isHurwitzPoly_coeff_pos_of_monic
@@ -861,8 +862,8 @@ entries:
   semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): mathematical soundness, anti-cheat,
     isolation, and privacy verified (0 P0)'
   notes: Proves exact A_d/B_d formulas, variation-of-constants recursion, Lyapunov contraction, and 2 pi harmonic-oscillator
-    controllability loss; general spectral mapping and single-input non-pathological controllability iff remain tracked in
-    catalog CAT-DIG-001 (ZOHSpectralControllability.lean).
+    controllability loss; general spectral mapping, Schur-Hurwitz equivalence, and single-input non-pathological controllability
+    iff are completed in ControlPaperLib/DigitalImplementation/ZOHSpectralControllability.lean (CORE-64).
   verified_declarations:
   - ControlPaperLib.DigitalImplementation.exact_zoh_step_formula
   - ControlPaperLib.DigitalImplementation.harmonic_oscillator_controllable
@@ -888,7 +889,8 @@ entries:
     isolation, and privacy verified (0 P0)'
   notes: Proves the Artstein reduction identity, controllability/stabilizability equivalence, and exponential decay on [h,
     infinity) for continuous trajectories given a Lyapunov pair; L2-history solution existence, Hurwitz-to-Lyapunov bridge,
-    and full [0, infinity) L2-history bounds remain tracked in catalog CAT-DIG-004 (PredictorL2Feedback.lean).
+    and full [0, infinity) L2-history bounds are completed in ControlPaperLib/DigitalImplementation/PredictorL2Feedback.lean
+    (CORE-65).
   verified_declarations:
   - ControlPaperLib.DigitalImplementation.artstein_controllable_iff
   - ControlPaperLib.DigitalImplementation.artstein_delay_free_dynamics
@@ -1500,6 +1502,307 @@ entries:
   - ControlPaperLib.DigitalImplementation.razumikhin_uniform_stability
   - ControlPaperLib.DigitalImplementation.razumikhin_window_antitone
   - ControlPaperLib.DigitalImplementation.windowMax_le
+- id: CORE-58
+  title: Arbitrary-Degree Routh-Hurwitz Leading Principal Minors, Even/Odd Lienard-Chipart Criteria, and Degree 1-4 Specializations
+  domain: Foundations
+  kind: core_library
+  path: ControlPaperLib/Foundations/RouthHurwitzGeneral.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-FOUND-001 (100% key theorems proved, completing RouthHurwitz.lean for arbitrary polynomial
+    degree via Routh row reduction and double-row elimination).
+  verified_declarations:
+  - ControlPaperLib.Foundations.hurwitzMatrix_apply
+  - ControlPaperLib.Foundations.hurwitzMinor_deg1
+  - ControlPaperLib.Foundations.hurwitzMinor_deg2
+  - ControlPaperLib.Foundations.hurwitzMinor_deg3
+  - ControlPaperLib.Foundations.hurwitzMinor_deg4
+  - ControlPaperLib.Foundations.hurwitzMinor_last
+  - ControlPaperLib.Foundations.hurwitzMinor_one
+  - ControlPaperLib.Foundations.isHurwitzPoly_coeff_pos_of_leadingCoeff_pos
+  - ControlPaperLib.Foundations.lienardChipart_even
+  - ControlPaperLib.Foundations.lienardChipart_odd
+  - ControlPaperLib.Foundations.routhHurwitz_deg1_of_minors
+  - ControlPaperLib.Foundations.routhHurwitz_deg2_of_minors
+  - ControlPaperLib.Foundations.routhHurwitz_deg3_of_minors
+  - ControlPaperLib.Foundations.routhHurwitz_deg4_of_minors
+  - ControlPaperLib.Foundations.routhHurwitz_iff
+  - ControlPaperLib.Foundations.routhHurwitz_iff_of_monic
+- id: CORE-59
+  title: Zames L2e Small-Gain Well-Posedness, Causal Neumann-Series Inverse, Passivity Feedback Stability, and Unbounded-Block
+    Refutation
+  domain: Composition
+  kind: core_library
+  path: ControlPaperLib/Composition/InputOutputStability.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-COMP-004 (completing 100% of the Composition Foundation Catalog; proves Zames small-gain
+    well-posedness and sharp bounds, causal Neumann-series inverse, machine-checked counterexample inputStrict_passivity_counterexample
+    refuting the unguarded original catalog statement without finite gain on H2, and sharp L2 passivity bounds with finite
+    gain on the input-strictly passive block).
+  verified_declarations:
+  - ControlPaperLib.Composition.HasIncrementalL2eGain.causal
+  - ControlPaperLib.Composition.HasIncrementalL2eGain.gain
+  - ControlPaperLib.Composition.HasIncrementalL2eGain.horizon
+  - ControlPaperLib.Composition.IsCausal.cut_horizonOp
+  - ControlPaperLib.Composition.IsHorizonFeedback.restrict
+  - ControlPaperLib.Composition.L2e.cut_ae
+  - ControlPaperLib.Composition.L2e.exists_of_bounded
+  - ControlPaperLib.Composition.L2e.ofL2_injective
+  - ControlPaperLib.Composition.L2e.ofSignal_representative
+  - ControlPaperLib.Composition.L2e.representative_memLp
+  - ControlPaperLib.Composition.L2e.representative_ofL2
+  - ControlPaperLib.Composition.cutL2_ae
+  - ControlPaperLib.Composition.cutL2_cutL2
+  - ControlPaperLib.Composition.inputStrict_passivity_counterexample
+  - ControlPaperLib.Composition.isL2eFeedback_iff_horizon
+  - ControlPaperLib.Composition.norm_cutL2_le
+  - ControlPaperLib.Composition.truncL2Inner_eq_integral
+  - ControlPaperLib.Composition.zames_neumann_inverse
+  - ControlPaperLib.Composition.zames_passivity_L2_of_second_gain
+  - ControlPaperLib.Composition.zames_passivity_energy
+  - ControlPaperLib.Composition.zames_passivity_of_second_gain
+  - ControlPaperLib.Composition.zames_small_gain_L2
+  - ControlPaperLib.Composition.zames_small_gain_bounds
+  - ControlPaperLib.Composition.zames_small_gain_horizon
+  - ControlPaperLib.Composition.zames_small_gain_wellPosed
+- id: CORE-60
+  title: 'Explicit Linear MPC (mp-QP): Fourier-Motzkin Polyhedral Feasible Set, Convex Piecewise-Quadratic Value, Piecewise-Affine
+    Critical Regions, and LQR Consistency'
+  domain: OptimalControl
+  kind: core_library
+  path: ControlPaperLib/OptimalControl/ExplicitMPC.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-OPT-001 (100% key theorems proved without requiring global LICQ; proves reduced_value_counterexample
+    showing the reduced objective without the state quadratic term can be concave, and proves convexity and piecewise-quadraticity
+    for the completed/full MPC value function along with exact unconstrained-region LQR Riccati consistency).
+  verified_declarations:
+  - ControlPaperLib.OptimalControl.IsPolyhedron.closed_convex
+  - ControlPaperLib.OptimalControl.LinearMPC.condensed_cost
+  - ControlPaperLib.OptimalControl.LinearMPC.condensed_feasible_iff
+  - ControlPaperLib.OptimalControl.LinearMPC.constraint_identity
+  - ControlPaperLib.OptimalControl.LinearMPC.empty_region_lqr
+  - ControlPaperLib.OptimalControl.LinearMPC.explicit_mpc_first_input
+  - ControlPaperLib.OptimalControl.LinearMPC.first_input_on_empty_region
+  - ControlPaperLib.OptimalControl.LinearMPC.hessian_posDef
+  - ControlPaperLib.OptimalControl.LinearMPC.lqr_plan_optimal
+  - ControlPaperLib.OptimalControl.LinearMPC.optimal_cost_convex
+  - ControlPaperLib.OptimalControl.LinearMPC.optimal_plan
+  - ControlPaperLib.OptimalControl.LinearMPC.prediction
+  - ControlPaperLib.OptimalControl.LinearMPC.riccati_psd
+  - ControlPaperLib.OptimalControl.LinearMPC.riccati_succ
+  - ControlPaperLib.OptimalControl.ParametricQP.completed_value
+  - ControlPaperLib.OptimalControl.ParametricQP.domain_convex
+  - ControlPaperLib.OptimalControl.ParametricQP.domain_polyhedron
+  - ControlPaperLib.OptimalControl.ParametricQP.dual_affine
+  - ControlPaperLib.OptimalControl.ParametricQP.empty_law
+  - ControlPaperLib.OptimalControl.ParametricQP.empty_licq
+  - ControlPaperLib.OptimalControl.ParametricQP.empty_region_eq_minimizer
+  - ControlPaperLib.OptimalControl.ParametricQP.exists_unique_optimal
+  - ControlPaperLib.OptimalControl.ParametricQP.explicit_solution
+  - ControlPaperLib.OptimalControl.ParametricQP.full_active_region
+  - ControlPaperLib.OptimalControl.ParametricQP.inactive_no_tight
+  - ControlPaperLib.OptimalControl.ParametricQP.inactive_subset
+  - ControlPaperLib.OptimalControl.ParametricQP.law_equations
+  - ControlPaperLib.OptimalControl.ParametricQP.optimal_iff_kkt
+  - ControlPaperLib.OptimalControl.ParametricQP.optimizer_continuous
+  - ControlPaperLib.OptimalControl.ParametricQP.optimizer_eq
+  - ControlPaperLib.OptimalControl.ParametricQP.optimizer_on_region
+  - ControlPaperLib.OptimalControl.ParametricQP.optimizer_optimal
+  - ControlPaperLib.OptimalControl.ParametricQP.origin_interior
+  - ControlPaperLib.OptimalControl.ParametricQP.primal_affine
+  - ControlPaperLib.OptimalControl.ParametricQP.quadratic_on_region
+  - ControlPaperLib.OptimalControl.ParametricQP.reduced_value_counterexample
+  - ControlPaperLib.OptimalControl.ParametricQP.region_closed_convex
+  - ControlPaperLib.OptimalControl.ParametricQP.region_cover
+  - ControlPaperLib.OptimalControl.ParametricQP.region_kkt
+  - ControlPaperLib.OptimalControl.ParametricQP.region_polyhedron
+  - ControlPaperLib.OptimalControl.ParametricQP.schur_posDef
+  - ControlPaperLib.OptimalControl.ParametricQP.totalValue_convex
+  - ControlPaperLib.OptimalControl.ParametricQP.value_convex_of_zero_cross
+  - ControlPaperLib.OptimalControl.ParametricQP.value_quadratic_on_region
+  - ControlPaperLib.OptimalControl.fourierMotzkin
+- id: CORE-61
+  title: 'Packard-Doyle Complex Structured Singular Value mu(M): Robust Nonsingularity, Bounds Chain, Single-Block Equalities,
+    and 2S + F <= 3 Exactness'
+  domain: RobustAndAdaptive
+  kind: core_library
+  path: ControlPaperLib/RobustAndAdaptive/StructuredSingularValue.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-ROBUST-002 (100% key theorems proved, including full 2S + F <= 3 exactness mu_eq_scalingBound
+    covering all 3-full-block and (1,1) repeated-scalar/full-block structures).
+  verified_declarations:
+  - ControlPaperLib.RobustAndAdaptive.exists_min_destabilizer
+  - ControlPaperLib.RobustAndAdaptive.exists_strict_scaling
+  - ControlPaperLib.RobustAndAdaptive.inv_sigmaMax_le_mu
+  - ControlPaperLib.RobustAndAdaptive.mu_eq_scalingBound
+  - ControlPaperLib.RobustAndAdaptive.mu_le_scalingBound
+  - ControlPaperLib.RobustAndAdaptive.mu_le_sigmaMax
+  - ControlPaperLib.RobustAndAdaptive.mu_nonneg
+  - ControlPaperLib.RobustAndAdaptive.mu_similarity
+  - ControlPaperLib.RobustAndAdaptive.mu_single_full
+  - ControlPaperLib.RobustAndAdaptive.mu_single_scalar
+  - ControlPaperLib.RobustAndAdaptive.mu_zero
+  - ControlPaperLib.RobustAndAdaptive.robust_nonsingularity_iff
+  - ControlPaperLib.RobustAndAdaptive.scalar_mem_ΔSet
+  - ControlPaperLib.RobustAndAdaptive.scalar_singularity_iff
+  - ControlPaperLib.RobustAndAdaptive.scalingBound_le
+  - ControlPaperLib.RobustAndAdaptive.scalingBound_le_sigmaMax
+  - ControlPaperLib.RobustAndAdaptive.scaling_commutes_proj
+  - ControlPaperLib.RobustAndAdaptive.sigmaMax_eq_opNorm
+  - ControlPaperLib.RobustAndAdaptive.spectralRadius_le_mu
+  - ControlPaperLib.RobustAndAdaptive.structured_singular_value_bounds
+- id: CORE-62
+  title: Youla-Kucera Parametrization of All Internally Stabilizing Controllers via State-Space Doubly Coprime Factorizations
+    and Closed-Loop Affinity
+  domain: RobustAndAdaptive
+  kind: core_library
+  path: ControlPaperLib/RobustAndAdaptive/YoulaParametrization.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-ROBUST-005 (100% key theorems proved, completing 100% of the RobustAndAdaptive Foundation
+    Catalog; constructs the RHInf subring, Nett-Jacobson-Balas state-space doubly coprime factorizations with explicit signed
+    Bezout identities, full youla_iff characterization, and 4-block closed-loop affinity in Q).
+  verified_declarations:
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.bezout_reverse
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.closedLoop_affine
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.denominators
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.exists_youla
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.fractions
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.identities
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.internallyStabilizes_iff_exists_unimodular
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.internallyStabilizes_iff_unimodular
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.reverse_identities
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.shift
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.signed_bezout
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_denominators_iff
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_fractions
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_iff
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_left_iff
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_recover
+  - ControlPaperLib.RobustAndAdaptive.DoublyCoprime.youla_stabilizes
+  - ControlPaperLib.RobustAndAdaptive.InternallyStabilizes.wellPosed
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.add
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.adjugate
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.det
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.mul
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.neg
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.one
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.proper
+  - ControlPaperLib.RobustAndAdaptive.MatrixOver.sub
+  - ControlPaperLib.RobustAndAdaptive.NonsingularAtInfinity.unit
+  - ControlPaperLib.RobustAndAdaptive.RHInf_le_properRatFunc
+  - ControlPaperLib.RobustAndAdaptive.mem_RHInf_iff
+  - ControlPaperLib.RobustAndAdaptive.mem_properRatFunc_iff
+  - ControlPaperLib.RobustAndAdaptive.nonsingularAtInfinity_iff
+  - ControlPaperLib.RobustAndAdaptive.proper_resolvent
+  - ControlPaperLib.RobustAndAdaptive.proper_transferMatrix
+  - ControlPaperLib.RobustAndAdaptive.stable_constMatrix
+  - ControlPaperLib.RobustAndAdaptive.stable_resolvent
+  - ControlPaperLib.RobustAndAdaptive.stable_transferMatrix
+  - ControlPaperLib.RobustAndAdaptive.statePencil_unit
+  - ControlPaperLib.RobustAndAdaptive.stateSpace_doublyCoprime
+  - ControlPaperLib.RobustAndAdaptive.stateSpace_signed_bezout
+- id: CORE-63
+  title: 'Intermittent Kalman Filtering: Critical Arrival Probability Phase Transition, Complex Spectral-Radius Lower Bound,
+    and Exact Scalar Characterization'
+  domain: Estimation
+  kind: core_library
+  path: ControlPaperLib/Estimation/IntermittentKalmanFilter.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-EST-001 (100% key theorems proved, establishing expected-covariance equivalence to 2^k
+    Bernoulli path sums, phase transition lambda_c in [0, 1) via finite-step observability Gramians, complex-spectrum lower
+    bound lambda_c >= 1 - 1/rho(A)^2, and exact scalar criterion (1 - lambda) a^2 < 1).
+  verified_declarations:
+  - ControlPaperLib.Estimation.bounded_near_full_arrival
+  - ControlPaperLib.Estimation.covariancePath_nonneg
+  - ControlPaperLib.Estimation.covariancePath_order
+  - ControlPaperLib.Estimation.criticalProbability_lower_bound
+  - ControlPaperLib.Estimation.criticalProbability_phase_transition
+  - ControlPaperLib.Estimation.criticalProbability_spectral_inequality
+  - ControlPaperLib.Estimation.expectedCov_eq_path_sum
+  - ControlPaperLib.Estimation.expectedCov_exponential_divergence
+  - ControlPaperLib.Estimation.expectedCov_exponential_lower
+  - ControlPaperLib.Estimation.expectedCov_gain_bound
+  - ControlPaperLib.Estimation.expectedCov_nonneg
+  - ControlPaperLib.Estimation.expectedCov_open_lower
+  - ControlPaperLib.Estimation.expectedCov_order
+  - ControlPaperLib.Estimation.riccatiStep_le_openLoopStep
+  - ControlPaperLib.Estimation.riccatiStep_mono
+  - ControlPaperLib.Estimation.riccatiStep_nonneg
+  - ControlPaperLib.Estimation.scalar_covariance_bounded_iff
+  - ControlPaperLib.Estimation.scalar_criticalProbability_of_stable
+  - ControlPaperLib.Estimation.scalar_criticalProbability_of_unstable
+  - ControlPaperLib.Estimation.scalar_expectedCov_bounds
+  - ControlPaperLib.Estimation.scalar_riccati_bounds
+- id: CORE-64
+  title: Exact ZOH Spectral Mapping (with Algebraic Multiplicity), Schur-Hurwitz Equivalence, and Kalman-Ho-Narendra Non-Pathological
+    Controllability
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/ZOHSpectralControllability.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-DIG-001 (100% key theorems proved, completing ExactZOHDiscretization.lean with exact multiset
+    eigenvalue mapping including Jordan chains, Schur <-> Hurwitz equivalence for T > 0, and single-input non-pathological
+    sampling controllability iff).
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.zoh_charpoly_roots
+  - ControlPaperLib.DigitalImplementation.zoh_controllable_iff
+  - ControlPaperLib.DigitalImplementation.zoh_schur_iff_hurwitz
+  - ControlPaperLib.DigitalImplementation.zoh_spectral_mapping
+- id: CORE-65
+  title: 'Artstein Predictor Feedback under L2 Initial Histories: Global Existence/Uniqueness, Hurwitz-to-Lyapunov Gramian
+    Bridge, and Full-Horizon Exponential Decay'
+  domain: DigitalImplementation
+  kind: core_library
+  path: ControlPaperLib/DigitalImplementation/PredictorL2Feedback.lean
+  status: proved
+  axioms: standard_only
+  premise_gaps: []
+  semantic_audit_record: '2026-12-12 independent cross-model code review (Claude Opus 5.5): APPROVE_WITH_MINOR_NOTES (0 P0,
+    0 P1, FULL_GRADUATION)'
+  notes: Graduated from catalog CAT-DIG-004 (100% key theorems proved, completing PredictorFeedback.lean for arbitrary L2[-h,
+    0] control histories including h = 0, integral Lyapunov Gramian construction without diagonalizability, and delay-independent
+    decay rate on all of [0, infinity)).
+  verified_declarations:
+  - ControlPaperLib.DigitalImplementation.artstein_l2_closed_form
+  - ControlPaperLib.DigitalImplementation.hurwitz_lyapunov_bridge
+  - ControlPaperLib.DigitalImplementation.hurwitz_transition_bound
+  - ControlPaperLib.DigitalImplementation.integral_trajectory_iff_variation
+  - ControlPaperLib.DigitalImplementation.predictor_l2_caratheodory
+  - ControlPaperLib.DigitalImplementation.predictor_l2_classical
+  - ControlPaperLib.DigitalImplementation.predictor_l2_exists_unique
+  - ControlPaperLib.DigitalImplementation.predictor_l2_exponential_bound
+  - ControlPaperLib.DigitalImplementation.predictor_l2_future_state
+  - ControlPaperLib.DigitalImplementation.predictor_l2_initial_interval
+  - ControlPaperLib.DigitalImplementation.predictor_l2_stabilization
+  - ControlPaperLib.DigitalImplementation.predictor_solution_of_integrable
+  - ControlPaperLib.DigitalImplementation.predictor_solution_unique
 - id: M1-C1
   title: Sampled-Data (ZOH) Nonlinear Control Barrier Functions with Delay and Saturation
   domain: Safety

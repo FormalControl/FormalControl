@@ -2,21 +2,6 @@ domain: OptimalControl
 layer: 2
 layer_name: "Core Control Theory"
 entries:
-  - id: CAT-OPT-001
-    title: "Explicit linear MPC as a piecewise affine law from multiparametric quadratic programming"
-    target_path: "ControlPaperLib/OptimalControl/ExplicitMPC.lean"
-    difficulty: Hard
-    prerequisites:
-      - "Mathlib"
-      - "ControlPaperLib.Foundations.LinearControl"
-      - "ControlPaperLib.OptimalControl.BellmanAndMPC"
-    primary_reference: "Bemporad, A., Morari, M., Dua, V. and Pistikopoulos, E.N., The explicit linear quadratic regulator for constrained systems, Automatica 38(1), 2002, 3-20."
-    key_theorems:
-      - "For the parametric program min (1/2) z^T H z + x^T F z subject to G z <= W + S x with H positive definite, the set of parameters x for which the program is feasible is a convex polyhedron, and the optimal value V*(x) is convex and piecewise quadratic on it"
-      - "The unique optimizer z*(x) is continuous and piecewise affine, and under nondegeneracy the feasible parameter set is covered by finitely many polyhedral critical regions on each of which a fixed active set gives an affine z*"
-      - "On the critical region containing the origin in its interior where no input or state constraint is active, the first input of z*(x) equals the finite-horizon LQR feedback obtained from the Riccati recursion"
-    scope_notes: "Linear time-invariant prediction models, quadratic stage and terminal costs, polyhedral constraints, strictly convex cost. Non-claims: no region-enumeration algorithm, no closed-loop stability or recursive-feasibility result (the nominal terminal-cost argument is in `BellmanAndMPC`), no mixed-integer or nonlinear case."
-
   - id: CAT-OPT-003
     title: "Dynamic programming principle and viscosity solution of the Hamilton-Jacobi-Bellman\
   \ equation"
